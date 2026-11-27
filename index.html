@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mon recap du matin</title>
+<title>Mon recap</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07111f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -147,7 +147,7 @@ details[open] summary::after{content:"–"}
 <main>
   <header class="top">
     <div>
-      <h1 id="title">Ton recap du matin</h1>
+      <h1 id="title">Ton recap</h1>
       <p class="sub" id="sub"></p>
     </div>
     <label class="search glass" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Chercher un sujet" autocomplete="off"></label>
@@ -1286,7 +1286,8 @@ details[open] summary::after{content:"–"}
    "Yona 48",
    92551
   ]
- ]
+ ],
+ "period": "matin"
 }
 </script>
 <script>
@@ -1302,7 +1303,9 @@ let q='';
 D.items.forEach((it,i)=>it.id='i'+i);
 const dt=new Date(D.date+'T12:00:00');
 const jour=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-document.getElementById('title').innerHTML='<b>'+esc(jour.charAt(0).toUpperCase()+jour.slice(1))+'</b>, ton recap du matin';
+const hh=parseInt(String(D.updated||'7'),10);
+const per=D.period||(hh<11?'matin':hh<17?'midi':'soir');
+document.getElementById('title').innerHTML='<b>'+esc(jour.charAt(0).toUpperCase()+jour.slice(1))+'</b>, ton recap du '+esc(per);
 document.getElementById('sub').textContent='L\'actu, tes secteurs pro et tes loisirs. Mis à jour à '+D.updated+'.';
 const srcA=x=>'<a class="src" href="'+esc(x.url)+'">↗ '+esc(x.src)+(x.date?' · '+esc(x.date):'')+'</a>';
 const tagS=(sec,txt)=>'<span class="tag" style="--c:'+col(sec)+'">'+esc(txt)+'</span>';
