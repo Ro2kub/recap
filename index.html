@@ -228,10 +228,11 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 /* Ordinateur : barre latérale, colonnes côte à côte */
 .k2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:1024px){
- main{padding-left:max(132px,3vw);padding-bottom:40px}
+ main{padding-left:132px;padding-right:132px;max-width:1544px;padding-bottom:40px}
+ .vcol{max-width:none}
  .tabbar{left:max(16px,env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-50%);width:92px;grid-template-columns:1fr;gap:6px;padding:8px}
  .tabbar a{min-height:72px;font-size:12.5px}
- .car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:14px}
+ .car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:14px;margin-bottom:22px}
  .hero{min-height:230px}
  .dots{display:none}
  .chips{flex-wrap:wrap;overflow:visible}
