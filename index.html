@@ -159,6 +159,26 @@ details[open] summary::after{content:"–"}
 .rel em.t-ep{border-style:solid}
 .rel em.t-single{border-style:dashed}
 .rel em.t-x{border-color:var(--line);color:var(--mute)}
+[hidden]{display:none!important}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:18px 20px;min-height:170px;text-decoration:none;color:var(--ink);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible,.back:focus-visible,.cnav a:focus-visible{outline:2px solid var(--une);outline-offset:2px}
+.tile .th{display:flex;align-items:center;gap:10px;font:650 19px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.tile .th .n{margin-left:auto}
+.tile .tl{font-size:15px;line-height:1.35;flex:1}
+.tile .tl small{display:block;font:600 12.5px Inter,sans-serif;color:var(--c);margin-bottom:3px}
+.tile .go{font:500 13px Inter,sans-serif;color:var(--c)}
+.cbar{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.back{height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--ink)}
+.cnav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;flex:1;min-width:0}
+.cnav a{flex:none;height:40px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;text-decoration:none;color:var(--ink)}
+.cnav a[aria-current=page]{outline:2px solid var(--ink);outline-offset:-2px}
+.catcol{max-width:900px}
+.catcol .col{padding:24px 26px 14px}
+.catcol .col>h2{font-size:28px}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;max-width:900px}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
 .foot{margin-top:20px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 @media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
@@ -175,24 +195,26 @@ details[open] summary::after{content:"–"}
     </div>
     <label class="search glass" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Chercher un sujet" autocomplete="off"></label>
   </header>
-  <nav class="jump"><a href="#actu" class="glass">L'actu</a><a href="#pro" class="glass">Secteurs pro</a><a href="#loisirs" class="glass">Mes loisirs</a></nav>
-  <section class="zone" id="actu">
+  <div id="home">
+  <div class="glass une" id="une" aria-label="À la une"></div>
+  <section class="zone" id="z-actu">
     <h2 class="zt">L'actu <span>conflits et politique</span></h2>
-    <div class="glass une" id="une" aria-label="À la une"></div>
     <div class="agenda" id="ag-actu" aria-label="À suivre"></div>
-    <div class="kiosk" id="k-actu"></div>
+    <div class="tgrid" id="t-actu"></div>
   </section>
-  <section class="zone pro" id="pro">
+  <section class="zone pro" id="z-pro">
     <h2 class="zt">Secteurs pro <span>tech, sécurité, agriculture et grandes entreprises</span></h2>
     <div class="agenda" id="ag-pro" aria-label="Rendez-vous secteurs"></div>
-    <div class="kiosk k4" id="k-pro"></div>
+    <div class="tgrid" id="t-pro"></div>
   </section>
-  <section class="zone fun" id="loisirs">
+  <section class="zone fun" id="z-loisirs">
     <h2 class="zt">Mes loisirs <span>tennis, mangas et musique</span></h2>
     <div class="agenda" id="ag-loisirs" aria-label="Rendez-vous loisirs"></div>
-    <div class="kiosk k3" id="k-loisirs"></div>
+    <div class="tgrid" id="t-loisirs"></div>
   </section>
-  <p class="foot" style="margin-top:22px">Clique sur un titre pour ouvrir sa fiche détaillée. « Marquer comme lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
+  </div>
+  <div id="catv" hidden></div>
+  <p class="foot" style="margin-top:22px">Choisis une rubrique, puis clique sur un titre pour ouvrir sa fiche. « Lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
 </main>
 <dialog class="sheet glass" id="sheet" aria-labelledby="sh-t"><div class="sh" id="sh"></div><div class="nav"><button id="prev">‹ Précédent</button><span class="pos" id="pos"></span><button id="next">Suivant ›</button></div></dialog>
 <script id="data" type="application/json">
@@ -1591,7 +1613,7 @@ u.forEach((x,i)=>x.id='u'+i);
 document.getElementById('une').innerHTML='<div class="lead open" data-id="u0" tabindex="0" role="button">'+tagS(u[0].sec,'À la une · '+secs[u[0].sec].name)+'<h3>'+esc(u[0].title)+'</h3><p>'+esc(u[0].text)+'</p>'+srcA(u[0])+'</div><div class="side">'+u.slice(1).map(x=>'<div class="open" data-id="'+x.id+'" tabindex="0" role="button">'+tagS(x.sec,secs[x.sec].name)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+srcA(x)+'</div>').join('')+'</div>';
 
 const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>'<div class="ev glass"><div class="when">'+esc(a.when)+'<small>'+esc(a.day)+'</small></div><div><b>'+esc(a.what)+'</b><span>'+esc(a.note)+'</span></div></div>').join('');
-document.getElementById('ag-actu').innerHTML=agH('actu');document.getElementById('ag-loisirs').innerHTML=agH('loisirs');document.getElementById('ag-pro').innerHTML=agH('pro');
+
 
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
@@ -1621,7 +1643,26 @@ const colH=s=>{
   if(s.id==='mangas'&&!q)h+=mangaExtra;
   return h+'</section>';
 };
-function render(){order=u.map(x=>x.id);['actu','pro','loisirs'].forEach(z=>document.getElementById('k-'+z).innerHTML=D.sections.filter(s=>(s.zone||'actu')===z).map(colH).join(''))}
+function tileH(s){const its=D.items.filter(i=>i.sec===s.id);const left=its.filter(i=>!read[i.id]).length;const f=its[0];
+ return '<a class="tile glass" href="#'+esc(s.id)+'" style="--c:'+col(s.id)+'"><span class="th"><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left+' à lire</span></span>'+
+ (f?'<span class="tl"><small>'+esc(f.grp||f.tag)+(pubS(f)?' · '+esc(pubS(f)):'')+'</small>'+esc(f.title)+'</span>':'<span class="tl">Rien pour l\'instant</span>')+
+ '<span class="go">'+its.length+' infos ›</span></a>'}
+const homeEl=document.getElementById('home'),catEl=document.getElementById('catv');
+function render(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ order=[];
+ if(q){homeEl.hidden=true;catEl.hidden=false;
+  catEl.innerHTML='<div class="cbar"><a class="back glass" href="#">‹ Accueil</a></div><div class="kiosk k3">'+D.sections.map(colH).join('')+'</div>';return}
+ if(secs[h]){const s=secs[h];homeEl.hidden=true;catEl.hidden=false;
+  const zs=D.sections;const k=zs.findIndex(x=>x.id===h);const pv=zs[k-1],nx=zs[k+1];
+  catEl.innerHTML='<div class="cbar"><a class="back glass" href="#">‹ Accueil</a><nav class="cnav" aria-label="Rubriques">'+zs.map(x=>'<a class="glass" href="#'+esc(x.id)+'"'+(x.id===h?' aria-current="page"':'')+' style="--c:'+col(x.id)+'"><span class="dot"></span>'+esc(x.name)+'</a>').join('')+'</nav></div>'+
+   '<div class="catcol">'+colH(s)+'</div><div class="pnav">'+(pv?'<a class="back glass" href="#'+esc(pv.id)+'">‹ '+esc(pv.name)+'</a>':'<span></span>')+(nx?'<a class="back glass" href="#'+esc(nx.id)+'">'+esc(nx.name)+' ›</a>':'')+'</div>';
+  const cur=catEl.querySelector('.cnav [aria-current]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+  return}
+ homeEl.hidden=false;catEl.hidden=true;catEl.innerHTML='';order=u.map(x=>x.id);
+ ['actu','pro','loisirs'].forEach(z=>{document.getElementById('ag-'+z).innerHTML=agH(z);document.getElementById('t-'+z).innerHTML=D.sections.filter(s=>(s.zone||'actu')===z).map(tileH).join('')});
+}
+window.addEventListener('hashchange',()=>{render();try{window.scrollTo(0,0)}catch(e){}});
 const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
 let cur=null;
 function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
