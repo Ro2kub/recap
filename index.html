@@ -179,6 +179,22 @@ details[open] summary::after{content:"–"}
 .catcol .col>h2{font-size:28px}
 .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;max-width:900px}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:5;display:grid;grid-template-columns:repeat(4,1fr);width:min(520px,calc(100% - 24px));padding:6px;border-radius:26px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:20px;text-decoration:none;color:var(--mute);font:600 12px Inter,sans-serif}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=page]{color:var(--ink);background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge)}
+.tabbar a:focus-visible,.pill:focus-visible{outline:2px solid var(--une);outline-offset:2px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 6px;scroll-snap-type:x proximity}
+.pill{flex:none;height:44px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--ink);scroll-snap-align:start}
+.pill .n{margin-left:2px}
+.pill[aria-current=page]{background:var(--ink);color:var(--bg)}
+.pill[aria-current=page] .n{color:var(--bg);opacity:.75}
+.vt{font-size:clamp(26px,3.4vw,34px);font-weight:650;margin:4px 0 14px}
+.vcol{max-width:900px}
+.vcol .col{padding:22px 24px 12px}
+.latest{padding:18px 20px 8px;margin-top:16px}
+.latest .it small{display:inline;font:600 12.5px Inter,sans-serif;color:var(--c);margin-right:6px}
 .foot{margin-top:20px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 @media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
@@ -195,27 +211,16 @@ details[open] summary::after{content:"–"}
     </div>
     <label class="search glass" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Chercher un sujet" autocomplete="off"></label>
   </header>
-  <div id="home">
-  <div class="glass une" id="une" aria-label="À la une"></div>
-  <section class="zone" id="z-actu">
-    <h2 class="zt">L'actu <span>conflits et politique</span></h2>
-    <div class="agenda" id="ag-actu" aria-label="À suivre"></div>
-    <div class="tgrid" id="t-actu"></div>
-  </section>
-  <section class="zone pro" id="z-pro">
-    <h2 class="zt">Secteurs pro <span>tech, sécurité, agriculture et grandes entreprises</span></h2>
-    <div class="agenda" id="ag-pro" aria-label="Rendez-vous secteurs"></div>
-    <div class="tgrid" id="t-pro"></div>
-  </section>
-  <section class="zone fun" id="z-loisirs">
-    <h2 class="zt">Mes loisirs <span>tennis, mangas et musique</span></h2>
-    <div class="agenda" id="ag-loisirs" aria-label="Rendez-vous loisirs"></div>
-    <div class="tgrid" id="t-loisirs"></div>
-  </section>
-  </div>
-  <div id="catv" hidden></div>
-  <p class="foot" style="margin-top:22px">Choisis une rubrique, puis clique sur un titre pour ouvrir sa fiche. « Lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
+  <div id="view"></div>
+  <p class="foot" style="margin-top:22px">Touche un titre pour ouvrir sa fiche. « Lu » barre l'info ; ton téléphone s'en souvient jusqu'au prochain recap.</p>
 </main>
+<nav class="tabbar glass" id="tabbar" aria-label="Navigation">
+ <a href="#une" data-z="une"><svg viewBox="0 0 24 24"><path d="M4 5h12v14H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v8a2 2 0 0 1-2 2h-2"/><path d="M7 9h6M7 13h6"/></svg><span>Une</span></a>
+ <a href="#actu" data-z="actu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span>Actu</span></a>
+ <a href="#pro" data-z="pro"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></svg><span>Pro</span></a>
+ <a href="#loisirs" data-z="loisirs"><svg viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg><span>Loisirs</span></a>
+</nav>
+
 <dialog class="sheet glass" id="sheet" aria-labelledby="sh-t"><div class="sh" id="sh"></div><div class="nav"><button id="prev">‹ Précédent</button><span class="pos" id="pos"></span><button id="next">Suivant ›</button></div></dialog>
 <script id="data" type="application/json">
 {
@@ -1610,8 +1615,9 @@ const tagS=(sec,txt)=>'<span class="tag" style="--c:'+col(sec)+'">'+esc(txt)+'</
 
 const u=D.une;
 u.forEach((x,i)=>x.id='u'+i);
-document.getElementById('une').innerHTML='<div class="lead open" data-id="u0" tabindex="0" role="button">'+tagS(u[0].sec,'À la une · '+secs[u[0].sec].name)+'<h3>'+esc(u[0].title)+'</h3><p>'+esc(u[0].text)+'</p>'+srcA(u[0])+'</div><div class="side">'+u.slice(1).map(x=>'<div class="open" data-id="'+x.id+'" tabindex="0" role="button">'+tagS(x.sec,secs[x.sec].name)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+srcA(x)+'</div>').join('')+'</div>';
+const uneHTML='<div class="glass une" aria-label="À la une"><div class="lead open" data-id="u0" tabindex="0" role="button">'+tagS(u[0].sec,'À la une · '+secs[u[0].sec].name)+'<h3>'+esc(u[0].title)+'</h3><p>'+esc(u[0].text)+'</p>'+srcA(u[0])+'</div><div class="side">'+u.slice(1).map(x=>'<div class="open" data-id="'+x.id+'" tabindex="0" role="button">'+tagS(x.sec,secs[x.sec].name)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+srcA(x)+'</div>').join('')+'</div></div>';
 
+const agItems=z=>agH(z).replace('<span class="lbl">À suivre</span>','');
 const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>'<div class="ev glass"><div class="when">'+esc(a.when)+'<small>'+esc(a.day)+'</small></div><div><b>'+esc(a.what)+'</b><span>'+esc(a.note)+'</span></div></div>').join('');
 
 
@@ -1643,24 +1649,31 @@ const colH=s=>{
   if(s.id==='mangas'&&!q)h+=mangaExtra;
   return h+'</section>';
 };
-function tileH(s){const its=D.items.filter(i=>i.sec===s.id);const left=its.filter(i=>!read[i.id]).length;const f=its[0];
- return '<a class="tile glass" href="#'+esc(s.id)+'" style="--c:'+col(s.id)+'"><span class="th"><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left+' à lire</span></span>'+
- (f?'<span class="tl"><small>'+esc(f.grp||f.tag)+(pubS(f)?' · '+esc(pubS(f)):'')+'</small>'+esc(f.title)+'</span>':'<span class="tl">Rien pour l\'instant</span>')+
- '<span class="go">'+its.length+' infos ›</span></a>'}
-const homeEl=document.getElementById('home'),catEl=document.getElementById('catv');
+const ZN={actu:'L\'actu',pro:'Secteurs pro',loisirs:'Mes loisirs'};
+const viewEl=document.getElementById('view');
+let lastSec={};try{lastSec=JSON.parse(localStorage.getItem('recap-sec')||'{}')}catch(e){}
 function render(){
- const h=decodeURIComponent(location.hash.slice(1));
+ let h=decodeURIComponent(location.hash.slice(1))||'une';
+ let z=h,sid=null;
+ if(secs[h]){sid=h;z=secs[h].zone||'actu'}
+ if(!['une','actu','pro','loisirs'].includes(z))z='une';
+ document.querySelectorAll('#tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.z===z)||a.setAttribute('aria-current',a.dataset.z===z?'page':''));
+ document.querySelectorAll('#tabbar a').forEach(a=>{if(a.dataset.z===z)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  order=[];
- if(q){homeEl.hidden=true;catEl.hidden=false;
-  catEl.innerHTML='<div class="cbar"><a class="back glass" href="#">‹ Accueil</a></div><div class="kiosk k3">'+D.sections.map(colH).join('')+'</div>';return}
- if(secs[h]){const s=secs[h];homeEl.hidden=true;catEl.hidden=false;
-  const zs=D.sections;const k=zs.findIndex(x=>x.id===h);const pv=zs[k-1],nx=zs[k+1];
-  catEl.innerHTML='<div class="cbar"><a class="back glass" href="#">‹ Accueil</a><nav class="cnav" aria-label="Rubriques">'+zs.map(x=>'<a class="glass" href="#'+esc(x.id)+'"'+(x.id===h?' aria-current="page"':'')+' style="--c:'+col(x.id)+'"><span class="dot"></span>'+esc(x.name)+'</a>').join('')+'</nav></div>'+
-   '<div class="catcol">'+colH(s)+'</div><div class="pnav">'+(pv?'<a class="back glass" href="#'+esc(pv.id)+'">‹ '+esc(pv.name)+'</a>':'<span></span>')+(nx?'<a class="back glass" href="#'+esc(nx.id)+'">'+esc(nx.name)+' ›</a>':'')+'</div>';
-  const cur=catEl.querySelector('.cnav [aria-current]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+ if(q){viewEl.innerHTML='<h2 class="vt">Résultats</h2><div class="kiosk k3">'+D.sections.map(colH).join('')+'</div>';return}
+ if(z==='une'){order=u.map(x=>x.id);
+  const lat=D.items.filter(i=>/T\d/.test(i.pub||'')).sort((a,b)=>b.pub<a.pub?-1:1).slice(0,8);
+  lat.forEach(i=>order.push(i.id));
+  viewEl.innerHTML=uneHTML+'<div class="agenda"><span class="lbl">À suivre</span>'+['actu','pro','loisirs'].map(zz=>agItems(zz)).join('')+'</div>'+
+   '<section class="glass latest"><h2>Les plus récentes</h2>'+lat.map(i=>'<button class="it'+(read[i.id]?' done':'')+'" data-id="'+i.id+'" style="--c:'+col(i.sec)+'"><small>'+esc(secs[i.sec].name)+'</small>'+esc(i.title)+'<i class="pub">'+esc(pubS(i))+'</i></button>').join('')+'</section>';
   return}
- homeEl.hidden=false;catEl.hidden=true;catEl.innerHTML='';order=u.map(x=>x.id);
- ['actu','pro','loisirs'].forEach(z=>{document.getElementById('ag-'+z).innerHTML=agH(z);document.getElementById('t-'+z).innerHTML=D.sections.filter(s=>(s.zone||'actu')===z).map(tileH).join('')});
+ const ss=D.sections.filter(s=>(s.zone||'actu')===z);
+ if(!sid)sid=(lastSec[z]&&ss.some(s=>s.id===lastSec[z]))?lastSec[z]:ss[0].id;
+ lastSec[z]=sid;try{localStorage.setItem('recap-sec',JSON.stringify(lastSec))}catch(e){}
+ const left=id=>D.items.filter(i=>i.sec===id&&!read[i.id]).length;
+ viewEl.innerHTML='<h2 class="vt">'+esc(ZN[z])+'</h2><nav class="pills" aria-label="Rubriques">'+ss.map(s=>'<a class="pill glass" href="#'+esc(s.id)+'"'+(s.id===sid?' aria-current="page"':'')+' style="--c:'+col(s.id)+'"><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left(s.id)+'</span></a>').join('')+'</nav>'+
+  '<div class="vcol">'+colH(secs[sid])+'</div>';
+ const cur=viewEl.querySelector('.pill[aria-current]');if(cur)try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
 }
 window.addEventListener('hashchange',()=>{render();try{window.scrollTo(0,0)}catch(e){}});
 const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
