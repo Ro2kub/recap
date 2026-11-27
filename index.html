@@ -143,6 +143,17 @@ details[open] summary::after{content:"–"}
 .nav button:disabled{opacity:.3;cursor:default}
 @media(max-width:620px){.sheet{width:100%;max-width:100%;margin:auto 0 0;max-height:90vh;border-radius:28px 28px 0 0}.sh{padding:22px 18px 18px}.nav{padding:12px 18px 18px}}
 @media(prefers-reduced-motion:no-preference){.sheet[open]{animation:up .28s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}}
+.mcal{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:8px}
+.mday{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:10px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge)}
+.mday.now{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.mdate{text-align:center;line-height:1}
+.mdate b{display:block;font:300 26px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.mdate small{display:block;font:600 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.mday.now .mdate small{color:var(--c)}
+.rel{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;line-height:1.3}
+.rel b{font-weight:600}
+.rel span{color:var(--mute)}
+.rel em{font-style:normal;font-size:12px;color:var(--c);margin-left:4px}
 .foot{margin-top:20px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 @media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
@@ -1451,7 +1462,99 @@ details[open] summary::after{content:"–"}
    92551
   ]
  ],
- "period": "midi"
+ "period": "midi",
+ "mdays": [
+  {
+   "date": "2026-11-27",
+   "t": [
+    [
+     "Leto",
+     "Rue André Bréchet",
+     "Album"
+    ],
+    [
+     "Zed",
+     "NEPHILIM",
+     "Album"
+    ],
+    [
+     "RnBoi",
+     "Après Minuit",
+     "Album"
+    ],
+    [
+     "Caballero",
+     "Fan Service",
+     "Album"
+    ],
+    [
+     "Gazo & Freeze Corleone",
+     "SELECT",
+     "Single"
+    ],
+    [
+     "Fils Cara",
+     "MAYDAY",
+     "Single"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "t": [
+    [
+     "abel31",
+     "OFFICIAL",
+     "Projet"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "t": [
+    [
+     "Laylow",
+     "INTENSE",
+     "Album"
+    ],
+    [
+     "JuL",
+     "Rien à prouver",
+     "Album"
+    ],
+    [
+     "twinsmatic",
+     "ATLAS 2",
+     "Projet"
+    ],
+    [
+     "Mous-K",
+     "Mode de vie",
+     "Album"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "t": [
+    [
+     "Zamdane",
+     "SABR",
+     "Projet"
+    ],
+    [
+     "Carbonne",
+     "CAFE MUNDO",
+     "Album"
+    ],
+    [
+     "Médine",
+     "Enfants du Destin (Acoustic)",
+     "Album"
+    ]
+   ]
+  }
+ ]
 }
 </script>
 <script>
@@ -1486,6 +1589,9 @@ const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'a
 document.getElementById('ag-actu').innerHTML=agH('actu');document.getElementById('ag-loisirs').innerHTML=agH('loisirs');document.getElementById('ag-pro').innerHTML=agH('pro');
 
 const max=Math.max(...D.oricon.map(o=>o[1]));
+const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return '<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
+ return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+(r[2]?'<em>'+esc(r[2])+'</em>':'')+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
 const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.days.map(d=>'<li class="'+(d.today?'today':'')+'"><time>'+esc(d.d.replace(/^\S+ /,''))+'</time><span>'+d.t.filter((t,i)=>t[2]||i<2).slice(0,3).map(t=>esc(t[0])).join(', ')+'</span></li>').join('')+'</ul></div>'+
  '<div class="mini"><h3>Top ventes au Japon</h3><div class="bars">'+D.oricon.slice(0,5).map(o=>'<div class="bar"><span style="color:var(--ink)">'+esc(o[0])+'</span><span>'+Number(o[1]).toLocaleString('fr-FR')+'</span><i style="width:'+(o[1]/max*100).toFixed(1)+'%"></i></div>').join('')+'</div><p class="foot" style="margin-top:8px">Oricon, octobre 2026</p></div>';
 
@@ -1497,6 +1603,7 @@ const colH=s=>{
   const its=D.items.filter(i=>i.sec===s.id&&match(i));
   const left=D.items.filter(i=>i.sec===s.id&&!read[i.id]).length;
   let h='<section class="glass col" style="--c:'+col(s.id)+'"><h2><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left+' à lire</span></h2>';
+  if(s.id==='musique'&&!q)h+=musicCal();
   if(!its.length)h+='<p class="empty">Rien ne correspond à « '+esc(q)+' ».</p>';
   else{
    const f=its[0];order.push(f.id);
