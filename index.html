@@ -224,6 +224,24 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .rub .h em{white-space:nowrap;margin-left:auto;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
 .rub.zero .h em{color:var(--c)}
 .rub{transition:transform .2s}.rub:hover{transform:translateY(-2px)}
+
+/* Ordinateur : barre latérale, colonnes côte à côte */
+.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1024px){
+ main{padding-left:max(132px,3vw);padding-bottom:40px}
+ .tabbar{left:max(16px,env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-50%);width:92px;grid-template-columns:1fr;gap:6px;padding:8px}
+ .tabbar a{min-height:72px;font-size:12.5px}
+ .car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:14px}
+ .hero{min-height:230px}
+ .dots{display:none}
+ .chips{flex-wrap:wrap;overflow:visible}
+ .rubs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .zv .pills{position:sticky;top:12px;z-index:3;width:max-content;max-width:100%;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ .zv .kiosk{align-items:start}
+ .zv .col{scroll-margin-top:80px}
+}
+@media(min-width:1500px){.rubs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1024px) and (max-width:1279px){.zv .k4{grid-template-columns:repeat(2,minmax(0,1fr))}.zv .k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1682,6 +1700,8 @@ const colH=s=>{
 };
 const ZN={actu:'L\'actu',pro:'Secteurs pro',loisirs:'Mes loisirs'};
 const viewEl=document.getElementById('view');
+const wide=window.matchMedia?matchMedia('(min-width:1024px)'):{matches:false};
+try{wide.addEventListener('change',()=>render())}catch(e){}
 let lastSec={};try{lastSec=JSON.parse(localStorage.getItem('recap-sec')||'{}')}catch(e){}
 function render(){
  let h=decodeURIComponent(location.hash.slice(1))||'une';
@@ -1701,11 +1721,16 @@ function render(){
  if(!sid)sid=(lastSec[z]&&ss.some(s=>s.id===lastSec[z]))?lastSec[z]:ss[0].id;
  lastSec[z]=sid;try{localStorage.setItem('recap-sec',JSON.stringify(lastSec))}catch(e){}
  const left=id=>D.items.filter(i=>i.sec===id&&!read[i.id]).length;
+ if(wide.matches){
+  viewEl.innerHTML='<div class="zv"><h2 class="vt">'+esc(ZN[z])+'</h2><nav class="pills" aria-label="Rubriques">'+ss.map(s=>'<a class="pill glass" href="#'+esc(s.id)+'"'+(s.id===sid?' aria-current="page"':'')+' style="--c:'+col(s.id)+'"><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left(s.id)+'</span></a>').join('')+'</nav>'+
+   '<div class="kiosk k'+Math.min(ss.length,4)+'">'+ss.map(s=>colH(s).replace('<section class="glass col"','<section id="c-'+s.id+'" class="glass col"')).join('')+'</div></div>';
+  if(secs[h]){const el=document.getElementById('c-'+sid);if(el)try{el.scrollIntoView({block:'start'})}catch(e){}}
+  return}
  viewEl.innerHTML='<h2 class="vt">'+esc(ZN[z])+'</h2><nav class="pills" aria-label="Rubriques">'+ss.map(s=>'<a class="pill glass" href="#'+esc(s.id)+'"'+(s.id===sid?' aria-current="page"':'')+' style="--c:'+col(s.id)+'"><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left(s.id)+'</span></a>').join('')+'</nav>'+
   '<div class="vcol">'+colH(secs[sid])+'</div>';
  const cur=viewEl.querySelector('.pill[aria-current]');if(cur)try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
 }
-window.addEventListener('hashchange',()=>{render();try{window.scrollTo(0,0)}catch(e){}});
+window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));const jump=wide.matches&&secs[h];if(!jump)try{window.scrollTo(0,0)}catch(e){}render()});
 const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
 let cur=null;
 function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
