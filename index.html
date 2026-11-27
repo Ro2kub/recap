@@ -243,6 +243,28 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
 @media(min-width:1500px){.rubs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:1024px) and (max-width:1279px){.zv .k4{grid-template-columns:repeat(2,minmax(0,1fr))}.zv .k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Une v2 : nouveautés, 30 s, chiffre, perso */
+.news{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;margin-bottom:14px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--une) 22%,transparent),var(--glass))}
+.news b{font:650 14px Inter,sans-serif;margin-right:4px}
+.news button{font:500 13px Inter,sans-serif;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:999px;padding:6px 11px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.news button i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.trio{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+@media(min-width:760px){.trio{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.trio .r30{grid-row:span 2}}
+@media(min-width:1024px){.trio{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}.trio .r30{grid-row:auto}}
+.r30{padding:16px 18px}
+.r30 h3,.fig h3,.me h3{font:650 15px "Inter Tight",sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.r30 ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.r30 li{counter-increment:r;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35;cursor:pointer}
+.r30 li:first-child{border-top:0}
+.r30 li:before{content:counter(r);font:650 13px "Inter Tight",sans-serif;color:var(--c);padding-top:1px}
+.fig{padding:16px 18px;display:flex;flex-direction:column;cursor:pointer;text-align:left;color:inherit;font:inherit;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,transparent),var(--glass) 70%)}
+.fig .big{font:650 clamp(44px,6vw,60px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--c);margin:2px 0 8px}
+.fig p{margin:0;font-size:14px;color:var(--mute)}
+.me{padding:16px 18px;display:flex;flex-direction:column;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.me .why{font:600 12.5px Inter,sans-serif;color:var(--c);margin-bottom:6px}
+.me h4{font:500 17px/1.25 "Inter Tight",sans-serif;margin:0 0 6px}
+.me p{margin:0;font-size:13.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -371,21 +393,6 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
  ],
  "une": [
   {
-   "sec": "politique",
-   "title": "Washington menace 14 partenaires, dont l'UE, de droits de douane jusqu'à 20 %",
-   "text": "Les États-Unis invoquent la surcapacité industrielle. Pékin se réserve le droit de répliquer, Bruxelles et Brasília protestent ; les marchés européens jugent toutefois la salve moins dure que prévu et rebondissent (CAC 40 +1,6 %).",
-   "src": "Monitor the Situation",
-   "url": "https://monitor-the-situation.com/north-america/trump-imposes-new-tariffs-on-8591a621",
-   "points": [
-    "Les États-Unis proposent jusqu'à 20 % de droits de douane sur 14 partenaires, dont la Chine, le Japon et l'UE.",
-    "Motif invoqué : la surcapacité industrielle de ces pays.",
-    "La Chine se réserve le droit de répliquer ; l'UE et le Brésil critiquent la mesure.",
-    "Les marchés européens ont pourtant rebondi : la salve est jugée moins sévère que prévu."
-   ],
-   "why": "Des droits de douane plus élevés renchériraient les exportations européennes, de l'automobile au luxe.",
-   "pub": "2026-11-26T02:00"
-  },
-  {
    "sec": "conflits",
    "title": "Golfe : raffinerie saoudienne frappée, mines dans le détroit d'Ormuz",
    "text": "Une attaque revendiquée par les Houthis contre la raffinerie Aramco de Jazan fait un mort. Le Brent grimpe à 96 $.",
@@ -400,18 +407,36 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "pub": "2026-11-26T18:49"
   },
   {
-   "sec": "politique",
-   "title": "Croissance révisée à −0,2 % au 3e trimestre, S&P juge la note de la France ce soir",
-   "text": "L'Insee dégrade son estimation du PIB du troisième trimestre ; l'agence S&P Global Ratings rend vendredi soir son verdict sur la dette française.",
+   "sec": "entreprises",
+   "tag": "Bourse",
+   "grp": "Bourse",
+   "title": "Le CAC 40 reprend 1,6 % et repasse au-dessus de 8 100 points",
+   "text": "Wall Street fermée ; seules EssilorLuxottica et Danone finissent dans le rouge.",
+   "src": "Boursorama / Reuters",
+   "url": "https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-seance-calme-en-l-absence-de-wall-street-782fbbdc5fc122d8e91e2af3ecac2b2b",
    "points": [
-    "L'Insee révise la croissance du 3e trimestre à −0,2 %, contre −0,1 % en première estimation.",
-    "S&P Global Ratings doit annoncer vendredi soir le résultat de son examen de la note de crédit de la France.",
-    "La décision tombe en plein débat budgétaire, après l'échec de la CMP sur le budget de la Sécu."
+    "Clôture à 8 108,74 points (+1,61 %), après deux séances de baisse.",
+    "Seules EssilorLuxottica et Danone finissent dans le rouge.",
+    "Les droits de douane américains, moins sévères que prévu, ont rassuré."
    ],
-   "why": "Une note abaissée renchérirait le coût de la dette de l'État, et donc la marge de manœuvre budgétaire pour 2027.",
-   "src": "ABC Bourse",
-   "url": "https://www.abcbourse.com/marches/cac-40-la-bourse-de-paris-avance-prudemment-avant-la-reouverture-de-wall-street_706773",
-   "pub": "2026-11-27T09:26"
+   "why": "Les marchés surveillent aussi la politique française à cinq mois de la présidentielle.",
+   "pub": "2026-11-26T18:49"
+  },
+  {
+   "sec": "tennis",
+   "tag": "Coupe Davis",
+   "title": "Final 8 à Bologne : Tchéquie – Italie cet après-midi",
+   "text": "Quarts : Tchéquie 2-0 Canada, Italie 2-1 Corée du Sud, Grande-Bretagne 2-1 Allemagne, Espagne 2-0 Autriche.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-coupe-davis-programme-horaires-et-diffusion-tv-toutes-les-infos-sur-le-final-8-128466.html",
+   "grp": "Coupe Davis",
+   "points": [
+    "Le Final 8 se joue à la BolognaFiere Arena, en salle sur dur.",
+    "Quarts : Tchéquie 2-0 Canada, Italie 2-1 Corée du Sud, Grande-Bretagne 2-1 Allemagne, Espagne 2-0 Autriche.",
+    "Demi-finale Tchéquie – Italie ce vendredi à 16 h, sur beIN Sports 3."
+   ],
+   "why": "L'Italie, à domicile, vise un nouveau titre ; la France a été éliminée en septembre par le Canada (3-1).",
+   "pub": "2026-11-27T09:12"
   }
  ],
  "agenda": [
@@ -1630,6 +1655,57 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     ]
    ]
   }
+ ],
+ "perso": {
+  "sec": "mangas",
+  "tag": "Sorties VF",
+  "title": "Décembre démarre fort : One Piece, Blue Lock, Jujutsu Kaisen Modulo et Hunter x Hunter la même semaine",
+  "text": "Aucune nouvelle série (tome 1) n'est annoncée d'ici au 12 décembre ; c'est la semaine des grosses suites.",
+  "src": "Mang'Actu",
+  "url": "https://mang-actu.com/calendrier-sorties-manga/",
+  "grp": "France",
+  "points": [
+   "2 décembre : One Piece T114 (Glénat), Blue Lock T36, Komi T28, Wind Breaker T25 (Pika). Plus grosse journée du mois avec 53 sorties.",
+   "3 décembre : Jujutsu Kaisen Modulo T2 (Ki-oon).",
+   "4 décembre : Hunter x Hunter T39 (Kana).",
+   "Aucune nouvelle série (tome 1) n'est annoncée d'ici au 12 décembre."
+  ],
+  "why": "Une semaine idéale pour les achats de Noël ; les tomes de One Piece et Hunter x Hunter partent souvent vite.",
+  "pub": "2026-11-27",
+  "raison": "Tes mangas : 4 grosses sorties VF la même semaine"
+ },
+ "chiffre": {
+  "n": "−0,2 %",
+  "label": "Croissance du PIB français au 3e trimestre, révisée à la baisse par l'Insee",
+  "sec": "politique",
+  "ref": "Croissance révisée à −0,2 % au 3e trimestre, S&P juge la note de la France ce soir"
+ },
+ "resume": [
+  {
+   "sec": "conflits",
+   "t": "Golfe : une raffinerie saoudienne frappée, des mines signalées dans le détroit d'Ormuz ; le Brent grimpe à 96 $.",
+   "ref": "Golfe : raffinerie saoudienne frappée, mines dans le détroit d'Ormuz"
+  },
+  {
+   "sec": "politique",
+   "t": "La croissance française révisée à −0,2 % ; S&P rend sa note sur la France ce soir.",
+   "ref": "Croissance révisée à −0,2 % au 3e trimestre, S&P juge la note de la France ce soir"
+  },
+  {
+   "sec": "politique",
+   "t": "Budget de la Sécu 2027 : députés et sénateurs n'ont pas trouvé d'accord.",
+   "ref": "Budget de la Sécu 2027 : députés et sénateurs échouent à s'entendre"
+  },
+  {
+   "sec": "entreprises",
+   "t": "Le CAC 40 a repris 1,6 % et repasse au-dessus de 8 100 points.",
+   "ref": "Le CAC 40 reprend 1,6 % et repasse au-dessus de 8 100 points"
+  },
+  {
+   "sec": "tennis",
+   "t": "Coupe Davis à Bologne : Tchéquie – Italie cet après-midi.",
+   "ref": "Final 8 à Bologne : Tchéquie – Italie cet après-midi"
+  }
  ]
 }
 </script>
@@ -1662,10 +1738,24 @@ u.forEach((x,i)=>x.id='u'+i);
 const uneHTML=()=>{const it0=id=>D.items.find(i=>i.sec===id);
  const left=id=>D.items.filter(i=>i.sec===id&&!read[i.id]).length;
  const ag=['actu','pro','loisirs'].flatMap(z=>D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>Object.assign({z},a)));
- return '<div class="car" id="car" aria-label="À la une">'+u.map((x,i)=>'<button class="glass hero" data-id="'+x.id+'" style="--c:'+col(x.sec)+'">'+tagS(x.sec,'À la une · '+secs[x.sec].name+' · '+(i+1)+'/'+u.length)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><span class="src">↗ '+esc(x.src)+(pubS(x)?' · '+esc(pubS(x)):'')+'</span></button>').join('')+'</div>'+
- '<div class="dots" id="dots">'+u.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>'+
- (ag.length?'<p class="bl">À suivre</p><div class="chips">'+ag.map(a=>'<a class="chip glass" href="#'+a.z+'" title="'+esc(a.note)+'"><span>'+esc(a.when)+'</span><small>'+esc(a.what)+'</small></a>').join('')+'</div>':'')+
- '<p class="bl">Tes rubriques</p><div class="rubs">'+D.sections.map(s=>{const f=it0(s.id),n=left(s.id);return '<a class="rub glass'+(n?'':' zero')+'" href="#'+esc(s.id)+'" style="--c:'+col(s.id)+'"><div class="h"><span class="dot"></span>'+esc(s.name)+'<em>'+(n?n+' à lire':'✓')+'</em></div>'+(f?esc(f.title):'')+'</a>'}).join('')+'</div>'};
+ const byT=t=>{const x=D.items.find(i=>i.title===t)||u.find(i=>i.title===t);return x?x.id:''};
+ let h='';
+ if(NEW.length)h+='<div class="news glass"><b>Nouveau depuis ta dernière visite · '+NEW.length+'</b>'+NEW.slice(0,5).map(i=>'<button data-id="'+i.id+'" style="--c:'+col(i.sec)+'"><i></i>'+esc(i.title)+'</button>').join('')+(NEW.length>5?'<span class="foot" style="margin:0">+ '+(NEW.length-5)+' autres</span>':'')+'</div>';
+ h+='<div class="car" id="car" aria-label="À la une">'+u.map((x,i)=>{const z=(secs[x.sec]||{}).zone||'actu';return '<button class="glass hero" data-id="'+x.id+'" style="--c:'+col(x.sec)+'">'+tagS(x.sec,ZN[z]+' · '+secs[x.sec].name)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><span class="src">↗ '+esc(x.src)+(pubS(x)?' · '+esc(pubS(x)):'')+'</span></button>'}).join('')+'</div>'+
+ '<div class="dots" id="dots">'+u.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>';
+ const R=D.resume||[],C=D.chiffre,P=D.perso;
+ if(R.length||C||P){h+='<div class="trio">';
+  if(R.length)h+='<section class="glass r30"><h3>À retenir en 30 secondes</h3><ol>'+R.map(r=>{const id=byT(r.ref);return '<li'+(id?' data-id="'+id+'"':'')+' style="--c:'+col(r.sec)+'">'+esc(r.t)+'</li>'}).join('')+'</ol></section>';
+  if(C){const id=byT(C.ref);h+='<'+(id?'button data-id="'+id+'"':'div')+' class="glass fig" style="--c:'+col(C.sec)+'"><h3>Le chiffre du jour</h3><div class="big">'+esc(C.n)+'</div><p>'+esc(C.label)+'</p></'+(id?'button':'div')+'>'}
+  if(P)h+='<button class="glass me" data-id="p0" style="--c:'+col(P.sec)+'"><h3>Ce qui te concerne</h3><div class="why">'+esc(P.raison||secs[P.sec].name)+'</div><h4>'+esc(P.title)+'</h4><p>'+esc(P.text)+'</p></button>';
+  h+='</div>'}
+ if(ag.length)h+='<p class="bl">À suivre</p><div class="chips">'+ag.map(a=>'<a class="chip glass" href="#'+a.z+'" title="'+esc(a.note)+'"><span>'+esc(a.when)+'</span><small>'+esc(a.what)+'</small></a>').join('')+'</div>';
+ h+='<p class="bl">Tes rubriques</p><div class="rubs">'+D.sections.map(s=>{const f=it0(s.id),n=left(s.id);return '<a class="rub glass'+(n?'':' zero')+'" href="#'+esc(s.id)+'" style="--c:'+col(s.id)+'"><div class="h"><span class="dot"></span>'+esc(s.name)+'<em>'+(n?n+' à lire':'✓')+'</em></div>'+(f?esc(f.title):'')+'</a>'}).join('')+'</div>';
+ return h};
+const NEW=(()=>{try{const stamp=D.date+' '+D.updated,K='recap-seen';const prev=JSON.parse(localStorage.getItem(K)||'null');
+ if(prev&&prev.stamp===stamp)return D.items.filter(i=>(prev.nw||[]).includes(i.title));
+ const nw=prev?D.items.filter(i=>!(prev.titles||[]).includes(i.title)):[];
+ localStorage.setItem(K,JSON.stringify({stamp,titles:D.items.map(i=>i.title),nw:nw.map(i=>i.title)}));return nw}catch(e){return[]}})();
 
 const agItems=z=>agH(z).replace('<span class="lbl">À suivre</span>','');
 const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>'<div class="ev glass"><div class="when">'+esc(a.when)+'<small>'+esc(a.day)+'</small></div><div><b>'+esc(a.what)+'</b><span>'+esc(a.note)+'</span></div></div>').join('');
@@ -1680,7 +1770,8 @@ const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.da
 
 const match=it=>!q||(it.title+' '+it.text+' '+it.tag+' '+it.src+' '+(it.grp||'')).toLowerCase().includes(q);
 const kiosk=document.querySelector('main');
-const ALL=Object.fromEntries(D.items.concat(u).map(x=>[x.id,x]));
+if(D.perso)D.perso.id='p0';
+const ALL=Object.fromEntries(D.items.concat(u,D.perso?[D.perso]:[]).map(x=>[x.id,x]));
 let order=[];
 const colH=s=>{
   const its=D.items.filter(i=>i.sec===s.id&&match(i));
@@ -1713,7 +1804,7 @@ function render(){
  document.querySelectorAll('#tabbar a').forEach(a=>{if(a.dataset.z===z)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  order=[];
  if(q){viewEl.innerHTML='<h2 class="vt">Résultats</h2><div class="kiosk k3">'+D.sections.map(colH).join('')+'</div>';return}
- if(z==='une'){order=u.map(x=>x.id);
+ if(z==='une'){order=NEW.slice(0,5).map(x=>x.id).concat(u.map(x=>x.id),D.perso?['p0']:[]);
   viewEl.innerHTML=uneHTML();
   const car=document.getElementById('car'),dots=[...document.querySelectorAll('#dots i')];
   if(car)car.addEventListener('scroll',()=>{const c=car.children[0];if(!c)return;const k=Math.round(car.scrollLeft/(c.offsetWidth+12));dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
