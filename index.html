@@ -214,11 +214,11 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .bl{font:650 15px "Inter Tight",sans-serif;margin:0 2px 8px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:inherit;text-decoration:none}
+.chip{flex:none;cursor:pointer;border:1px solid var(--edge);font-family:inherit;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:inherit;text-decoration:none}
 .chip small{font-weight:500;color:var(--mute)}
 .rubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:20px}
 @media(max-width:520px){.rubs{grid-template-columns:1fr 1fr;gap:8px}}
-.rub{display:block;padding:12px 13px 13px;border-radius:18px;color:inherit;text-decoration:none;font-size:14px;line-height:1.3}
+.rub{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;padding:12px 13px 13px;border-radius:18px;color:inherit;text-decoration:none;font-size:14px;line-height:1.3}
 .rub .h{display:flex;align-items:center;gap:7px;font-weight:650;font-size:13.5px;margin-bottom:6px}
 .rub .h .dot{width:9px;height:9px;background:var(--c)}
 .rub .h em{white-space:nowrap;margin-left:auto;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
@@ -445,49 +445,56 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "day": "Vendredi",
    "what": "S&P rend sa note sur la France",
    "note": "Après une croissance révisée à −0,2 %",
-   "zone": "actu"
+   "zone": "actu",
+   "ref": "Croissance révisée à −0,2 % au 3e trimestre, S&P juge la note de la France ce soir"
   },
   {
    "when": "16 h",
    "day": "Aujourd'hui",
    "what": "Coupe Davis : Tchéquie – Italie",
    "note": "Demi-finale à Bologne, beIN Sports 3",
-   "zone": "loisirs"
+   "zone": "loisirs",
+   "ref": "Final 8 à Bologne : Tchéquie – Italie cet après-midi"
   },
   {
    "when": "12 h",
    "day": "Samedi",
    "what": "Coupe Davis : Grande-Bretagne – Espagne",
    "note": "Alcaraz attendu côté espagnol",
-   "zone": "loisirs"
+   "zone": "loisirs",
+   "ref": "Alcaraz avec l'Espagne face à la Grande-Bretagne ?"
   },
   {
    "when": "15 h",
    "day": "Dimanche",
    "what": "Finale de la Coupe Davis",
    "note": "La France n'est pas qualifiée",
-   "zone": "loisirs"
+   "zone": "loisirs",
+   "ref": "Final 8 à Bologne : Tchéquie – Italie cet après-midi"
   },
   {
    "when": "2 déc.",
    "day": "Mercredi",
    "what": "One Piece T114 et Blue Lock T36",
    "note": "Plus grosse journée du mois : 53 sorties",
-   "zone": "loisirs"
+   "zone": "loisirs",
+   "ref": "Décembre démarre fort : One Piece, Blue Lock, Jujutsu Kaisen Modulo et Hunter x Hunter la même semaine"
   },
   {
    "when": "7 déc.",
    "day": "Lundi",
    "what": "Budget de la Sécu en nouvelle lecture",
    "note": "À l'Assemblée, après l'échec de la CMP",
-   "zone": "actu"
+   "zone": "actu",
+   "ref": "Budget de la Sécu 2027 : députés et sénateurs échouent à s'entendre"
   },
   {
    "when": "Févr.",
    "day": "2027",
    "what": "Départ de Christine Lagarde de la BCE",
    "note": "Pablo Hernández de Cos lui succède",
-   "zone": "actu"
+   "zone": "actu",
+   "ref": "Pablo Hernández de Cos choisi pour succéder à Lagarde à la BCE"
   },
   {
    "when": "6 déc.",
@@ -501,35 +508,40 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "day": "Mardi",
    "what": "Quotas européens sur les hybrides chinoises",
    "note": "Favorable à Stellantis et Renault",
-   "zone": "pro"
+   "zone": "pro",
+   "ref": "Stellantis bondit de 9,5 % et supprime l'équipe de nuit à Sochaux"
   },
   {
    "when": "Janv.",
    "day": "2027",
    "what": "Sochaux passe à 850 véhicules par jour",
    "note": "Fin de l'équipe de nuit chez Stellantis",
-   "zone": "pro"
+   "zone": "pro",
+   "ref": "Stellantis bondit de 9,5 % et supprime l'équipe de nuit à Sochaux"
   },
   {
    "when": "2027",
    "day": "Toulouse",
    "what": "152 nouvelles caméras",
    "note": "Réseau porté à 925 caméras",
-   "zone": "pro"
+   "zone": "pro",
+   "ref": "Toulouse ajoute 152 caméras en 2027"
   },
   {
    "when": "Ven.",
    "day": "Bruxelles",
    "what": "Sommet européen, budget de la PAC",
    "note": "Les agriculteurs mobilisés",
-   "zone": "pro"
+   "zone": "pro",
+   "ref": "Budget de la PAC : les agriculteurs mobilisés à Bruxelles pendant le sommet européen"
   },
   {
    "when": "4 déc.",
    "day": "Vendredi",
    "what": "Laylow, « INTENSE »",
    "note": "Et twinsmatic, Mous-K, JuL",
-   "zone": "loisirs"
+   "zone": "loisirs",
+   "ref": "Laylow sort « INTENSE » le 4 décembre"
   }
  ],
  "items": [
@@ -1737,7 +1749,7 @@ const u=D.une;
 u.forEach((x,i)=>x.id='u'+i);
 const uneHTML=()=>{const it0=id=>D.items.find(i=>i.sec===id);
  const left=id=>D.items.filter(i=>i.sec===id&&!read[i.id]).length;
- const ag=['actu','pro','loisirs'].flatMap(z=>D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>Object.assign({z},a)));
+ const ag=AG;
  const byT=t=>{const x=D.items.find(i=>i.title===t)||u.find(i=>i.title===t);return x?x.id:''};
  let h='';
  if(NEW.length)h+='<div class="news glass"><b>Nouveau depuis ta dernière visite · '+NEW.length+'</b>'+NEW.slice(0,5).map(i=>'<button data-id="'+i.id+'" style="--c:'+col(i.sec)+'"><i></i>'+esc(i.title)+'</button>').join('')+(NEW.length>5?'<span class="foot" style="margin:0">+ '+(NEW.length-5)+' autres</span>':'')+'</div>';
@@ -1749,8 +1761,8 @@ const uneHTML=()=>{const it0=id=>D.items.find(i=>i.sec===id);
   if(C){const id=byT(C.ref);h+='<'+(id?'button data-id="'+id+'"':'div')+' class="glass fig" style="--c:'+col(C.sec)+'"><h3>Le chiffre du jour</h3><div class="big">'+esc(C.n)+'</div><p>'+esc(C.label)+'</p></'+(id?'button':'div')+'>'}
   if(P)h+='<button class="glass me" data-id="p0" style="--c:'+col(P.sec)+'"><h3>Ce qui te concerne</h3><div class="why">'+esc(P.raison||secs[P.sec].name)+'</div><h4>'+esc(P.title)+'</h4><p>'+esc(P.text)+'</p></button>';
   h+='</div>'}
- if(ag.length)h+='<p class="bl">À suivre</p><div class="chips">'+ag.map(a=>'<a class="chip glass" href="#'+a.z+'" title="'+esc(a.note)+'"><span>'+esc(a.when)+'</span><small>'+esc(a.what)+'</small></a>').join('')+'</div>';
- h+='<p class="bl">Tes rubriques</p><div class="rubs">'+D.sections.map(s=>{const f=it0(s.id),n=left(s.id);return '<a class="rub glass'+(n?'':' zero')+'" href="#'+esc(s.id)+'" style="--c:'+col(s.id)+'"><div class="h"><span class="dot"></span>'+esc(s.name)+'<em>'+(n?n+' à lire':'✓')+'</em></div>'+(f?esc(f.title):'')+'</a>'}).join('')+'</div>';
+ if(ag.length)h+='<p class="bl">À suivre</p><div class="chips">'+ag.map(a=>'<button class="chip glass" data-id="'+a.id+'"><span>'+esc(a.when)+'</span><small>'+esc(a.what)+'</small></button>').join('')+'</div>';
+ h+='<p class="bl">L\'info principale de chaque rubrique</p><div class="rubs">'+D.sections.map(s=>{const f=it0(s.id),n=left(s.id);return '<button class="rub glass'+(n?'':' zero')+'"'+(f?' data-id="'+f.id+'"':'')+' style="--c:'+col(s.id)+'"><div class="h"><span class="dot"></span>'+esc(s.name)+'<em>'+(n?n+' à lire':'✓')+'</em></div>'+(f?esc(f.title):'')+'</button>'}).join('')+'</div>';
  return h};
 const NEW=(()=>{try{const stamp=D.date+' '+D.updated,K='recap-seen';const prev=JSON.parse(localStorage.getItem(K)||'null');
  if(prev&&prev.stamp===stamp)return D.items.filter(i=>(prev.nw||[]).includes(i.title));
@@ -1771,7 +1783,13 @@ const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.da
 const match=it=>!q||(it.title+' '+it.text+' '+it.tag+' '+it.src+' '+(it.grp||'')).toLowerCase().includes(q);
 const kiosk=document.querySelector('main');
 if(D.perso)D.perso.id='p0';
-const ALL=Object.fromEntries(D.items.concat(u,D.perso?[D.perso]:[]).map(x=>[x.id,x]));
+const ZN0={actu:'L\'actu',pro:'Secteurs pro',loisirs:'Mes loisirs'};
+const AG=['actu','pro','loisirs'].flatMap(z=>D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>Object.assign({z},a)));
+AG.forEach((a,i)=>{const r=a.ref?D.items.find(x=>x.title===a.ref):null;const sid=a.sec||(r&&r.sec)||(D.sections.find(s=>(s.zone||'actu')===a.z)||D.sections[0]).id;
+ a.id='a'+i;a.sec=sid;a.tagt='À suivre · '+(ZN0[a.z]||'');a.title=a.what;a.text=a.note||'';
+ a.points=['Quand : '+a.when+(a.day&&a.day!==a.when?' ('+a.day+')':'')].concat(r?['En lien : '+r.title]:[]);
+ a.why=a.why||(r&&r.why)||'';if(!a.url&&r){a.url=r.url;a.src=r.src;a.pub=r.pub}});
+const ALL=Object.fromEntries(D.items.concat(u,D.perso?[D.perso]:[],AG).map(x=>[x.id,x]));
 let order=[];
 const colH=s=>{
   const its=D.items.filter(i=>i.sec===s.id&&match(i));
@@ -1804,7 +1822,7 @@ function render(){
  document.querySelectorAll('#tabbar a').forEach(a=>{if(a.dataset.z===z)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  order=[];
  if(q){viewEl.innerHTML='<h2 class="vt">Résultats</h2><div class="kiosk k3">'+D.sections.map(colH).join('')+'</div>';return}
- if(z==='une'){order=NEW.slice(0,5).map(x=>x.id).concat(u.map(x=>x.id),D.perso?['p0']:[]);
+ if(z==='une'){order=NEW.slice(0,5).map(x=>x.id).concat(u.map(x=>x.id),D.perso?['p0']:[],AG.map(a=>a.id));
   viewEl.innerHTML=uneHTML();
   const car=document.getElementById('car'),dots=[...document.querySelectorAll('#dots i')];
   if(car)car.addEventListener('scroll',()=>{const c=car.children[0];if(!c)return;const k=Math.round(car.scrollLeft/(c.offsetWidth+12));dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
@@ -1822,10 +1840,10 @@ const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
 let cur=null;
 function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
  sh.style.setProperty('--c',col(x.sec));
- sh.innerHTML='<button class="x" id="x" aria-label="Fermer">×</button>'+tagS(x.sec,sec.name+(x.grp?' · '+x.grp:''))+'<h3 id="sh-t">'+esc(x.title)+'</h3><p class="lede">'+esc(x.text)+'</p>'+
+ sh.innerHTML='<button class="x" id="x" aria-label="Fermer">×</button>'+tagS(x.sec,x.tagt||(sec.name+(x.grp?' · '+x.grp:'')))+'<h3 id="sh-t">'+esc(x.title)+'</h3><p class="lede">'+esc(x.text)+'</p>'+
  (x.points&&x.points.length?'<h4>L\'essentiel</h4><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+
  (x.why?'<div class="whyb"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>Pourquoi c\'est important</h4><p>'+esc(x.why)+'</p></div>':'')+
- '<div class="acts"><a class="btn" href="'+esc(x.url)+'" title="'+esc(x.src)+'">Article ↗</a>'+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Lu')+'</button>':'')+'</div>'+(pubS(x)?'<p class="foot">Publié : '+esc(pubS(x))+'</p>':'');
+ '<div class="acts">'+(x.url?'<a class="btn" href="'+esc(x.url)+'" title="'+esc(x.src)+'">Article ↗</a>':'')+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Lu')+'</button>':'')+'</div>'+(pubS(x)?'<p class="foot">Publié : '+esc(pubS(x))+'</p>':'');
  const k=order.indexOf(id);const pv=document.getElementById('prev'),nx=document.getElementById('next');
  pv.disabled=k<=0;nx.disabled=k<0||k>=order.length-1;
  document.getElementById('pos').textContent=k>=0?(k+1)+' / '+order.length:'';
