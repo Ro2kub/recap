@@ -2458,61 +2458,91 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Alexander Zverev",
     10350,
     "Alexander_Zverev",
-    "https://www.atptour.com/-/media/alias/player-headshot/z355"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/z355",
+     "https://www.atptour.com/-/media/alias/player-headshot/z355"
+    ]
    ],
    [
     "Jannik Sinner",
     7950,
     "Jannik_Sinner",
-    "https://www.atptour.com/-/media/alias/player-headshot/s0ag"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/s0ag",
+     "https://www.atptour.com/-/media/alias/player-headshot/s0ag"
+    ]
    ],
    [
     "Carlos Alcaraz",
     7600,
     "Carlos_Alcaraz",
-    "https://www.atptour.com/-/media/alias/player-headshot/a0e2"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/a0e2",
+     "https://www.atptour.com/-/media/alias/player-headshot/a0e2"
+    ]
    ],
    [
     "Ben Shelton",
     5570,
     "Ben_Shelton",
-    "https://www.atptour.com/-/media/alias/player-headshot/s0s1"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/s0s1",
+     "https://www.atptour.com/-/media/alias/player-headshot/s0s1"
+    ]
    ],
    [
     "Daniil Medvedev",
     4220,
     "Daniil_Medvedev",
-    "https://www.atptour.com/-/media/alias/player-headshot/mm58"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/mm58",
+     "https://www.atptour.com/-/media/alias/player-headshot/mm58"
+    ]
    ],
    [
     "Arthur Fils",
     3825,
     "Arthur_Fils",
-    "https://www.atptour.com/-/media/alias/player-headshot/f0f1"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/f0f1",
+     "https://www.atptour.com/-/media/alias/player-headshot/f0f1"
+    ]
    ],
    [
     "Flavio Cobolli",
     3680,
     "Flavio_Cobolli",
-    "https://www.atptour.com/-/media/alias/player-headshot/c0e9"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/c0e9",
+     "https://www.atptour.com/-/media/alias/player-headshot/c0e9"
+    ]
    ],
    [
     "Frances Tiafoe",
     3590,
     "Frances_Tiafoe",
-    "https://www.atptour.com/-/media/alias/player-headshot/td51"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/td51",
+     "https://www.atptour.com/-/media/alias/player-headshot/td51"
+    ]
    ],
    [
     "Taylor Fritz",
     3300,
     "Taylor_Fritz",
-    "https://www.atptour.com/-/media/alias/player-headshot/fb98"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/fb98",
+     "https://www.atptour.com/-/media/alias/player-headshot/fb98"
+    ]
    ],
    [
     "Rafael Jódar",
     3234,
     "Rafael_Jódar",
-    "https://www.atptour.com/-/media/alias/player-headshot/j0dz"
+    [
+     "https://www.atptour.com/-/media/alias/player-gladiator-headshot/j0dz",
+     "https://www.atptour.com/-/media/alias/player-headshot/j0dz"
+    ]
    ]
   ],
   "wta": [
@@ -2635,9 +2665,9 @@ const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'a
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const fmtN=n=>Number(n).toLocaleString('fr-FR');
-const BAD={};window.plBroken=img=>{const f=img.closest('figure');const p=img.parentNode;if(f&&f.dataset.direct){BAD[img.getAttribute('src')]=1;f.removeAttribute('data-direct');const w=WP[f.dataset.wp];if(w&&w.u){img.src=w.u;return}setTimeout(wpFill,50)}p.classList.remove('has');img.remove()};
+const BAD={};window.plBroken=img=>{BAD[img.getAttribute('src')]=1;if(img.dataset.alt){const L=img.dataset.alt.split('|');img.src=L.shift();if(L.length)img.dataset.alt=L.join('|');else delete img.dataset.alt;return}const f=img.closest('figure');const p=img.parentNode;if(f&&f.dataset.direct){BAD[img.getAttribute('src')]=1;f.removeAttribute('data-direct');const w=WP[f.dataset.wp];if(w&&w.u){img.src=w.u;return}setTimeout(wpFill,50)}p.classList.remove('has');img.remove()};
 let WP={};try{WP=JSON.parse(localStorage.getItem('recap-wp')||'{}')}catch(e){}
-const topRow=(lbl,L)=>'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">'+lbl+'</h3><div class="covers">'+L.map((p,i)=>{const key=p[2]||p[0].replace(/ /g,'_'),w=WP[key],direct=p[3]&&!BAD[p[3]],src=direct?p[3]:(w&&w.u);return '<figure class="cv pl" data-wp="'+esc(key)+'"'+(direct?' data-direct="1"':'')+'><div class="img'+(src?' has':'')+'">'+(src?'<img src="'+esc(src)+'" alt="'+esc(p[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="plBroken(this)">':esc(p[0]))+'<span class="rk">'+(i+1)+'</span></div><figcaption><b>'+esc(p[0])+'</b><span class="pts">'+fmtN(p[1])+' pts</span></figcaption></figure>'}).join('')+'</div>';
+const topRow=(lbl,L)=>'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">'+lbl+'</h3><div class="covers">'+L.map((p,i)=>{const key=p[2]||p[0].replace(/ /g,'_'),w=WP[key],LS=[].concat(p[3]||[]).filter(x=>!BAD[x]),direct=LS.length>0,src=direct?LS[0]:(w&&w.u);return '<figure class="cv pl" data-wp="'+esc(key)+'"'+(direct?' data-direct="1"':'')+'><div class="img'+(src?' has':'')+'">'+(src?'<img src="'+esc(src)+'" alt="'+esc(p[0])+'" loading="lazy" referrerpolicy="no-referrer"'+(direct&&LS.length>1?' data-alt="'+esc(LS.slice(1).join('|'))+'"':'')+' onerror="plBroken(this)">':esc(p[0]))+'<span class="rk">'+(i+1)+'</span></div><figcaption><b>'+esc(p[0])+'</b><span class="pts">'+fmtN(p[1])+' pts</span></figcaption></figure>'}).join('')+'</div>';
 const tennisTop=()=>{const R=D.rankings;if(!R)return '';const dt=R.maj?new Date(R.maj+'T12:00:00'):null;
  return topRow('Top 10 ATP',R.atp||[])+topRow('Top 10 WTA',R.wta||[])+'<p class="foot" style="margin:2px 0 8px">Classements'+(dt?' du '+dt.getDate()+' '+MO[dt.getMonth()]:'')+(R.src?' · '+esc(R.src):'')+' · photos ATP, WTA</p>'};
 let wpBusy=false;
