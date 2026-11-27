@@ -2489,7 +2489,7 @@ const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'a
 
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
-const musCovers=()=>{const m=(D.mdays||[]).filter(x=>x.date>=D.date);const L=m.flatMap(x=>{const dt=new Date(x.date+'T12:00:00');const day=x.date===D.date?'auj.':dt.getDate()+' '+MO[dt.getMonth()];return x.t.filter(r=>r[2]!=='Single'||CV[r[0]+' – '+r[1]]).map(r=>{const k=r[0]+' – '+r[1],u=CV[k];const dz=!u&&DZ[k];const src=u||(dz&&dz.u);return '<figure class="cv mus" data-k="'+esc(k)+'" data-a="'+esc(r[0])+'" data-t="'+esc(r[1])+'"'+(u?' data-ok="1"':'')+'><div class="img'+(src?' has':'')+'">'+(src?'<img src="'+esc(src)+'" alt="'+esc(r[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.parentNode.textContent=this.alt">'+(dz&&dz.kind==='artist'?'<span class="badge">Photo artiste</span>':''):esc(r[1]))+'</div><figcaption>'+esc(r[1])+'<small>'+esc(r[0])+' · '+esc(r[2]||'')+' · '+day+'</small></figcaption></figure>'})});return L.length?'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">Les pochettes</h3><div class="covers">'+L.join('')+'</div>':''};
+const musCovers=()=>{const m=(D.mdays||[]).filter(x=>x.date>=D.date);const L=m.flatMap(x=>{const dt=new Date(x.date+'T12:00:00');const day=x.date===D.date?'auj.':dt.getDate()+' '+MO[dt.getMonth()];return x.t.filter(r=>r[2]!=='Single'||CV[r[0]+' – '+r[1]]).map(r=>{const k=r[0]+' – '+r[1],u=CV[k];const dz=!u&&DZ[k];const src=u||(dz&&dz.u);return '<figure class="cv mus" data-k="'+esc(k)+'" data-a="'+esc(r[0])+'" data-t="'+esc(r[1])+'"'+(u?' data-ok="1"':'')+'><div class="img'+(src?' has':'')+'">'+(src?'<img src="'+esc(src)+'" alt="'+esc(r[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="dzBroken(this)">'+(dz&&dz.kind==='artist'?'<span class="badge">Photo artiste</span>':''):esc(r[1]))+'</div><figcaption>'+esc(r[1])+'<small>'+esc(r[0])+' · '+esc(r[2]||'')+' · '+day+'</small></figcaption></figure>'})});return L.length?'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">Les pochettes</h3><div class="covers">'+L.join('')+'</div>':''};
 const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return musCovers()+'<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
  return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+'<em class="t-'+({'Album':'album','EP':'ep','Single':'single'}[r[2]]||'x')+'">'+esc(r[2]||'À confirmer')+'</em>'+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
 const CV=D.covers||{};
@@ -2560,18 +2560,27 @@ const jsonp=(url)=>new Promise((ok,ko)=>{const cb='dz'+Math.random().toString(36
  window[cb]=d=>{cleanup();ok(d)};sc.onerror=()=>{cleanup();ko()};sc.src=url+(url.includes('?')?'&':'?')+'output=jsonp&callback='+cb;document.head.appendChild(sc)});
 const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 let dzBusy=false;
-async function dzFill(){if(dzBusy)return;const figs=[...document.querySelectorAll('.cv.mus:not([data-ok])')].filter(f=>!DZ[f.dataset.k]);if(!figs.length)return;dzBusy=true;let changed=false;
- for(const f of figs){const a=f.dataset.a,t=f.dataset.t,k=f.dataset.k,a1=a.split(/ & | feat\.? | x /i)[0];
-  try{const r=await jsonp('https://api.deezer.com/search/album?q='+encodeURIComponent('artist:"'+a1+'" album:"'+t+'"')+'&limit=5');
-   const hit=(r.data||[]).find(x=>norm(x.title).startsWith(norm(t))&&norm(x.artist&&x.artist.name).includes(norm(a1).slice(0,5)));
-   if(hit){DZ[k]={u:hit.cover_medium,kind:'album'};changed=true;continue}
-   const ra=await jsonp('https://api.deezer.com/search/artist?q='+encodeURIComponent(a1)+'&limit=3');
-   const ah=(ra.data||[]).find(x=>norm(x.name)===norm(a1));
-   if(ah&&ah.picture_medium&&!/\/artist\/\/|images\/artist\/\//.test(ah.picture_medium)){DZ[k]={u:ah.picture_medium,kind:'artist'};changed=true}
-   else DZ[k]={u:'',kind:'none'};
-  }catch(e){break}}
+const DZTTL=12*3600e3;
+async function dzOne(f){const a=f.dataset.a,t=f.dataset.t,k=f.dataset.k,a1=a.split(/ & | feat\.? | x |, /i)[0].trim();
+ const na=norm(a1),nt=norm(t.replace(/\(.*?\)/g,''));
+ const okArt=x=>{const n=norm(x&&x.name);return n===na||n.startsWith(na)||na.startsWith(n)};
+ const pick=r=>(r.data||[]).find(x=>{const n=norm(x.title);return (n.startsWith(nt)||nt.startsWith(n))&&okArt(x.artist)});
+ let r=await jsonp('https://api.deezer.com/search/album?q='+encodeURIComponent('artist:"'+a1+'" album:"'+t+'"')+'&limit=10');let hit=pick(r);
+ if(!hit){r=await jsonp('https://api.deezer.com/search/album?q='+encodeURIComponent(a1+' '+t)+'&limit=10');hit=pick(r)}
+ if(!hit){r=await jsonp('https://api.deezer.com/search?q='+encodeURIComponent(a1+' '+t)+'&limit=10');const tr=(r.data||[]).find(x=>okArt(x.artist)&&x.album&&(norm(x.album.title).startsWith(nt)||norm(x.title).startsWith(nt)));if(tr)hit={cover_medium:tr.album.cover_medium}}
+ if(hit&&hit.cover_medium)return {u:hit.cover_medium,kind:'album'};
+ const ra=await jsonp('https://api.deezer.com/search/artist?q='+encodeURIComponent(a1)+'&limit=5');
+ const ah=(ra.data||[]).find(x=>norm(x.name)===na)||(ra.data||[]).find(okArt);
+ if(ah&&ah.picture_medium&&!/\/artist\/\/|images\/artist\/\//.test(ah.picture_medium))return {u:ah.picture_medium,kind:'artist'};
+ return {u:'',kind:'none',at:Date.now()}}
+async function dzFill(){if(dzBusy)return;
+ const figs=[...document.querySelectorAll('.cv.mus:not([data-ok])')].filter(f=>{const c=DZ[f.dataset.k];return !c||(c.kind==='none'&&Date.now()-(c.at||0)>DZTTL)});
+ if(!figs.length)return;dzBusy=true;let changed=false;
+ for(let i=0;i<figs.length;i+=3){const res=await Promise.all(figs.slice(i,i+3).map(f=>dzOne(f).then(v=>[f.dataset.k,v]).catch(()=>null)));
+  res.forEach(x=>{if(x){DZ[x[0]]=x[1];if(x[1].u)changed=true}})}
  dzBusy=false;try{localStorage.setItem('recap-dz',JSON.stringify(DZ))}catch(e){}
  if(changed&&document.querySelector('.cv.mus'))render()}
+window.dzBroken=img=>{const f=img.closest('figure');const p=img.parentNode;p.classList.remove('has');p.textContent=img.alt;if(f&&f.dataset.ok){delete CV[f.dataset.k];f.removeAttribute('data-ok');setTimeout(dzFill,50)}};
 {const r0=render;render=function(){r0();try{setTimeout(dzFill,50)}catch(e){}}}
 window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));try{window.scrollTo(0,0)}catch(e){}render()});
 const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
