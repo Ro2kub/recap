@@ -127,7 +127,11 @@ details[open] summary::after{content:"–"}
 .sh .lede{font-size:17px;margin:0 0 18px}
 .sh h4{font:650 15px "Inter Tight",sans-serif;margin:18px 0 8px}
 .sh ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
-.sh .why{margin:0;padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);font-size:15px}
+.whyb{margin:22px 0 0;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.whyb h4{margin:0 0 6px;color:var(--c);display:flex;align-items:center;gap:8px;font-size:16px}
+.whyb h4 svg{flex:none}
+.whyb p{margin:0;font-size:16px;font-weight:500;line-height:1.45}
+.pos{align-self:center;font-size:13px;color:var(--mute);white-space:nowrap}
 .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font-size:20px;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
 .btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font:500 15px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
@@ -172,7 +176,7 @@ details[open] summary::after{content:"–"}
   </section>
   <p class="foot" style="margin-top:22px">Clique sur un titre pour ouvrir sa fiche détaillée. « Marquer comme lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
 </main>
-<dialog class="sheet glass" id="sheet" aria-labelledby="sh-t"><div class="sh" id="sh"></div><div class="nav"><button id="prev">‹ Précédent</button><button id="next">Suivant ›</button></div></dialog>
+<dialog class="sheet glass" id="sheet" aria-labelledby="sh-t"><div class="sh" id="sh"></div><div class="nav"><button id="prev">‹ Précédent</button><span class="pos" id="pos"></span><button id="next">Suivant ›</button></div></dialog>
 <script id="data" type="application/json">
 {
  "date": "2026-11-27",
@@ -1410,11 +1414,11 @@ function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
  sh.style.setProperty('--c',col(x.sec));
  sh.innerHTML='<button class="x" id="x" aria-label="Fermer">×</button>'+tagS(x.sec,sec.name+(x.grp?' · '+x.grp:''))+'<h3 id="sh-t">'+esc(x.title)+'</h3><p class="lede">'+esc(x.text)+'</p>'+
  (x.points&&x.points.length?'<h4>L\'essentiel</h4><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+
- (x.why?'<h4>Pourquoi c\'est important</h4><p class="why">'+esc(x.why)+'</p>':'')+
- '<div class="acts"><a class="btn" href="'+esc(x.url)+'">Lire l\'article sur '+esc(x.src)+' ↗</a>'+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Marquer comme lu')+'</button>':'')+'</div>'+(pubS(x)?'<p class="foot">Publié : '+esc(pubS(x))+'</p>':'');
+ (x.why?'<div class="whyb"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>Pourquoi c\'est important</h4><p>'+esc(x.why)+'</p></div>':'')+
+ '<div class="acts"><a class="btn" href="'+esc(x.url)+'" title="'+esc(x.src)+'">Article ↗</a>'+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Lu')+'</button>':'')+'</div>'+(pubS(x)?'<p class="foot">Publié : '+esc(pubS(x))+'</p>':'');
  const k=order.indexOf(id);const pv=document.getElementById('prev'),nx=document.getElementById('next');
  pv.disabled=k<=0;nx.disabled=k<0||k>=order.length-1;
- pv.textContent=k>0?'‹ '+ALL[order[k-1]].title:'‹ Précédent';nx.textContent=k>=0&&k<order.length-1?ALL[order[k+1]].title+' ›':'Suivant ›';
+ document.getElementById('pos').textContent=k>=0?(k+1)+' / '+order.length:'';
  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
  dlg.scrollTop=0;}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-id]');if(o&&!dlg.contains(o)){show(o.dataset.id);return}});
