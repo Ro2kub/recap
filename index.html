@@ -286,6 +286,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .cv .img.has{padding:0}
 .cv figcaption{font-size:12.5px;line-height:1.25;margin-top:6px}
 .cv figcaption small{display:block;color:var(--mute)}
+.cv.mus{flex-basis:128px}.cv.mus .img{width:128px;aspect-ratio:1;background:linear-gradient(160deg,color-mix(in srgb,var(--mus) 45%,transparent),var(--glass2))}
 </style>
 </head>
 <body>
@@ -2428,7 +2429,9 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   "Blue Lock T36": "https://images.centprod.com/3025598965903/ebVx1_maxtf1RisNhJ6cdE7ib2PxWeAJumz9GG-diUOOdclDvd5BCw-cover-full.jpg",
   "Jujutsu Kaisen Modulo T2": "https://images.centprod.com/3026900001000/66yE0fMOp2xDD7XXV_1_PqjkKd0gzgyQTLfJgl7t_NKF0kRNUqRRHQ-cover-large.jpg",
   "Hunter x Hunter T39": "https://images.centprod.com/3025598965903/ebVx1_maxtfOB6YI_ztV3rmO3XrkjIOJqTOUCgSZizvzUdi_ndepmQ-cover-full.jpg",
-  "Komi cherche ses mots T28": "https://images.centprod.com/3025598965903/ebVx1_maxtf1RisNhJ6cdAfOtFntjRBFXmDxmnJM9nCcJFbeieb3rw-cover-full.jpg"
+  "Komi cherche ses mots T28": "https://images.centprod.com/3025598965903/ebVx1_maxtf1RisNhJ6cdAfOtFntjRBFXmDxmnJM9nCcJFbeieb3rw-cover-full.jpg",
+  "Leto – Rue André Bréchet": "https://i.scdn.co/image/ab67616d00001e02fad4c9ef1ddb1752d0a82ca3",
+  "RnBoi – Après Minuit": "https://media.e.leclerc/5056556186076_1?fit=fit&wid=450&hei=450"
  }
 }
 </script>
@@ -2486,7 +2489,8 @@ const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'a
 
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
-const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return '<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
+const musCovers=()=>{const m=(D.mdays||[]).filter(x=>x.date>=D.date);const L=m.flatMap(x=>{const dt=new Date(x.date+'T12:00:00');const day=x.date===D.date?'auj.':dt.getDate()+' '+MO[dt.getMonth()];return x.t.filter(r=>r[2]!=='Single'||CV[r[0]+' – '+r[1]]).map(r=>{const k=r[0]+' – '+r[1],u=CV[k];return '<figure class="cv mus"><div class="img'+(u?' has':'')+'">'+(u?'<img src="'+esc(u)+'" alt="'+esc(r[1])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.parentNode.textContent=this.alt">':esc(r[1]))+'</div><figcaption>'+esc(r[1])+'<small>'+esc(r[0])+' · '+esc(r[2]||'')+' · '+day+'</small></figcaption></figure>'})});return L.length?'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">Les pochettes</h3><div class="covers">'+L.join('')+'</div>':''};
+const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return musCovers()+'<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
  return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+'<em class="t-'+({'Album':'album','EP':'ep','Single':'single'}[r[2]]||'x')+'">'+esc(r[2]||'À confirmer')+'</em>'+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
 const CV=D.covers||{};
 const cvH=(t,day)=>'<figure class="cv"><div class="img'+(CV[t[0]]?' has':'')+'">'+(CV[t[0]]?'<img src="'+esc(CV[t[0]])+'" alt="Couverture '+esc(t[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.parentNode.textContent=this.alt.replace(\'Couverture \',\'\')">':esc(t[0]))+'</div><figcaption>'+esc(t[0])+'<small>'+esc(t[1]||'')+' · '+esc(day.replace(/^\S+ /,''))+'</small></figcaption></figure>';
