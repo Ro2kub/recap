@@ -153,7 +153,12 @@ details[open] summary::after{content:"–"}
 .rel{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;line-height:1.3}
 .rel b{font-weight:600}
 .rel span{color:var(--mute)}
-.rel em{font-style:normal;font-size:12px;color:var(--c);margin-left:4px}
+.rel li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.rel em{font-style:normal;font:600 11.5px Inter,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--c);color:var(--c)}
+.rel em.t-album{background:var(--c);color:var(--bg);border-color:var(--c)}
+.rel em.t-ep{border-style:solid}
+.rel em.t-single{border-style:dashed}
+.rel em.t-x{border-color:var(--line);color:var(--mute)}
 .foot{margin-top:20px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 @media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
@@ -1505,7 +1510,7 @@ details[open] summary::after{content:"–"}
     [
      "abel31",
      "OFFICIAL",
-     "Projet"
+     "À confirmer"
     ]
    ]
   },
@@ -1525,7 +1530,7 @@ details[open] summary::after{content:"–"}
     [
      "twinsmatic",
      "ATLAS 2",
-     "Projet"
+     "À confirmer"
     ],
     [
      "Mous-K",
@@ -1540,7 +1545,7 @@ details[open] summary::after{content:"–"}
     [
      "Zamdane",
      "SABR",
-     "Projet"
+     "À confirmer"
     ],
     [
      "Carbonne",
@@ -1591,7 +1596,7 @@ document.getElementById('ag-actu').innerHTML=agH('actu');document.getElementById
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return '<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
- return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+(r[2]?'<em>'+esc(r[2])+'</em>':'')+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
+ return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+'<em class="t-'+({'Album':'album','EP':'ep','Single':'single'}[r[2]]||'x')+'">'+esc(r[2]||'À confirmer')+'</em>'+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
 const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.days.map(d=>'<li class="'+(d.today?'today':'')+'"><time>'+esc(d.d.replace(/^\S+ /,''))+'</time><span>'+d.t.filter((t,i)=>t[2]||i<2).slice(0,3).map(t=>esc(t[0])).join(', ')+'</span></li>').join('')+'</ul></div>'+
  '<div class="mini"><h3>Top ventes au Japon</h3><div class="bars">'+D.oricon.slice(0,5).map(o=>'<div class="bar"><span style="color:var(--ink)">'+esc(o[0])+'</span><span>'+Number(o[1]).toLocaleString('fr-FR')+'</span><i style="width:'+(o[1]/max*100).toFixed(1)+'%"></i></div>').join('')+'</div><p class="foot" style="margin-top:8px">Oricon, octobre 2026</p></div>';
 
