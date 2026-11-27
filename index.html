@@ -265,6 +265,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .me .why{font:600 12.5px Inter,sans-serif;color:var(--c);margin-bottom:6px}
 .me h4{font:500 17px/1.25 "Inter Tight",sans-serif;margin:0 0 6px}
 .me p{margin:0;font-size:13.5px;color:var(--mute)}
+
+/* Pourquoi c'est important : dépliable */
+.more{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:10px}
+.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:var(--ink);padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";position:static;color:inherit;font:500 18px/1 Inter,sans-serif}
+.more[open] summary::after{content:"−"}
+.more h5{margin:16px 0 4px;font:650 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.more p{font-size:15.5px;font-weight:400}
+.more dl{margin:0}.more dt{font-weight:650;font-size:15px;margin-top:6px}.more dd{margin:0 0 2px;font-size:15px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.more[open]>div{animation:in .25s ease-out}}
 </style>
 </head>
 <body>
@@ -404,7 +415,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le même jour, des navires ont heurté des mines dans le détroit d'Ormuz ; le Brent a gagné 1,8 % à 96,31 $."
    ],
    "why": "Le Golfe concentre une grande part de l'offre pétrolière mondiale : chaque incident se répercute vite sur les prix de l'énergie.",
-   "pub": "2026-11-26T18:49"
+   "pub": "2026-11-26T18:49",
+   "plus": {
+    "ctx": "Les Houthis sont un mouvement armé du Yémen, soutenu par l'Iran, en guerre contre une coalition menée par l'Arabie saoudite depuis 2015. Ils visent régulièrement des sites pétroliers saoudiens et la navigation en mer Rouge. Le détroit d'Ormuz, entre l'Iran et Oman, est le passage obligé du pétrole exporté par le Golfe.",
+    "mots": [
+     [
+      "Brent",
+      "le prix de référence du pétrole en Europe, en dollars par baril (159 litres)."
+     ],
+     [
+      "Détroit d'Ormuz",
+      "un bras de mer étroit par lequel transite environ un cinquième du pétrole mondial."
+     ]
+    ],
+    "concret": "Quand le pétrole monte, le prix de l'essence, du fioul et du transport suit en quelques semaines, et l'inflation avec."
+   }
   },
   {
    "sec": "entreprises",
@@ -420,7 +445,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les droits de douane américains, moins sévères que prévu, ont rassuré."
    ],
    "why": "Les marchés surveillent aussi la politique française à cinq mois de la présidentielle.",
-   "pub": "2026-11-26T18:49"
+   "pub": "2026-11-26T18:49",
+   "plus": {
+    "ctx": "Le CAC 40 regroupe les 40 plus grandes entreprises cotées à la Bourse de Paris (TotalEnergies, LVMH, Airbus…). Il venait de reculer deux jours de suite par crainte des droits de douane américains ; l'annonce, jugée moins dure que prévu, a rassuré.",
+    "mots": [
+     [
+      "Indice boursier",
+      "un chiffre qui résume l'évolution du prix d'un groupe d'actions."
+     ],
+     [
+      "Droits de douane",
+      "une taxe payée sur les produits importés."
+     ]
+    ],
+    "concret": "La Bourse influence l'épargne placée en actions (PEA, assurance-vie en unités de compte) et la capacité des entreprises à investir."
+   }
   },
   {
    "sec": "tennis",
@@ -436,7 +475,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Demi-finale Tchéquie – Italie ce vendredi à 16 h, sur beIN Sports 3."
    ],
    "why": "L'Italie, à domicile, vise un nouveau titre ; la France a été éliminée en septembre par le Canada (3-1).",
-   "pub": "2026-11-27T09:12"
+   "pub": "2026-11-27T09:12",
+   "plus": {
+    "ctx": "La Coupe Davis est la compétition de tennis par équipes nationales. Depuis la réforme, les 8 meilleures équipes se retrouvent pour une phase finale sur une semaine, en matchs à élimination directe : deux simples et, si besoin, un double décisif.",
+    "mots": [
+     [
+      "Final 8",
+      "la phase finale à 8 équipes, quarts, demies puis finale."
+     ],
+     [
+      "Dur",
+      "une surface en résine, rapide, comme à l'US Open."
+     ]
+    ],
+    "concret": "L'Italie, tenante du titre et à domicile, est favorite ; la finale se joue dimanche."
+   }
   }
  ],
  "agenda": [
@@ -559,7 +612,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les négociations de paix sur l'Ukraine, menées avec les États-Unis et les Européens, se poursuivent sans percée."
    ],
    "why": "Un durcissement de Washington pèserait sur le rapport de force dans les discussions de paix et sur la sécurité européenne.",
-   "pub": "2026-11-26T15:55"
+   "pub": "2026-11-26T15:55",
+   "plus": {
+    "ctx": "Depuis l'invasion de l'Ukraine en 2022, les États-Unis sont le principal soutien militaire de Kyiv. Donald Trump alterne entre ouverture envers Moscou et pression, ce qui rend la position américaine difficile à prévoir pour les Européens.",
+    "mots": [
+     [
+      "Négociations de paix",
+      "les discussions pour obtenir un cessez-le-feu puis un accord durable entre la Russie et l'Ukraine."
+     ]
+    ],
+    "concret": "Un soutien américain plus ferme renforce l'Ukraine à la table des négociations ; un soutien plus mou pousserait l'Europe à dépenser davantage pour sa défense."
+   }
   },
   {
    "sec": "conflits",
@@ -575,7 +638,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Un cessez-le-feu est pourtant officiellement en vigueur."
    ],
    "why": "La menace d'un déplacement massif fragilise un cessez-le-feu déjà précaire et risque d'aggraver la crise humanitaire.",
-   "pub": "2026-11-26T13:34"
+   "pub": "2026-11-26T13:34",
+   "plus": {
+    "ctx": "Après la guerre lancée par l'attaque du Hamas du 7 octobre 2023, un cessez-le-feu fragile est en place à Gaza. Israël exige le désarmement du Hamas, qui contrôlait le territoire. Déplacer de force une population est contraire au droit international.",
+    "mots": [
+     [
+      "Hamas",
+      "le mouvement islamiste palestinien armé qui gouvernait Gaza."
+     ],
+     [
+      "Cessez-le-feu",
+      "un arrêt des combats convenu entre les parties, sans être encore un accord de paix."
+     ]
+    ],
+    "concret": "Le risque est une reprise de la guerre et une aggravation de la crise humanitaire pour plus de deux millions d'habitants."
+   }
   },
   {
    "sec": "conflits",
@@ -591,7 +668,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le même jour, des navires ont heurté des mines dans le détroit d'Ormuz ; le Brent a gagné 1,8 % à 96,31 $."
    ],
    "why": "Le Golfe concentre une grande part de l'offre pétrolière mondiale : chaque incident se répercute vite sur les prix de l'énergie.",
-   "pub": "2026-11-26T15:52"
+   "pub": "2026-11-26T15:52",
+   "plus": {
+    "ctx": "Aramco est la compagnie pétrolière d'État saoudienne, la plus grande du monde. Une raffinerie transforme le pétrole brut en carburants. Les Houthis du Yémen, voisin du sud, ont déjà frappé des sites d'Aramco par le passé.",
+    "mots": [
+     [
+      "Raffinerie",
+      "une usine qui transforme le pétrole brut en essence, gazole, kérosène."
+     ]
+    ],
+    "concret": "Chaque attaque fait monter le prix du baril, et donc à terme celui du carburant à la pompe."
+   }
   },
   {
    "sec": "conflits",
@@ -606,7 +693,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Pyongyang aurait interrompu temporairement ses envois sur fond de différend diplomatique avec Moscou."
    ],
    "why": "Si elle se confirme, la pause priverait la Russie d'une source importante de munitions et de missiles.",
-   "pub": "2026-11-26T09:10"
+   "pub": "2026-11-26T09:10",
+   "plus": {
+    "ctx": "Selon plusieurs gouvernements, la Corée du Nord fournit depuis 2023 des obus et des missiles à la Russie pour sa guerre en Ukraine, en échange d'aide économique et technologique. L'information de cette pause vient d'un seul service, ukrainien, donc partie au conflit.",
+    "mots": [
+     [
+      "HUR",
+      "le service de renseignement militaire ukrainien."
+     ]
+    ],
+    "concret": "Si c'est vrai, la Russie aurait moins de munitions ; tant que ce n'est pas confirmé par d'autres sources, il faut rester prudent."
+   }
   },
   {
    "sec": "conflits",
@@ -621,7 +718,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le Premier ministre arménien annonce un retrait complet dans les prochaines années."
    ],
    "why": "Erevan continue de prendre ses distances avec Moscou, un basculement géopolitique majeur dans le Caucase.",
-   "pub": "2026-11-26T14:11"
+   "pub": "2026-11-26T14:11",
+   "plus": {
+    "ctx": "L'Arménie est historiquement alliée de la Russie, qui gardait une partie de ses frontières. Après la perte du Haut-Karabakh face à l'Azerbaïdjan en 2023, sans aide russe, Erevan s'est tourné vers l'Europe et les États-Unis.",
+    "mots": [
+     [
+      "Caucase",
+      "la région entre la mer Noire et la mer Caspienne : Arménie, Géorgie, Azerbaïdjan."
+     ]
+    ],
+    "concret": "C'est un recul de l'influence russe dans une région où passent des routes du gaz et du pétrole."
+   }
   },
   {
    "sec": "conflits",
@@ -637,7 +744,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Des milliers de personnes ont manifesté à Erbil, la capitale kurde."
    ],
    "why": "Les tensions entre Bagdad et Erbil touchent au partage des revenus et à l'autonomie kurde, et peuvent déstabiliser la région.",
-   "pub": "2026-11-26T18:28"
+   "pub": "2026-11-26T18:28",
+   "plus": {
+    "ctx": "Le Kurdistan irakien est une région autonome au nord de l'Irak, avec son gouvernement à Erbil. Il gérait lui-même certains postes-frontières et leurs recettes douanières, source de conflit avec le pouvoir central de Bagdad.",
+    "mots": [
+     [
+      "Région autonome",
+      "un territoire qui a son propre gouvernement mais reste dans le pays."
+     ]
+    ],
+    "concret": "Ces tensions peuvent bloquer des échanges commerciaux et fragiliser une région déjà instable."
+   }
   },
   {
    "sec": "conflits",
@@ -653,7 +770,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le Straits Times présente l'opération comme le plus gros contrat de ce type à l'OTAN."
    ],
    "why": "Les achats groupés se multiplient en Europe pour se réarmer plus vite et à moindre coût.",
-   "pub": "2026-11-26T16:07"
+   "pub": "2026-11-26T16:07",
+   "plus": {
+    "ctx": "Depuis la guerre en Ukraine, les pays européens réarment. Acheter ensemble permet d'obtenir de meilleurs prix et du matériel identique, plus facile à utiliser en commun. BAE Systems est un grand groupe d'armement britannique.",
+    "mots": [
+     [
+      "OTAN",
+      "l'alliance militaire de 32 pays d'Europe et d'Amérique du Nord."
+     ],
+     [
+      "Véhicule de combat",
+      "un blindé qui transporte et protège des soldats."
+     ]
+    ],
+    "concret": "La hausse des budgets de défense profite à l'industrie d'armement, et pèse sur les budgets publics."
+   }
   },
   {
    "sec": "politique",
@@ -669,7 +800,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "Une note abaissée renchérirait le coût de la dette de l'État, et donc la marge de manœuvre budgétaire pour 2027.",
    "src": "ABC Bourse",
    "url": "https://www.abcbourse.com/marches/cac-40-la-bourse-de-paris-avance-prudemment-avant-la-reouverture-de-wall-street_706773",
-   "pub": "2026-11-27T09:26"
+   "pub": "2026-11-27T09:26",
+   "plus": {
+    "ctx": "La croissance mesure si l'économie produit plus ou moins qu'avant. Un chiffre négatif signifie que l'activité recule. Les agences de notation, comme S&P, évaluent la capacité de la France à rembourser sa dette, qui dépasse 3 000 milliards d'euros.",
+    "mots": [
+     [
+      "PIB",
+      "la valeur de tout ce qui est produit dans le pays."
+     ],
+     [
+      "Note de crédit",
+      "une sorte de bulletin de confiance (AAA, AA, A…) donné aux pays qui empruntent."
+     ]
+    ],
+    "concret": "Une note plus basse fait monter les taux d'intérêt payés par l'État ; ça peut aussi renchérir les crédits immobiliers et réduire la marge pour les dépenses publiques."
+   }
   },
   {
    "sec": "politique",
@@ -685,7 +830,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "En cas de désaccord persistant, l'Assemblée a le dernier mot."
    ],
    "why": "Le budget de la Sécurité sociale fixe les dépenses de santé, de retraite et de famille : son adoption conditionne de nombreuses mesures au 1er janvier.",
-   "pub": "2026-11-26T09:41"
+   "pub": "2026-11-26T09:41",
+   "plus": {
+    "ctx": "Chaque automne, le Parlement vote le budget de la Sécurité sociale (PLFSS). Quand Assemblée et Sénat ne votent pas le même texte, une commission mixte paritaire cherche un compromis. Si elle échoue, l'Assemblée finit par trancher.",
+    "mots": [
+     [
+      "PLFSS",
+      "projet de loi de financement de la Sécurité sociale."
+     ],
+     [
+      "CMP",
+      "7 députés et 7 sénateurs chargés de trouver un texte commun."
+     ]
+    ],
+    "concret": "Ce budget décide des remboursements de santé, des pensions et des allocations familiales de l'an prochain."
+   }
   },
   {
    "sec": "politique",
@@ -701,7 +860,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "La mesure doit encore survivre à la suite de la navette budgétaire."
    ],
    "why": "C'est un signal sur la fiscalité des géants du numérique, un sujet récurrent entre la France et les États-Unis.",
-   "pub": "2026-11-26T13:13"
+   "pub": "2026-11-26T13:13",
+   "plus": {
+    "ctx": "Un abattement fiscal réduit la base sur laquelle une taxe est calculée. Les plateformes vidéo en bénéficiaient pour une taxe sur la diffusion de vidéos. Le Sénat estime que ces géants n'ont plus besoin de ce coup de pouce.",
+    "mots": [
+     [
+      "Navette",
+      "l'aller-retour d'un texte entre Assemblée et Sénat jusqu'à son adoption."
+     ]
+    ],
+    "concret": "La mesure peut encore être supprimée ; si elle reste, ces plateformes paieront plus d'impôts en France."
+   }
   },
   {
    "sec": "politique",
@@ -716,7 +885,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Il met en garde contre un passage du budget par ordonnances, qui alourdirait la facture."
    ],
    "why": "Le Sénat représente les collectivités : ce bras de fer pèse sur les finances des communes et des départements en 2027.",
-   "pub": "2026-11-26T18:07"
+   "pub": "2026-11-26T18:07",
+   "plus": {
+    "ctx": "Pour réduire le déficit, l'État demande aux communes, départements et régions de contribuer. Le Sénat, élu par les élus locaux, défend leurs finances. Les ordonnances permettraient au gouvernement d'adopter le budget sans vote final du Parlement si les délais sont dépassés.",
+    "mots": [
+     [
+      "Ordonnance",
+      "un texte pris par le gouvernement à la place d'une loi, dans des cas prévus par la Constitution."
+     ]
+    ],
+    "concret": "Moins d'argent pour les collectivités, c'est moins d'investissements locaux : écoles, routes, équipements."
+   }
   },
   {
    "sec": "politique",
@@ -732,7 +911,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "La convocation du Congrès (députés et sénateurs réunis à Versailles) n'est pas tranchée."
    ],
    "why": "Une révision constitutionnelle demande une majorité des trois cinquièmes au Congrès, difficile à réunir.",
-   "pub": "2026-11-26T16:35"
+   "pub": "2026-11-26T16:35",
+   "plus": {
+    "ctx": "La règle d'or obligerait l'État à équilibrer ses comptes, à inscrire dans la Constitution. Modifier la Constitution demande le vote des deux assemblées puis soit un référendum, soit le Congrès à Versailles avec 3/5 des voix.",
+    "mots": [
+     [
+      "Congrès",
+      "la réunion des députés et sénateurs à Versailles pour réviser la Constitution."
+     ]
+    ],
+    "concret": "Elle limiterait le recours à l'emprunt, mais aussi la marge de l'État pour relancer l'économie en cas de crise."
+   }
   },
   {
    "sec": "politique",
@@ -748,7 +937,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le financement passe par une taxe sur les assurances modifiée."
    ],
    "why": "Les feux de forêt s'étendent chaque été : la question du financement des secours devient structurelle.",
-   "pub": "2026-11-26T23:28"
+   "pub": "2026-11-26T23:28",
+   "plus": {
+    "ctx": "Les SDIS sont les services départementaux d'incendie et de secours, c'est-à-dire les pompiers. Leur financement repose surtout sur les départements. Avec les étés plus chauds, les besoins augmentent.",
+    "mots": [
+     [
+      "Dégrèvement",
+      "une réduction ou annulation d'impôt accordée après coup."
+     ]
+    ],
+    "concret": "Les entreprises sinistrées paieront moins d'impôts locaux et les pompiers auront plus de moyens."
+   }
   },
   {
    "sec": "politique",
@@ -764,7 +963,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Il annonce qu'il prendra bientôt du recul à l'AMF."
    ],
    "why": "L'AMF pèse dans le débat public ; la double casquette de Lisnard en fait une tribune pour sa campagne.",
-   "pub": "2026-11-26T18:09"
+   "pub": "2026-11-26T18:09",
+   "plus": {
+    "ctx": "L'Association des maires de France représente les maires auprès du gouvernement. David Lisnard, maire de Cannes, a fondé son parti, Nouvelle Énergie, et vise la présidentielle de 2027.",
+    "mots": [
+     [
+      "AMF",
+      "Association des maires de France."
+     ]
+    ],
+    "concret": "Il cumule une tribune nationale et une candidature, ce qui fait débat sur la neutralité de l'association."
+   }
   },
   {
    "sec": "politique",
@@ -780,7 +989,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les marchés jugent ces nominations synonymes de continuité ; la BCE envisageait déjà une hausse de taux en octobre."
    ],
    "why": "La BCE fixe les taux d'intérêt de la zone euro, qui influencent crédits immobiliers, épargne et inflation.",
-   "pub": "2026-11-26T16:01"
+   "pub": "2026-11-26T16:01",
+   "plus": {
+    "ctx": "La Banque centrale européenne gère l'euro et fixe les taux d'intérêt pour les 20 pays de la zone euro. Son président a une grande influence sur l'économie européenne. Christine Lagarde la préside depuis 2019.",
+    "mots": [
+     [
+      "Taux directeur",
+      "le taux auquel les banques empruntent à la BCE ; il influence tous les autres taux."
+     ]
+    ],
+    "concret": "Si la BCE monte ses taux, les crédits coûtent plus cher mais l'épargne rapporte plus, et l'inflation est freinée."
+   }
   },
   {
    "sec": "tech",
@@ -796,7 +1015,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Nouveau recul d'environ 6 % attendu en 2027, avant un possible rebond de 6 % en 2028."
    ],
    "why": "Les puces mémoire sont aspirées par les serveurs d'IA : le boom de l'IA renchérit l'électronique grand public.",
-   "pub": "2026-11-26T16:15"
+   "pub": "2026-11-26T16:15",
+   "plus": {
+    "ctx": "Les smartphones utilisent beaucoup de mémoire (RAM et stockage). Les fabricants de puces mémoire privilégient désormais les serveurs d'intelligence artificielle, plus rentables, ce qui fait grimper les prix pour tous les autres.",
+    "mots": [
+     [
+      "Puce mémoire",
+      "le composant qui stocke les données d'un appareil."
+     ],
+     [
+      "Counterpoint",
+      "un cabinet d'études spécialisé dans les marchés de la tech."
+     ]
+    ],
+    "concret": "Téléphones, ordinateurs et objets connectés risquent de coûter plus cher, et les gens gardent leurs appareils plus longtemps."
+   }
   },
   {
    "sec": "tech",
@@ -812,7 +1045,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Des prêteurs ont aussi gelé des milliards de financements liés à des clouds chinois."
    ],
    "why": "Washington cherche à empêcher les puces avancées d'arriver en Chine via des pays tiers.",
-   "pub": "2026-11-26T07:13"
+   "pub": "2026-11-26T07:13",
+   "plus": {
+    "ctx": "Nvidia fabrique les puces les plus utilisées pour l'IA. Les États-Unis interdisent d'en vendre les plus puissantes à la Chine et soupçonnent des pays d'Asie du Sud-Est de servir d'intermédiaires. L'information n'est pas confirmée officiellement.",
+    "mots": [
+     [
+      "Contrôle des exportations",
+      "des règles qui interdisent de vendre certaines technologies à certains pays."
+     ]
+    ],
+    "concret": "C'est un épisode de plus de la guerre technologique entre États-Unis et Chine, qui pèse sur les prix et les chaînes d'approvisionnement."
+   }
   },
   {
    "sec": "tech",
@@ -828,7 +1071,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "L'action a gagné 5,35 % à 36,07 €."
    ],
    "why": "Ce type de capteur équipe smartphones, robots et voitures : un marché clé pour l'industrie électronique européenne.",
-   "pub": "2026-11-26T17:39"
+   "pub": "2026-11-26T17:39",
+   "plus": {
+    "ctx": "STMicroelectronics est un fabricant franco-italien de puces électroniques. Son site de Rousset, près d'Aix-en-Provence, produit des composants pour l'automobile, l'industrie et les objets connectés.",
+    "mots": [
+     [
+      "Capteur de distance (temps de vol)",
+      "un composant qui mesure une distance avec un rayon lumineux, utilisé pour l'autofocus ou la détection de présence."
+     ]
+    ],
+    "concret": "Ce type de capteur sert aussi en sécurité et domotique ; l'investissement maintient de l'emploi industriel en France."
+   }
   },
   {
    "sec": "tech",
@@ -843,7 +1096,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le secteur technologique du Stoxx 600 a gagné 2,87 %, Wall Street étant fermée."
    ],
    "why": "Les semi-conducteurs restent le baromètre de la confiance des investisseurs dans l'IA.",
-   "pub": "2026-11-26T18:49"
+   "pub": "2026-11-26T18:49",
+   "plus": {
+    "ctx": "Les semi-conducteurs sont les puces électroniques. Soitec, STMicroelectronics et ASML sont les champions européens. ASML fabrique les machines indispensables pour graver les puces les plus avancées.",
+    "mots": [
+     [
+      "Stoxx 600",
+      "un indice des 600 plus grandes entreprises cotées en Europe."
+     ]
+    ],
+    "concret": "Leur Bourse reflète l'optimisme ou l'inquiétude des investisseurs sur l'IA et l'électronique."
+   }
   },
   {
    "sec": "tech",
@@ -859,7 +1122,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Des scientifiques doutent de sa rentabilité et de la capacité à refroidir les puces dans l'espace."
    ],
    "why": "L'énergie et l'espace manquent sur Terre pour les data centers : la course explore des solutions extrêmes.",
-   "pub": "2026-11-25T21:17"
+   "pub": "2026-11-25T21:17",
+   "plus": {
+    "ctx": "Les data centers qui font tourner l'IA consomment énormément d'électricité et d'eau. SpaceX propose de placer des ordinateurs dans l'espace, alimentés par le soleil. La FCC est l'autorité américaine qui attribue les fréquences et autorise les satellites.",
+    "mots": [
+     [
+      "Orbite",
+      "la trajectoire d'un satellite autour de la Terre."
+     ]
+    ],
+    "concret": "Si le projet avance, il encombrera encore plus l'espace, ce qui inquiète astronomes et autres opérateurs de satellites."
+   }
   },
   {
    "sec": "tech",
@@ -875,7 +1148,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le travail ne couvre pas tous les composants de l'application."
    ],
    "why": "Prouver mathématiquement le code de sécurité pourrait devenir la norme pour les logiciels critiques.",
-   "pub": "2026-11-10T13:00"
+   "pub": "2026-11-10T13:00",
+   "plus": {
+    "ctx": "Signal est une messagerie réputée pour son chiffrement, dont le protocole est aussi utilisé par WhatsApp. Une preuve formelle est une démonstration mathématique, vérifiée par un ordinateur, qu'un programme fait exactement ce qu'il doit faire.",
+    "mots": [
+     [
+      "Chiffrement de bout en bout",
+      "seuls l'expéditeur et le destinataire peuvent lire le message."
+     ],
+     [
+      "Preuve formelle",
+      "une démonstration mathématique vérifiée par machine, sans laisser de place au doute."
+     ]
+    ],
+    "concret": "À terme, les logiciels de sécurité (banque, contrôle d'accès, santé) pourraient être prouvés sûrs plutôt que simplement testés."
+   }
   },
   {
    "sec": "tech",
@@ -891,7 +1178,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Déploiement élargi prévu en décembre."
    ],
    "why": "Signe que le coût de calcul des usages intensifs pèse sur les fournisseurs d'IA.",
-   "pub": "2026-11-25T21:03"
+   "pub": "2026-11-25T21:03",
+   "plus": {
+    "ctx": "Les abonnements à ChatGPT donnent un nombre limité de requêtes sur les modèles les plus puissants. Ces requêtes coûtent cher en calcul à OpenAI, qui ajuste ses règles d'usage.",
+    "mots": [
+     [
+      "Quota",
+      "le nombre maximum d'utilisations autorisées sur une période."
+     ]
+    ],
+    "concret": "Les utilisateurs intensifs risquent d'atteindre leurs limites plus vite et de devoir passer à une offre plus chère."
+   }
   },
   {
    "sec": "securite",
@@ -906,7 +1203,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Mesure adoptée le 12 novembre 2026."
    ],
    "why": "Un nouveau marché potentiel pour les intégrateurs vidéo, mais aussi un débat sur la surveillance des élèves.",
-   "pub": "2026-11-18T16:03"
+   "pub": "2026-11-18T16:03",
+   "plus": {
+    "ctx": "La Région gère les lycées (bâtiments, équipements). Jusqu'ici, les caméras couvraient surtout les abords et entrées. Filmer à l'intérieur suppose de respecter les règles de la CNIL : finalité précise, information des élèves, pas de caméras dans les salles de classe ou lieux intimes.",
+    "mots": [
+     [
+      "Vidéoprotection",
+      "le terme légal pour les caméras qui filment des lieux ouverts au public."
+     ],
+     [
+      "CNIL",
+      "l'autorité qui protège les données personnelles et contrôle la vidéosurveillance."
+     ]
+    ],
+    "concret": "Pour toi, c'est potentiellement des marchés publics d'installation et de maintenance dans les lycées franciliens."
+   }
   },
   {
    "sec": "securite",
@@ -922,7 +1233,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Programme chiffré à 2,736 millions d'euros TTC."
    ],
    "why": "Les grandes villes continuent d'investir massivement : un indicateur de la demande publique en VS.",
-   "pub": "2026-11-18T16:01"
+   "pub": "2026-11-18T16:01",
+   "plus": {
+    "ctx": "Les grandes villes financent elles-mêmes leurs réseaux de caméras, reliés à un centre de supervision urbain où des opérateurs regardent les images. Toulouse fait partie des villes les plus équipées.",
+    "mots": [
+     [
+      "CSU",
+      "centre de supervision urbain, la salle où sont visionnées les caméras de la ville."
+     ]
+    ],
+    "concret": "Environ 18 000 € par caméra installée en moyenne ici : un repère utile pour estimer des marchés comparables."
+   }
   },
   {
    "sec": "securite",
@@ -936,7 +1257,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Une réunion publique a rassemblé des opposants au projet de vidéoprotection.",
     "Ils dénoncent une « atteinte aux libertés individuelles » et doutent de son efficacité."
    ],
-   "why": "L'acceptabilité locale reste un frein aux projets de vidéoprotection dans les petites villes."
+   "why": "L'acceptabilité locale reste un frein aux projets de vidéoprotection dans les petites villes.",
+   "plus": {
+    "ctx": "Dans les petites villes, l'installation de caméras se discute souvent en réunion publique. Les opposants mettent en avant la vie privée et doutent de l'effet sur la délinquance ; les études sur l'efficacité donnent des résultats mitigés.",
+    "mots": [
+     [
+      "Libertés individuelles",
+      "les droits de chacun, dont le respect de la vie privée."
+     ]
+    ],
+    "concret": "Ce type de contestation peut retarder ou réduire un projet, d'où l'importance de la concertation en amont."
+   }
   },
   {
    "sec": "securite",
@@ -950,7 +1281,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "L'opposition municipale réclame une politique de sécurité plus ambitieuse.",
     "Elle estime que « les petites communes avancent plus vite » sur la vidéoprotection."
    ],
-   "why": "La vidéoprotection devient un argument électoral local, à l'approche des municipales."
+   "why": "La vidéoprotection devient un argument électoral local, à l'approche des municipales.",
+   "plus": {
+    "ctx": "La sécurité est un thème fort des élections municipales. Des élus d'opposition reprochent à la majorité d'être en retard sur la vidéoprotection par rapport à des communes plus petites.",
+    "mots": [
+     [
+      "Municipales",
+      "l'élection des conseils municipaux, tous les 6 ans."
+     ]
+    ],
+    "concret": "Quand la vidéoprotection devient un argument politique local, de nouveaux projets finissent souvent par voir le jour."
+   }
   },
   {
    "sec": "securite",
@@ -966,7 +1307,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Hirsch prépare sa fusion avec Prysm ; HID rachète Inepro ID ; Security 101 acquiert LVSI ; BearCom regroupe Stone Security sous la marque StoneOne."
    ],
    "why": "La consolidation du marché CA/DI/VS s'accélère : moins d'acteurs, plus gros, avec des offres intégrées.",
-   "pub": "2026-11-18T16:05"
+   "pub": "2026-11-18T16:05",
+   "plus": {
+    "ctx": "La sécurité électronique regroupe vidéosurveillance, contrôle d'accès et détection d'intrusion. Des fonds d'investissement et de grands groupes rachètent des intégrateurs et fabricants pour proposer une offre complète.",
+    "mots": [
+     [
+      "Intégrateur",
+      "une entreprise qui conçoit et installe des systèmes de sécurité chez les clients."
+     ],
+     [
+      "Consolidation",
+      "quand un marché se concentre entre moins d'acteurs, plus gros."
+     ]
+    ],
+    "concret": "Pour les installateurs, ça peut changer les fournisseurs, les conditions commerciales et la concurrence sur les appels d'offres."
+   }
   },
   {
    "sec": "securite",
@@ -981,7 +1336,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Vidéo, contrôle d'accès et détection d'intrusion continuent de tirer la demande."
    ],
    "why": "Les appels d'offres publics restent le moteur principal du marché pour les installateurs et intégrateurs.",
-   "pub": "2026-11-04T16:19"
+   "pub": "2026-11-04T16:19",
+   "plus": {
+    "ctx": "Les collectivités (communes, départements, hôpitaux, écoles) achètent leurs équipements via des appels d'offres publics. Beaucoup de parcs installés il y a 10 ou 15 ans arrivent en fin de vie.",
+    "mots": [
+     [
+      "Appel d'offres",
+      "une mise en concurrence obligatoire pour les achats publics."
+     ]
+    ],
+    "concret": "C'est la principale source de chantiers pour les entreprises CA/DI/VS, à surveiller sur les plateformes de marchés publics."
+   }
   },
   {
    "sec": "agri",
@@ -997,7 +1362,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Rien n'est voté ; l'effet réel dépendra de l'inflation et des règles retenues."
    ],
    "why": "La PAC représente une part majeure du revenu des exploitations françaises.",
-   "pub": "2026-11-26T19:00"
+   "pub": "2026-11-26T19:00",
+   "plus": {
+    "ctx": "La Politique agricole commune est le budget européen qui verse des aides aux agriculteurs. Les pays négocient le prochain budget européen 2028-2034 ; les syndicats craignent que la PAC soit réduite ou fondue dans un fonds plus large.",
+    "mots": [
+     [
+      "PAC",
+      "Politique agricole commune, environ un tiers du budget européen."
+     ],
+     [
+      "Aides au revenu",
+      "des paiements directs versés aux agriculteurs, souvent selon les hectares."
+     ]
+    ],
+    "concret": "Pour beaucoup d'exploitations françaises, les aides de la PAC représentent une grande partie du revenu."
+   }
   },
   {
    "sec": "agri",
@@ -1012,7 +1391,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "La colère porte sur les prix payés aux producteurs."
    ],
    "why": "Les négociations commerciales annuelles entre industriels et distributeurs approchent : la pression monte.",
-   "pub": "2026-11-27"
+   "pub": "2026-11-27",
+   "plus": {
+    "ctx": "Chaque année, industriels et supermarchés négocient les prix d'achat des produits alimentaires. Les agriculteurs estiment être payés trop peu par rapport aux prix en rayon et font pression avant ces négociations.",
+    "mots": [
+     [
+      "Négociations commerciales",
+      "les discussions annuelles sur les prix, qui se terminent début mars."
+     ]
+    ],
+    "concret": "Ces actions peuvent se traduire par des blocages de magasins ou de routes dans la région."
+   }
   },
   {
    "sec": "agri",
@@ -1027,7 +1416,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Elles demandent l'interdiction des produits phytosanitaires à proximité des écoles en Gironde et en Charente."
    ],
    "why": "Une procédure qui peut déboucher sur un contentieux et de nouvelles zones de non-traitement.",
-   "pub": "2026-11-26T18:15"
+   "pub": "2026-11-26T18:15",
+   "plus": {
+    "ctx": "Les produits phytosanitaires (pesticides) sont épandus sur les cultures. Des zones sans traitement existent déjà près des habitations, mais des parents jugent la protection des écoles insuffisante.",
+    "mots": [
+     [
+      "Mise en demeure",
+      "une demande officielle d'agir, avant une éventuelle action en justice."
+     ]
+    ],
+    "concret": "Si la justice leur donne raison, de nouvelles distances de sécurité pourraient s'imposer aux agriculteurs près des écoles."
+   }
   },
   {
    "sec": "agri",
@@ -1042,7 +1441,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le contexte reste tendu, en l'absence de cotations américaines pour Thanksgiving."
    ],
    "why": "Le prix du blé conditionne directement la trésorerie des céréaliers.",
-   "pub": "2026-11-26T14:00"
+   "pub": "2026-11-26T14:00",
+   "plus": {
+    "ctx": "Euronext est la Bourse européenne où s'échangent les contrats sur le blé et le colza. Le prix y sert de référence aux céréaliers français pour vendre leurs récoltes. Thanksgiving ferme les marchés américains, ce qui réduit les échanges.",
+    "mots": [
+     [
+      "€/t",
+      "euros par tonne."
+     ]
+    ],
+    "concret": "Le prix du blé finit par se retrouver, en partie, dans celui du pain, des pâtes et de l'alimentation animale."
+   }
   },
   {
    "sec": "agri",
@@ -1057,7 +1466,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Pourtant, le pétrole et l'huile de palme sont en hausse."
    ],
    "why": "Le colza sert à l'alimentation et au biodiesel : il suit habituellement le pétrole, ce décrochage est notable.",
-   "pub": "2026-11-26T14:30"
+   "pub": "2026-11-26T14:30",
+   "plus": {
+    "ctx": "Le colza sert à faire de l'huile alimentaire et du biodiesel. Comme il remplace en partie le gazole, son prix suit souvent celui du pétrole et des autres huiles végétales comme l'huile de palme.",
+    "mots": [
+     [
+      "Biodiesel",
+      "un carburant fabriqué à partir d'huiles végétales, mélangé au gazole."
+     ]
+    ],
+    "concret": "Une baisse du colza réduit les revenus des agriculteurs qui en cultivent, surtout dans le nord et l'est."
+   }
   },
   {
    "sec": "agri",
@@ -1072,7 +1491,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Elles succèdent à un automne particulièrement doux."
    ],
    "why": "Un froid brutal après un automne doux peut abîmer les cultures d'hiver encore peu endurcies.",
-   "pub": "2026-11-26T16:00"
+   "pub": "2026-11-26T16:00",
+   "plus": {
+    "ctx": "Les cultures d'hiver (blé, orge, colza) sont semées à l'automne. Elles s'endurcissent progressivement quand les températures baissent doucement. Un froid brutal après une période douce les prend au dépourvu.",
+    "mots": [
+     [
+      "Endurcissement",
+      "l'adaptation progressive des plantes au froid."
+     ]
+    ],
+    "concret": "Des gelées fortes pourraient abîmer des parcelles et réduire les rendements de l'été prochain."
+   }
   },
   {
    "sec": "agri",
@@ -1087,7 +1516,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Il doit accompagner les agriculteurs face aux transitions climatique et agroécologique."
    ],
    "why": "Un outil public face aux assistants IA privés qui arrivent dans le conseil agricole.",
-   "pub": "2026-11-26T14:55"
+   "pub": "2026-11-26T14:55",
+   "plus": {
+    "ctx": "L'Inrae est l'institut public de recherche sur l'agriculture et l'environnement. Son agent conversationnel s'appuiera sur des résultats scientifiques validés, contrairement aux IA généralistes qui peuvent se tromper.",
+    "mots": [
+     [
+      "Agent conversationnel",
+      "un assistant de type ChatGPT à qui on pose des questions."
+     ]
+    ],
+    "concret": "Les agriculteurs pourraient avoir un conseiller gratuit et fiable sur les pratiques face au changement climatique."
+   }
   },
   {
    "sec": "agri",
@@ -1102,7 +1541,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Ils reçoivent pourtant moins d'aides de la PAC que les systèmes conventionnels."
    ],
    "why": "Un argument dans le débat sur la réorientation des aides de la future PAC.",
-   "pub": "2026-11-26T17:00"
+   "pub": "2026-11-26T17:00",
+   "plus": {
+    "ctx": "L'agroécologie cherche à produire en s'appuyant sur la nature : rotation des cultures, couverts végétaux, moins de produits chimiques. Les aides PAC sont surtout calculées à l'hectare et favorisent les modèles intensifs.",
+    "mots": [
+     [
+      "Grandes cultures",
+      "les céréales et oléagineux cultivés sur de grandes surfaces (blé, maïs, colza…)."
+     ]
+    ],
+    "concret": "L'étude sert d'argument pour réorienter les aides vers les pratiques plus résistantes au climat."
+   }
   },
   {
    "sec": "entreprises",
@@ -1118,7 +1567,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "La décision de S&P peut faire bouger les taux d'emprunt français et les valeurs bancaires dès lundi.",
    "src": "ABC Bourse",
    "url": "https://www.abcbourse.com/marches/cac-40-la-bourse-de-paris-avance-prudemment-avant-la-reouverture-de-wall-street_706773",
-   "pub": "2026-11-27T09:26"
+   "pub": "2026-11-27T09:26",
+   "plus": {
+    "ctx": "Wall Street, la Bourse de New York, était fermée jeudi pour Thanksgiving et rouvre vendredi pour une demi-séance. Sans elle, les marchés européens évoluent souvent avec prudence.",
+    "mots": [
+     [
+      "Séance écourtée",
+      "une journée de Bourse plus courte que d'habitude."
+     ]
+    ],
+    "concret": "La note de S&P sur la France ce soir peut faire bouger la Bourse de Paris dès lundi, en particulier les banques."
+   }
   },
   {
    "sec": "entreprises",
@@ -1134,7 +1593,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les quotas européens sur les hybrides chinoises, en vigueur le 1er décembre, soutiennent le secteur."
    ],
    "why": "La Bourse salue la réduction des coûts, mais elle annonce une baisse d'activité pour le site historique de Peugeot.",
-   "pub": "2026-11-26T17:39"
+   "pub": "2026-11-26T17:39",
+   "plus": {
+    "ctx": "Stellantis regroupe Peugeot, Citroën, Fiat, Jeep et d'autres marques. Sochaux, dans le Doubs, est l'usine historique de Peugeot. Supprimer l'équipe de nuit réduit la production et le nombre de postes en travail de nuit.",
+    "mots": [
+     [
+      "Cadence",
+      "le nombre de véhicules produits par jour."
+     ],
+     [
+      "Quotas",
+      "une limite fixée au nombre de voitures importées."
+     ]
+    ],
+    "concret": "La Bourse se réjouit de la baisse des coûts, mais pour les salariés et sous-traitants, c'est moins d'activité."
+   }
   },
   {
    "sec": "entreprises",
@@ -1149,7 +1622,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le titre profite du climat sectoriel et des quotas européens sur les importations chinoises."
    ],
    "why": "Le protectionnisme européen redonne de l'air aux constructeurs face à la concurrence chinoise.",
-   "pub": "2026-11-26T17:39"
+   "pub": "2026-11-26T17:39",
+   "plus": {
+    "ctx": "Les constructeurs européens souffrent de la concurrence des voitures chinoises, moins chères. L'Union européenne limite désormais certaines importations de modèles hybrides chinois.",
+    "mots": [
+     [
+      "Protectionnisme",
+      "des mesures qui protègent les entreprises d'un pays contre la concurrence étrangère."
+     ]
+    ],
+    "concret": "Moins de concurrence chinoise peut soutenir l'emploi automobile en Europe, mais aussi limiter les baisses de prix pour les acheteurs."
+   }
   },
   {
    "sec": "entreprises",
@@ -1165,7 +1648,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les droits de douane américains, moins sévères que prévu, ont rassuré."
    ],
    "why": "Les marchés surveillent aussi la politique française à cinq mois de la présidentielle.",
-   "pub": "2026-11-26T18:49"
+   "pub": "2026-11-26T18:49",
+   "plus": {
+    "ctx": "Le CAC 40 regroupe les 40 plus grandes entreprises cotées à la Bourse de Paris (TotalEnergies, LVMH, Airbus…). Il venait de reculer deux jours de suite par crainte des droits de douane américains ; l'annonce, jugée moins dure que prévu, a rassuré.",
+    "mots": [
+     [
+      "Indice boursier",
+      "un chiffre qui résume l'évolution du prix d'un groupe d'actions."
+     ],
+     [
+      "Droits de douane",
+      "une taxe payée sur les produits importés."
+     ]
+    ],
+    "concret": "La Bourse influence l'épargne placée en actions (PEA, assurance-vie en unités de compte) et la capacité des entreprises à investir."
+   }
   },
   {
    "sec": "entreprises",
@@ -1180,7 +1677,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Altria, maison mère de Marlboro aux États-Unis, envisage une offre d'achat."
    ],
    "why": "Ce serait l'une des plus grosses opérations du secteur du tabac depuis des années.",
-   "pub": "2026-11-26T18:49"
+   "pub": "2026-11-26T18:49",
+   "plus": {
+    "ctx": "Imperial Brands vend notamment les cigarettes Gauloises et JPS. Altria commercialise Marlboro aux États-Unis. Le tabac est en déclin mais reste très rentable, d'où des rapprochements.",
+    "mots": [
+     [
+      "Offre d'achat",
+      "une proposition de racheter les actions d'une entreprise pour en prendre le contrôle."
+     ]
+    ],
+    "concret": "C'est une opération financière ; elle n'a pas d'effet direct sur le prix du tabac en France, fixé avec l'État."
+   }
   },
   {
    "sec": "entreprises",
@@ -1195,7 +1702,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "CIC Market Solutions confirme sa recommandation à l'achat avec un objectif de 378 €."
    ],
    "why": "Le motoriste profite de la forte demande de moteurs d'avion et de pièces de rechange.",
-   "pub": "2026-11-26T17:39"
+   "pub": "2026-11-26T17:39",
+   "plus": {
+    "ctx": "Safran fabrique des moteurs d'avion, notamment avec GE pour l'Airbus A320 et le Boeing 737. Les compagnies aériennes commandent beaucoup d'avions et ont besoin de pièces pour entretenir leurs moteurs.",
+    "mots": [
+     [
+      "Objectif de cours",
+      "le prix qu'un analyste estime que l'action peut atteindre."
+     ]
+    ],
+    "concret": "Safran est l'un des plus gros employeurs industriels en France ; sa bonne santé profite à toute la filière aéronautique."
+   }
   },
   {
    "sec": "entreprises",
@@ -1210,7 +1727,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Les deux groupes négocient ; la publicité et le contrôle de la recherche produit restent en suspens."
    ],
    "why": "Les agents IA qui achètent à notre place menacent le modèle publicitaire des grandes plateformes.",
-   "pub": "2026-11-25T17:44"
+   "pub": "2026-11-25T17:44",
+   "plus": {
+    "ctx": "Un agent d'achat est une IA qui compare et achète des produits à votre place. Amazon vit en partie de la publicité affichée sur son site ; si une IA achète sans voir les pubs, ce revenu baisse.",
+    "mots": [
+     [
+      "Agent IA",
+      "un programme qui réalise des tâches de lui-même, comme faire des achats."
+     ]
+    ],
+    "concret": "La façon dont on fait ses courses en ligne pourrait changer : demander à une IA plutôt que chercher soi-même."
+   }
   },
   {
    "sec": "tennis",
@@ -1226,7 +1753,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Demi-finale Tchéquie – Italie ce vendredi à 16 h, sur beIN Sports 3."
    ],
    "why": "L'Italie, à domicile, vise un nouveau titre ; la France a été éliminée en septembre par le Canada (3-1).",
-   "pub": "2026-11-27T09:12"
+   "pub": "2026-11-27T09:12",
+   "plus": {
+    "ctx": "La Coupe Davis est la compétition de tennis par équipes nationales. Depuis la réforme, les 8 meilleures équipes se retrouvent pour une phase finale sur une semaine, en matchs à élimination directe : deux simples et, si besoin, un double décisif.",
+    "mots": [
+     [
+      "Final 8",
+      "la phase finale à 8 équipes, quarts, demies puis finale."
+     ],
+     [
+      "Dur",
+      "une surface en résine, rapide, comme à l'US Open."
+     ]
+    ],
+    "concret": "L'Italie, tenante du titre et à domicile, est favorite ; la finale se joue dimanche."
+   }
   },
   {
    "sec": "tennis",
@@ -1241,7 +1782,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "La présence d'Alcaraz changerait le rapport de force pour l'Espagne."
    ],
    "why": "Le vainqueur affrontera celui de Tchéquie – Italie en finale dimanche à 15 h.",
-   "pub": "2026-11-27T09:25"
+   "pub": "2026-11-27T09:25",
+   "plus": {
+    "ctx": "Carlos Alcaraz est l'un des deux meilleurs joueurs du monde. En Coupe Davis, chaque rencontre se joue en deux simples puis un double si besoin ; avoir un tel joueur assure quasiment un point.",
+    "mots": [
+     [
+      "Demi-finale",
+      "l'avant-dernier tour, qui qualifie pour la finale."
+     ]
+    ],
+    "concret": "S'il joue, l'Espagne devient favorite face à la Grande-Bretagne."
+   }
   },
   {
    "sec": "tennis",
@@ -1257,7 +1808,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Avec 350 points d'avance, seul un titre d'Alcaraz en Australie lui ferait perdre la 2e place."
    ],
    "why": "Le premier Grand Chelem de 2027 se jouera sans l'un des deux meilleurs joueurs du monde.",
-   "pub": "2026-11-27T08:56"
+   "pub": "2026-11-27T08:56",
+   "plus": {
+    "ctx": "Jannik Sinner avait gagné l'Open d'Australie, à Melbourne. Au classement ATP, les points d'un tournoi restent 12 mois : s'il ne défend pas son titre, il les perd.",
+    "mots": [
+     [
+      "Points ATP",
+      "les points gagnés en tournoi qui déterminent le classement mondial."
+     ]
+    ],
+    "concret": "L'Open d'Australie de janvier sera plus ouvert, avec une chance pour d'autres joueurs, dont des Français."
+   }
   },
   {
    "sec": "tennis",
@@ -1272,7 +1833,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Zverev juge la remarque « injuste » : « Il ne sait pas combien d'antidouleurs on prend »."
    ],
    "why": "Le débat sur la longueur de la saison et la santé des joueurs revient en force.",
-   "pub": "2026-11-27T09:37"
+   "pub": "2026-11-27T09:37",
+   "plus": {
+    "ctx": "Andrea Gaudenzi, ancien joueur, préside l'ATP, l'organisation du circuit masculin. Les joueurs se plaignent d'une saison trop longue et de blessures à répétition.",
+    "mots": [
+     [
+      "ATP",
+      "l'association qui organise le circuit professionnel masculin."
+     ]
+    ],
+    "concret": "Le débat peut aboutir à une réforme du calendrier, avec moins de tournois obligatoires."
+   }
   },
   {
    "sec": "tennis",
@@ -1287,7 +1858,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Le tournoi est sponsorisé par le groupe russe Gazprom, d'où la polémique."
    ],
    "why": "Participer à un événement lié à la Russie expose les joueurs à des critiques en pleine guerre en Ukraine.",
-   "pub": "2026-11-27T10:12"
+   "pub": "2026-11-27T10:12",
+   "plus": {
+    "ctx": "Une exhibition est un tournoi amical sans points au classement, souvent bien payé. Gazprom est le géant gazier d'État russe, sous sanctions occidentales depuis la guerre en Ukraine.",
+    "mots": [
+     [
+      "Exhibition",
+      "des matchs de démonstration, hors circuit officiel."
+     ]
+    ],
+    "concret": "Les joueurs risquent des critiques publiques, voire des sanctions de leur fédération ou de sponsors."
+   }
   },
   {
    "sec": "tennis",
@@ -1302,7 +1883,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Il veut engranger des points avant la fin de la saison 2026."
    ],
    "why": "Chaque point compte pour entrer directement dans les tableaux des grands tournois début 2027.",
-   "pub": "2026-11-27T09:49"
+   "pub": "2026-11-27T09:49",
+   "plus": {
+    "ctx": "Les Challengers sont des tournois juste en dessous du circuit principal ATP. Ils permettent aux jeunes joueurs de gagner des points pour monter au classement.",
+    "mots": [
+     [
+      "Challenger",
+      "un tournoi de deuxième division, tremplin vers l'ATP."
+     ]
+    ],
+    "concret": "Un bon classement en fin d'année lui permettrait d'entrer directement dans les tableaux des grands tournois."
+   }
   },
   {
    "sec": "tennis",
@@ -1316,7 +1907,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Ksenia Efremova, Mathys Domenc et Néhira Sanon se sont qualifiés pour le dernier carré d'un tournoi junior au Mexique."
    ],
    "why": "Un bon indicateur de la relève du tennis français.",
-   "pub": "2026-11-27T09:02"
+   "pub": "2026-11-27T09:02",
+   "plus": {
+    "ctx": "Les tournois juniors réunissent les meilleurs joueurs de moins de 18 ans. Les bons résultats chez les juniors sont souvent un signe de futur niveau professionnel.",
+    "mots": [
+     [
+      "Junior",
+      "un joueur de moins de 18 ans."
+     ]
+    ],
+    "concret": "Ces noms pourraient apparaître sur le circuit professionnel dans quelques années."
+   }
   },
   {
    "sec": "mangas",
@@ -1333,7 +1934,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Aucune nouvelle série (tome 1) n'est annoncée d'ici au 12 décembre."
    ],
    "why": "Une semaine idéale pour les achats de Noël ; les tomes de One Piece et Hunter x Hunter partent souvent vite.",
-   "pub": "2026-11-27"
+   "pub": "2026-11-27",
+   "plus": {
+    "ctx": "Les éditeurs français (Glénat, Pika, Ki-oon, Kana…) traduisent les mangas japonais avec quelques mois de décalage. Début décembre, ils concentrent souvent leurs grosses sorties avant Noël.",
+    "mots": [
+     [
+      "Tome 1",
+      "le premier volume d'une nouvelle série."
+     ],
+     [
+      "VF",
+      "version française."
+     ]
+    ],
+    "concret": "Prévois tes achats : les tomes de séries phares partent vite en librairie la semaine de sortie."
+   }
   },
   {
    "sec": "mangas",
@@ -1349,7 +1964,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     "Période du 28 septembre au 1er novembre 2026."
    ],
    "why": "Le classement Oricon donne le pouls des séries populaires au Japon, souvent avant leur succès en France.",
-   "pub": "2026-11-16T06:46"
+   "pub": "2026-11-16T06:46",
+   "plus": {
+    "ctx": "Oricon est l'institut qui mesure les ventes de mangas, livres et musique au Japon. Son classement mensuel montre les séries les plus achetées.",
+    "mots": [
+     [
+      "Oricon",
+      "le classement de référence des ventes au Japon."
+     ]
+    ],
+    "concret": "Les séries qui cartonnent au Japon arrivent ensuite en France, parfois avec une adaptation en anime."
+   }
   },
   {
    "sec": "musique",
@@ -1366,7 +1991,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "Le dernier vendredi de novembre lance la saison des grosses sorties avant les fêtes.",
    "src": "Rap2France",
    "url": "https://www.rap2france.com/sorties-rap-fr",
-   "pub": "2026-11-27"
+   "pub": "2026-11-27",
+   "plus": {
+    "ctx": "En France, les albums sortent le vendredi. Fin novembre, de nombreux artistes sortent leur projet avant les fêtes pour profiter de la période d'achats.",
+    "mots": [
+     [
+      "Projet",
+      "un album ou une mixtape."
+     ],
+     [
+      "Réédition",
+      "une nouvelle version d'un album avec des titres en plus."
+     ]
+    ],
+    "concret": "Une semaine chargée pour tes playlists, avec plusieurs albums à écouter."
+   }
   },
   {
    "sec": "musique",
@@ -1382,7 +2021,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "Un featuring entre deux des têtes d'affiche de la drill et du rap FR, parti pour tourner en playlist.",
    "src": "SKIT",
    "url": "https://www.skit.fr/sorties",
-   "pub": "2026-11-27"
+   "pub": "2026-11-27",
+   "plus": {
+    "ctx": "Gazo est l'une des têtes d'affiche de la drill française ; Freeze Corleone est connu pour son style sombre et technique. Un featuring est une collaboration sur un même morceau.",
+    "mots": [
+     [
+      "Drill",
+      "un style de rap né à Chicago puis à Londres, rythmes lourds et flows saccadés."
+     ],
+     [
+      "Featuring",
+      "un morceau en duo."
+     ]
+    ],
+    "concret": "Les grosses collaborations dominent souvent les classements de streaming les semaines suivantes."
+   }
   },
   {
    "sec": "musique",
@@ -1398,7 +2051,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "L'un des albums les plus attendus de l'année côté rap français.",
    "src": "Info-Lux",
    "url": "https://www.info-lux.com/info-rap-6-actu-rap-semaine-20-26-novembre-2026/rubriques/info-rap/",
-   "pub": "2026-11-20T12:01"
+   "pub": "2026-11-20T12:01",
+   "plus": {
+    "ctx": "Laylow, rappeur toulousain, est connu pour ses albums-concepts très travaillés, comme « Trinity » (2020). Son nouvel album est attendu depuis des années.",
+    "mots": [
+     [
+      "Album studio",
+      "un album de morceaux originaux, à la différence d'une compilation ou d'un live."
+     ]
+    ],
+    "concret": "À noter pour le 4 décembre ; les premiers jours de streaming décideront de son entrée dans les classements."
+   }
   },
   {
    "sec": "musique",
@@ -1414,7 +2077,17 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "À noter pour ne rien rater avant la trêve des fêtes.",
    "src": "SKIT",
    "url": "https://www.skit.fr/sorties",
-   "pub": "2026-11-27"
+   "pub": "2026-11-27",
+   "plus": {
+    "ctx": "Le 11 décembre est l'un des derniers vendredis de sortie avant Noël. Un album « confirmé » a une date officielle annoncée par l'artiste ou le label ; « annoncé » signifie que la date peut encore bouger.",
+    "mots": [
+     [
+      "Version acoustique",
+      "des morceaux rejoués avec des instruments, sans production électronique."
+     ]
+    ],
+    "concret": "De quoi prévoir tes écoutes pour la mi-décembre."
+   }
   },
   {
    "sec": "musique",
@@ -1430,7 +2103,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "why": "La Fève passe des clubs aux Zénith : un cap pour la nouvelle génération.",
    "src": "Unidivers",
    "url": "https://unidivers.fr/la-feve-finis-les-podium-rap-francais/",
-   "pub": "2026-11-09T11:36"
+   "pub": "2026-11-09T11:36",
+   "plus": {
+    "ctx": "La Fève est l'un des rappeurs majeurs de la nouvelle génération, venu de la scène underground parisienne. Les « équivalents-ventes » additionnent achats et streams convertis.",
+    "mots": [
+     [
+      "Équivalent-vente",
+      "une unité qui convertit un certain nombre d'écoutes en streaming en une vente d'album."
+     ],
+     [
+      "Zénith",
+      "des salles de 6 000 à 9 000 places."
+     ]
+    ],
+    "concret": "Une tournée des Zénith en 2027 : surveille l'ouverture de la billetterie si tu veux y aller."
+   }
   }
  ],
  "days": [
@@ -1684,7 +2371,21 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   ],
   "why": "Une semaine idéale pour les achats de Noël ; les tomes de One Piece et Hunter x Hunter partent souvent vite.",
   "pub": "2026-11-27",
-  "raison": "Tes mangas : 4 grosses sorties VF la même semaine"
+  "raison": "Tes mangas : 4 grosses sorties VF la même semaine",
+  "plus": {
+   "ctx": "Les éditeurs français (Glénat, Pika, Ki-oon, Kana…) traduisent les mangas japonais avec quelques mois de décalage. Début décembre, ils concentrent souvent leurs grosses sorties avant Noël.",
+   "mots": [
+    [
+     "Tome 1",
+     "le premier volume d'une nouvelle série."
+    ],
+    [
+     "VF",
+     "version française."
+    ]
+   ],
+   "concret": "Prévois tes achats : les tomes de séries phares partent vite en librairie la semaine de sortie."
+  }
  },
  "chiffre": {
   "n": "−0,2 %",
@@ -1842,7 +2543,7 @@ function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
  sh.style.setProperty('--c',col(x.sec));
  sh.innerHTML='<button class="x" id="x" aria-label="Fermer">×</button>'+tagS(x.sec,x.tagt||(sec.name+(x.grp?' · '+x.grp:'')))+'<h3 id="sh-t">'+esc(x.title)+'</h3><p class="lede">'+esc(x.text)+'</p>'+
  (x.points&&x.points.length?'<h4>L\'essentiel</h4><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+
- (x.why?'<div class="whyb"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>Pourquoi c\'est important</h4><p>'+esc(x.why)+'</p></div>':'')+
+ (x.why?'<div class="whyb"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>Pourquoi c\'est important</h4><p>'+esc(x.why)+'</p>'+(x.plus?'<details class="more"><summary>Comprendre</summary><div>'+(x.plus.ctx?'<h5>Le contexte</h5><p>'+esc(x.plus.ctx)+'</p>':'')+((x.plus.mots||[]).length?'<h5>Les mots à connaître</h5><dl>'+x.plus.mots.map(m=>'<dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd>').join('')+'</dl>':'')+(x.plus.concret?'<h5>Ce que ça change concrètement</h5><p>'+esc(x.plus.concret)+'</p>':'')+'</div></details>':'')+'</div>':'')+
  '<div class="acts">'+(x.url?'<a class="btn" href="'+esc(x.url)+'" title="'+esc(x.src)+'">Article ↗</a>':'')+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Lu')+'</button>':'')+'</div>'+(pubS(x)?'<p class="foot">Publié : '+esc(pubS(x))+'</p>':'');
  const k=order.indexOf(id);const pv=document.getElementById('prev'),nx=document.getElementById('next');
  pv.disabled=k<=0;nx.disabled=k<0||k>=order.length-1;
