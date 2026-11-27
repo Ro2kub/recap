@@ -550,13 +550,6 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "ref": "Pablo Hernández de Cos choisi pour succéder à Lagarde à la BCE"
   },
   {
-   "when": "6 déc.",
-   "day": "Dimanche",
-   "what": "Guinée-Bissau : scrutin annulé",
-   "note": "Les élections sont reportées à novembre 2028",
-   "zone": "actu"
-  },
-  {
    "when": "1er déc.",
    "day": "Mardi",
    "what": "Quotas européens sur les hybrides chinoises",
@@ -2489,7 +2482,7 @@ const AG=['actu','pro','loisirs'].flatMap(z=>D.agenda.filter(a=>(a.zone||'actu')
 AG.forEach((a,i)=>{const r=a.ref?D.items.find(x=>x.title===a.ref):null;const sid=a.sec||(r&&r.sec)||(D.sections.find(s=>(s.zone||'actu')===a.z)||D.sections[0]).id;
  a.id='a'+i;a.sec=sid;a.tagt='À suivre · '+(ZN0[a.z]||'');a.title=a.what;a.text=a.note||'';
  a.points=['Quand : '+a.when+(a.day&&a.day!==a.when?' ('+a.day+')':'')].concat(r?['En lien : '+r.title]:[]);
- a.why=a.why||(r&&r.why)||'';if(!a.url&&r){a.url=r.url;a.src=r.src;a.pub=r.pub}});
+ a.why=a.why||(r&&r.why)||'';a.plus=a.plus||(r&&r.plus)||null;if(!a.url&&r){a.url=r.url;a.src=r.src;a.pub=r.pub}});
 const ALL=Object.fromEntries(D.items.concat(u,D.perso?[D.perso]:[],AG).map(x=>[x.id,x]));
 let order=[];
 const colH=s=>{
