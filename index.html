@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon recap du matin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recap">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calme et rangé, un kiosque personnel qu'on parcourt au café
+   IDEA   un présentoir de verre dépoli : une vitrine "À la une", puis une colonne de verre par rubrique
+   PICTURE la vitrine À la une (une info en grand, deux à côté) et la frise des rendez-vous à heures suspendues
+   COLOUR fond aube (bleu nuit / ciel pâle) traversé de halos corail, cyan et lilas ; verre blanc translucide
+   TYPE   Inter Tight 300/650 pour les titres, Inter pour le texte
+   LAYOUT laptop : vitrine 2/3 + 1/3, frise, 4 colonnes ; 720px : 2 colonnes ; téléphone : tout empilé */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f1fb,#07111f);
+--ink:light-dark(#0d1a2b,#f2f6fc);
+--mute:light-dark(#46566b,#a9b7ca);
+--glass:light-dark(rgba(255,255,255,.52),rgba(255,255,255,.075));
+--glass2:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.13));
+--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.22));
+--line:light-dark(rgba(13,26,43,.1),rgba(255,255,255,.1));
+--h1:light-dark(#ffb4a2,#c2456a);--h2:light-dark(#9fdcff,#0f7a9c);--h3:light-dark(#d8c9ff,#3b3f9e);
+--conf:light-dark(#c2384f,#ff8c9c);--pol:light-dark(#3b4fc4,#a9b6ff);--ten:light-dark(#6f7300,#e3ee6a);--tech:light-dark(#00796b,#6ff0dc);--secu:light-dark(#8a5a00,#ffd36e);--agri:light-dark(#3f7d20,#a8e07a);--biz:light-dark(#4d5566,#d3d9e6);--man:light-dark(#b0480f,#ffb37a);--une:light-dark(#0b6f8f,#7fdcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100%;position:relative}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40vmax 34vmax at 8% 6%,var(--h1),transparent 70%),radial-gradient(42vmax 36vmax at 96% 18%,var(--h2),transparent 70%),radial-gradient(46vmax 40vmax at 60% 100%,var(--h3),transparent 70%);opacity:.9}
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:max(clamp(20px,3.5vw,40px),env(safe-area-inset-top)) max(16px,3vw,env(safe-area-inset-right)) 60px max(16px,3vw,env(safe-area-inset-left))}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
+h1 b{font-weight:650}
+h2{font-weight:650;font-size:20px;display:flex;align-items:center;gap:10px}
+a{color:inherit}
+.glass{background:var(--glass);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);border-radius:24px;box-shadow:inset 0 1px 0 var(--edge),0 10px 30px rgba(0,10,30,.08)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 28px;margin-bottom:20px}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.search{display:flex;align-items:center;gap:8px;padding:0 16px;height:46px;border-radius:999px;width:min(300px,100%)}
+.search input{border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;width:100%;outline:none}
+.search:focus-within,summary:focus-visible,.read:focus-visible{outline:2px solid var(--une);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--une));flex:none}
+.n{color:var(--mute);font:400 13px Inter,sans-serif;margin-left:auto;white-space:nowrap}
+.src{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.src:hover{text-decoration:underline}
+.tag{font-size:13px;font-weight:600;color:var(--c)}
+.une{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden;margin-bottom:16px}
+.lead{padding:clamp(20px,2.6vw,32px)}
+.lead h3{font-size:clamp(24px,2.8vw,32px);font-weight:500;line-height:1.12;margin:10px 0 10px;text-wrap:balance}
+.lead p{margin:0 0 12px;font-size:17px;max-width:60ch}
+.side{display:grid;border-left:1px solid var(--line)}
+.side>div{padding:20px 24px}
+.side>div+div{border-top:1px solid var(--line)}
+.side h3{font-size:17px;font-weight:500;line-height:1.25;margin:6px 0 6px}
+.side p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.agenda{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-bottom:16px;align-items:stretch}
+.agenda .lbl{flex:none;align-self:center;font:650 15px "Inter Tight",sans-serif;padding-right:6px}
+.ev{flex:0 0 220px;scroll-snap-align:start;padding:12px 16px;border-radius:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start}
+.when{font:300 24px/1 "Inter Tight",sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.when small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px;letter-spacing:0}
+.ev b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.ev span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:2px}
+.kiosk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.jump{display:flex;gap:8px;margin:-4px 0 18px;flex-wrap:wrap}
+.jump a{height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;font:500 15px Inter,sans-serif;text-decoration:none}
+.jump a:focus-visible{outline:2px solid var(--une);outline-offset:2px}
+.zone{scroll-margin-top:16px}
+.zt{font-size:clamp(24px,3vw,30px);font-weight:650;margin:0 0 14px;align-items:baseline}
+.zt span{font:400 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.pro{margin-top:34px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fun{margin-top:34px;padding:clamp(18px,2.6vw,28px);border-radius:32px;background:linear-gradient(135deg,color-mix(in srgb,var(--man) 16%,transparent),color-mix(in srgb,var(--ten) 14%,transparent));border:1px solid var(--edge)}
+.col{padding:18px 18px 10px}
+.col>h2{padding-bottom:12px;border-bottom:2px solid var(--c)}
+.feat{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.feat h3{font-size:18px;font-weight:500;line-height:1.25;margin:4px 0 6px}
+.feat p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.grp{font:600 13px Inter,sans-serif;color:var(--mute);margin:14px 0 2px}
+.list{list-style:none;margin:0;padding:0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:9px 22px 9px 0;font-size:15px;line-height:1.35;position:relative;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:8px;color:var(--mute);font-size:17px}
+details[open] summary::after{content:"–"}
+.body{padding:0 0 12px;font-size:14px;color:var(--mute)}
+.body p{margin:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.read{height:36px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.done>summary,.feat.done h3{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
+.done .read{background:var(--ink);color:var(--bg)}
+.empty{padding:12px 0;color:var(--mute);font-size:14px}
+.mini{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}
+.mini h3{font-size:15px;font-weight:650;margin-bottom:6px}
+.cal{list-style:none;margin:0;padding:0;font-size:14px}
+.cal li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:5px 0}
+.cal time{color:var(--mute);white-space:nowrap}
+.cal.today time{color:var(--man);font-weight:600}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13px}
+.bar i{grid-column:1/-1;display:block;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--man),color-mix(in srgb,var(--man) 35%,transparent))}
+.bar span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:15px/1.35 Inter,sans-serif;padding:10px 24px 10px 0;cursor:pointer;position:relative;border-radius:6px}
+.it::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:20px}
+.it:hover{color:var(--c)}
+.it:focus-visible,.x:focus-visible,.nav button:focus-visible,.open:focus-visible{outline:2px solid var(--une);outline-offset:2px}
+.it.done{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
+.it.big{font:500 18px/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;padding:14px 26px 14px 0}
+.it.big small{display:block;font:600 13px Inter,sans-serif;color:var(--c);margin-bottom:4px;letter-spacing:0}
+.open{cursor:pointer}
+.open:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sheet{width:min(640px,calc(100% - 32px));max-height:86vh;overflow:auto;padding:0;color:var(--ink);background:color-mix(in srgb,var(--bg) 72%,transparent);border-radius:28px}
+.sheet::backdrop{background:rgba(5,12,25,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sh{padding:26px 28px 22px;position:relative}
+.sh h3{font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.15;margin:8px 44px 12px 0;text-wrap:balance}
+.sh .lede{font-size:17px;margin:0 0 18px}
+.sh h4{font:650 15px "Inter Tight",sans-serif;margin:18px 0 8px}
+.sh ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.sh .why{margin:0;padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);font-size:15px}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font-size:20px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font:500 15px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:14px 28px 20px;border-top:1px solid var(--line)}
+.nav button{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button:disabled{opacity:.3;cursor:default}
+@media(max-width:620px){.sheet{width:100%;max-width:100%;margin:auto 0 0;max-height:90vh;border-radius:28px 28px 0 0}.sh{padding:22px 18px 18px}.nav{padding:12px 18px 18px}}
+@media(prefers-reduced-motion:no-preference){.sheet[open]{animation:up .28s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}}
+.foot{margin-top:20px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+@media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:620px){.kiosk,.k4{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<main>
+  <header class="top">
+    <div>
+      <h1 id="title">Ton recap du matin</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <label class="search glass" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Chercher un sujet" autocomplete="off"></label>
+  </header>
+  <nav class="jump"><a href="#actu" class="glass">L'actu</a><a href="#pro" class="glass">Secteurs pro</a><a href="#loisirs" class="glass">Mes loisirs</a></nav>
+  <section class="zone" id="actu">
+    <h2 class="zt">L'actu <span>conflits et politique</span></h2>
+    <div class="glass une" id="une" aria-label="À la une"></div>
+    <div class="agenda" id="ag-actu" aria-label="À suivre"></div>
+    <div class="kiosk" id="k-actu"></div>
+  </section>
+  <section class="zone pro" id="pro">
+    <h2 class="zt">Secteurs pro <span>tech, sécurité, agriculture et grandes entreprises</span></h2>
+    <div class="agenda" id="ag-pro" aria-label="Rendez-vous secteurs"></div>
+    <div class="kiosk k4" id="k-pro"></div>
+  </section>
+  <section class="zone fun" id="loisirs">
+    <h2 class="zt">Mes loisirs <span>tennis et mangas</span></h2>
+    <div class="agenda" id="ag-loisirs" aria-label="Rendez-vous loisirs"></div>
+    <div class="kiosk" id="k-loisirs"></div>
+  </section>
+  <p class="foot" style="margin-top:22px">Clique sur un titre pour ouvrir sa fiche détaillée. « Marquer comme lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
+</main>
+<dialog class="sheet glass" id="sheet" aria-labelledby="sh-t"><div class="sh" id="sh"></div><div class="nav"><button id="prev">‹ Précédent</button><button id="next">Suivant ›</button></div></dialog>
+<script id="data" type="application/json">
+{
+ "date": "2026-11-27",
+ "updated": "10 h 50",
+ "sections": [
+  {
+   "id": "conflits",
+   "name": "Conflits",
+   "color": "--conf",
+   "groups": [
+    "Russie & Ukraine",
+    "Moyen-Orient",
+    "Défense"
+   ],
+   "zone": "actu"
+  },
+  {
+   "id": "politique",
+   "name": "Politique",
+   "color": "--pol",
+   "groups": [
+    "France",
+    "International"
+   ],
+   "zone": "actu"
+  },
+  {
+   "id": "tech",
+   "name": "Tech & électronique",
+   "color": "--tech",
+   "zone": "pro",
+   "groups": [
+    "Smartphones",
+    "Puces & matériel",
+    "IA & numérique"
+   ]
+  },
+  {
+   "id": "securite",
+   "name": "Sécurité CA · DI · VS",
+   "color": "--secu",
+   "zone": "pro",
+   "groups": [
+    "Vidéosurveillance",
+    "Contrôle d'accès & intrusion",
+    "Marché"
+   ]
+  },
+  {
+   "id": "agri",
+   "name": "Agriculture",
+   "color": "--agri",
+   "zone": "pro",
+   "groups": [
+    "Politique agricole",
+    "Marchés",
+    "Terrain"
+   ]
+  },
+  {
+   "id": "entreprises",
+   "name": "Grandes entreprises",
+   "color": "--biz",
+   "zone": "pro",
+   "groups": [
+    "Automobile",
+    "Bourse",
+    "Stratégie"
+   ]
+  },
+  {
+   "id": "tennis",
+   "name": "Tennis",
+   "color": "--ten",
+   "groups": [
+    "Coupe Davis",
+    "Circuit",
+    "Les Français"
+   ],
+   "zone": "loisirs"
+  },
+  {
+   "id": "mangas",
+   "name": "Mangas",
+   "color": "--man",
+   "groups": [
+    "France",
+    "Japon"
+   ],
+   "zone": "loisirs"
+  }
+ ],
+ "une": [
+  {
+   "sec": "politique",
+   "title": "Washington menace 14 partenaires, dont l'UE, de droits de douane jusqu'à 20 %",
+   "text": "Les États-Unis invoquent la surcapacité industrielle. Pékin se réserve le droit de répliquer, Bruxelles et Brasília protestent ; les marchés européens jugent toutefois la salve moins dure que prévu et rebondissent (CAC 40 +1,6 %).",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/north-america/trump-imposes-new-tariffs-on-8591a621",
+   "points": [
+    "Les États-Unis proposent jusqu'à 20 % de droits de douane sur 14 partenaires, dont la Chine, le Japon et l'UE.",
+    "Motif invoqué : la surcapacité industrielle de ces pays.",
+    "La Chine se réserve le droit de répliquer ; l'UE et le Brésil critiquent la mesure.",
+    "Les marchés européens ont pourtant rebondi : la salve est jugée moins sévère que prévu."
+   ],
+   "why": "Des droits de douane plus élevés renchériraient les exportations européennes, de l'automobile au luxe."
+  },
+  {
+   "sec": "conflits",
+   "title": "Golfe : raffinerie saoudienne frappée, mines dans le détroit d'Ormuz",
+   "text": "Une attaque revendiquée par les Houthis contre la raffinerie Aramco de Jazan fait un mort. Le Brent grimpe à 96 $.",
+   "src": "Boursorama / Reuters",
+   "url": "https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-seance-calme-en-l-absence-de-wall-street-782fbbdc5fc122d8e91e2af3ecac2b2b",
+   "points": [
+    "La raffinerie Aramco de Jazan, dans le sud-ouest de l'Arabie saoudite, a été touchée ; un ouvrier népalais a été tué.",
+    "Riyad ne désigne pas l'assaillant, mais l'attaque a été revendiquée par les Houthis selon Reuters.",
+    "Le même jour, des navires ont heurté des mines dans le détroit d'Ormuz ; le Brent a gagné 1,8 % à 96,31 $."
+   ],
+   "why": "Le Golfe concentre une grande part de l'offre pétrolière mondiale : chaque incident se répercute vite sur les prix de l'énergie."
+  },
+  {
+   "sec": "politique",
+   "title": "Budget de la Sécu : pas d'accord entre députés et sénateurs",
+   "text": "La commission mixte paritaire a échoué. Le texte repart en nouvelle lecture à l'Assemblée le 7 décembre.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-de-la-securite-sociale-echec-de-la-tentative-de-compromis-entre-deputes-et-senateurs",
+   "points": [
+    "La commission mixte paritaire (7 députés, 7 sénateurs) n'a pas trouvé de compromis sur le PLFSS 2027.",
+    "Le texte repart en nouvelle lecture à l'Assemblée nationale le 7 décembre.",
+    "En cas de désaccord persistant, l'Assemblée a le dernier mot."
+   ],
+   "why": "Le budget de la Sécurité sociale fixe les dépenses de santé, de retraite et de famille : son adoption conditionne de nombreuses mesures au 1er janvier."
+  }
+ ],
+ "agenda": [
+  {
+   "when": "16 h",
+   "day": "Aujourd'hui",
+   "what": "Coupe Davis : Tchéquie – Italie",
+   "note": "Demi-finale à Bologne, beIN Sports 3",
+   "zone": "loisirs"
+  },
+  {
+   "when": "12 h",
+   "day": "Samedi",
+   "what": "Coupe Davis : Grande-Bretagne – Espagne",
+   "note": "Alcaraz attendu côté espagnol",
+   "zone": "loisirs"
+  },
+  {
+   "when": "15 h",
+   "day": "Dimanche",
+   "what": "Finale de la Coupe Davis",
+   "note": "La France n'est pas qualifiée",
+   "zone": "loisirs"
+  },
+  {
+   "when": "2 déc.",
+   "day": "Mercredi",
+   "what": "One Piece T114 et Blue Lock T36",
+   "note": "Plus grosse journée du mois : 53 sorties",
+   "zone": "loisirs"
+  },
+  {
+   "when": "7 déc.",
+   "day": "Lundi",
+   "what": "Budget de la Sécu en nouvelle lecture",
+   "note": "À l'Assemblée, après l'échec de la CMP",
+   "zone": "actu"
+  },
+  {
+   "when": "Févr.",
+   "day": "2027",
+   "what": "Départ de Christine Lagarde de la BCE",
+   "note": "Pablo Hernández de Cos lui succède",
+   "zone": "actu"
+  },
+  {
+   "when": "6 déc.",
+   "day": "Dimanche",
+   "what": "Guinée-Bissau : scrutin annulé",
+   "note": "Les élections sont reportées à novembre 2028",
+   "zone": "actu"
+  },
+  {
+   "when": "Auj.",
+   "day": "Vendredi",
+   "what": "Sommet européen à Bruxelles",
+   "note": "Budget de la PAC 2028-2034 sous pression",
+   "zone": "pro"
+  },
+  {
+   "when": "1er déc.",
+   "day": "Mardi",
+   "what": "Quotas européens sur les hybrides chinoises",
+   "note": "Favorable à Stellantis et Renault",
+   "zone": "pro"
+  },
+  {
+   "when": "Janv.",
+   "day": "2027",
+   "what": "Sochaux passe à 850 véhicules par jour",
+   "note": "Fin de l'équipe de nuit chez Stellantis",
+   "zone": "pro"
+  },
+  {
+   "when": "2027",
+   "day": "Toulouse",
+   "what": "152 nouvelles caméras",
+   "note": "Réseau porté à 925 caméras",
+   "zone": "pro"
+  }
+ ],
+ "items": [
+  {
+   "sec": "conflits",
+   "tag": "Ukraine",
+   "title": "Trump dit avoir pressé Poutine de cesser son « agression » contre l'Europe",
+   "text": "Propos tenus après leur rencontre en Chine, un net changement de ton par rapport à la semaine précédente.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/east-asia/trump-says-he-pressed-putin-c04cc9b7",
+   "grp": "Russie & Ukraine",
+   "points": [
+    "Les propos ont été tenus après la rencontre Trump-Poutine en Chine.",
+    "Une semaine plus tôt, le ton américain envers Moscou était nettement plus conciliant.",
+    "Les négociations de paix sur l'Ukraine, menées avec les États-Unis et les Européens, se poursuivent sans percée."
+   ],
+   "why": "Un durcissement de Washington pèserait sur le rapport de force dans les discussions de paix et sur la sécurité européenne."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Gaza",
+   "title": "Israël menace de déplacer un million de Gazaouis si le Hamas ne désarme pas",
+   "text": "Au moins neuf morts dans des frappes nocturnes malgré le cessez-le-feu, selon les secours.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/middle-east/israel-threatens-to-displace-one-f372dedd",
+   "grp": "Moyen-Orient",
+   "points": [
+    "Le ministre israélien de la Défense conditionne la menace au désarmement du Hamas.",
+    "Les secours font état d'au moins neuf morts dans des frappes nocturnes.",
+    "Un cessez-le-feu est pourtant officiellement en vigueur."
+   ],
+   "why": "La menace d'un déplacement massif fragilise un cessez-le-feu déjà précaire et risque d'aggraver la crise humanitaire."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Golfe",
+   "title": "Raffinerie Aramco de Jazan touchée : un ouvrier tué, activité en partie stoppée",
+   "text": "Riyad ne nomme pas l'assaillant ; des navires ont aussi heurté des mines dans le détroit d'Ormuz.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/middle-east/houthi-attack-strikes-saudi-aramco-60539729",
+   "grp": "Moyen-Orient",
+   "points": [
+    "La raffinerie Aramco de Jazan, dans le sud-ouest de l'Arabie saoudite, a été touchée ; un ouvrier népalais a été tué.",
+    "Riyad ne désigne pas l'assaillant, mais l'attaque a été revendiquée par les Houthis selon Reuters.",
+    "Le même jour, des navires ont heurté des mines dans le détroit d'Ormuz ; le Brent a gagné 1,8 % à 96,31 $."
+   ],
+   "why": "Le Golfe concentre une grande part de l'offre pétrolière mondiale : chaque incident se répercute vite sur les prix de l'énergie."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Russie",
+   "title": "La Corée du Nord aurait suspendu ses livraisons de missiles à Moscou",
+   "text": "Affirmation du renseignement militaire ukrainien, non vérifiée, sur fond de brouille diplomatique.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/east-asia/north-korea-suspends-military-aid-a3c19403",
+   "grp": "Russie & Ukraine",
+   "points": [
+    "L'information vient du renseignement militaire ukrainien (HUR) et n'est pas vérifiée.",
+    "Pyongyang aurait interrompu temporairement ses envois sur fond de différend diplomatique avec Moscou."
+   ],
+   "why": "Si elle se confirme, la pause priverait la Russie d'une source importante de munitions et de missiles."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Caucase",
+   "title": "L'Arménie annonce le départ des gardes-frontières russes",
+   "text": "Présents depuis 1992, ils seront entièrement retirés dans les prochaines années.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/russia/armenia-expects-russian-border-guards-5e479f31",
+   "grp": "Russie & Ukraine",
+   "points": [
+    "Les gardes-frontières russes sont présents en Arménie depuis 1992.",
+    "Le Premier ministre arménien annonce un retrait complet dans les prochaines années."
+   ],
+   "why": "Erevan continue de prendre ses distances avec Moscou, un basculement géopolitique majeur dans le Caucase."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Irak",
+   "title": "Bagdad ferme deux postes-frontières du Kurdistan",
+   "text": "Les passages vers la Syrie et l'Iran sont repris en main ; des milliers de manifestants à Erbil.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/middle-east/iraq-closes-two-kurdistan-border-e63e7073",
+   "grp": "Moyen-Orient",
+   "points": [
+    "Les deux passages fermés mènent vers la Syrie et l'Iran.",
+    "Bagdad veut reprendre le contrôle des frontières de la région autonome.",
+    "Des milliers de personnes ont manifesté à Erbil, la capitale kurde."
+   ],
+   "why": "Les tensions entre Bagdad et Erbil touchent au partage des revenus et à l'autonomie kurde, et peuvent déstabiliser la région."
+  },
+  {
+   "sec": "conflits",
+   "tag": "Défense",
+   "title": "Cinq pays de l'OTAN commandent 430 véhicules de combat à BAE",
+   "text": "Présenté comme le plus gros contrat du genre au sein de l'Alliance.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/western-europe/five-nations-to-buy-430-14139979",
+   "grp": "Défense",
+   "points": [
+    "Cinq pays achètent ensemble 430 véhicules de combat.",
+    "La Finlande indique que le fournisseur est BAE Systems.",
+    "Le Straits Times présente l'opération comme le plus gros contrat de ce type à l'OTAN."
+   ],
+   "why": "Les achats groupés se multiplient en Europe pour se réarmer plus vite et à moindre coût."
+  },
+  {
+   "sec": "politique",
+   "tag": "France",
+   "title": "Budget de la Sécu 2027 : députés et sénateurs échouent à s'entendre",
+   "text": "La commission mixte paritaire a échoué ; nouvelle lecture à l'Assemblée le 7 décembre.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-de-la-securite-sociale-echec-de-la-tentative-de-compromis-entre-deputes-et-senateurs",
+   "grp": "France",
+   "points": [
+    "La commission mixte paritaire (7 députés, 7 sénateurs) n'a pas trouvé de compromis sur le PLFSS 2027.",
+    "Le texte repart en nouvelle lecture à l'Assemblée nationale le 7 décembre.",
+    "En cas de désaccord persistant, l'Assemblée a le dernier mot."
+   ],
+   "why": "Le budget de la Sécurité sociale fixe les dépenses de santé, de retraite et de famille : son adoption conditionne de nombreuses mesures au 1er janvier."
+  },
+  {
+   "sec": "politique",
+   "tag": "France",
+   "title": "Le Sénat supprime l'abattement fiscal de YouTube, TikTok et Facebook",
+   "text": "Amendement au budget 2027 : les sénateurs estiment que le modèle des plateformes s'est professionnalisé.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/youtube-tiktok-facebook-le-senat-supprime-labattement-fiscal-dont-beneficient-les-plateformes",
+   "grp": "France",
+   "points": [
+    "L'amendement vise un abattement fiscal dont bénéficiaient les plateformes de partage de vidéos.",
+    "Les sénateurs estiment que leur modèle économique s'est professionnalisé et ne justifie plus l'avantage.",
+    "La mesure doit encore survivre à la suite de la navette budgétaire."
+   ],
+   "why": "C'est un signal sur la fiscalité des géants du numérique, un sujet récurrent entre la France et les États-Unis."
+  },
+  {
+   "sec": "politique",
+   "tag": "France",
+   "title": "Larcher refuse de prélever plus de 2,5 milliards sur les collectivités",
+   "text": "Le président du Sénat met en garde le gouvernement contre un passage du budget par ordonnances.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-il-nest-pas-question-de-prelever-plus-de-25-milliards-deuros-sur-les-collectivites-previent-gerard-larcher",
+   "grp": "France",
+   "points": [
+    "Gérard Larcher fixe une limite : pas plus de 2,5 milliards d'euros prélevés sur les collectivités.",
+    "Il met en garde contre un passage du budget par ordonnances, qui alourdirait la facture."
+   ],
+   "why": "Le Sénat représente les collectivités : ce bras de fer pèse sur les finances des communes et des départements en 2027."
+  },
+  {
+   "sec": "politique",
+   "tag": "France",
+   "title": "Règle d'or dans la Constitution : « aucune décision n'est prise », dit Lecornu",
+   "text": "Le Premier ministre y est favorable sur le fond, mais la réunion du Congrès n'est pas arbitrée.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/reunion-du-congres-pour-la-regle-dor-aucune-decision-nest-prise-insiste-sebastien-lecornu",
+   "grp": "France",
+   "points": [
+    "La règle d'or consisterait à inscrire l'équilibre des finances publiques dans la Constitution.",
+    "Sébastien Lecornu y est favorable sur le fond.",
+    "La convocation du Congrès (députés et sénateurs réunis à Versailles) n'est pas tranchée."
+   ],
+   "why": "Une révision constitutionnelle demande une majorité des trois cinquièmes au Congrès, difficile à réunir."
+  },
+  {
+   "sec": "politique",
+   "tag": "France",
+   "title": "Incendies de l'été : le Sénat allège les impôts des PME touchées",
+   "text": "Le budget des SDIS est aussi relevé de 200 millions d'euros.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/economie/incendies-le-senat-allege-la-fiscalite-des-pme-frappees-cet-ete-et-augmente-de-200-millions-le-budget-des-sdis",
+   "grp": "France",
+   "points": [
+    "Les PME touchées par les incendies de l'été bénéficient de dégrèvements d'impôts locaux.",
+    "Le budget des SDIS (pompiers) augmente de 200 millions d'euros.",
+    "Le financement passe par une taxe sur les assurances modifiée."
+   ],
+   "why": "Les feux de forêt s'étendent chaque été : la question du financement des secours devient structurelle."
+  },
+  {
+   "sec": "politique",
+   "tag": "Présidentielle",
+   "title": "David Lisnard réélu à l'AMF et assume sa campagne",
+   "text": "Le maire de Cannes, candidat pour 2027, annonce qu'il prendra bientôt du recul à l'association des maires.",
+   "src": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-jai-mon-plan-qui-est-prevu-depuis-le-depart-de-facon-minutieuse-defend-david-lisnard",
+   "grp": "France",
+   "points": [
+    "David Lisnard a été réélu président de l'Association des maires de France.",
+    "Candidat à la présidentielle avec son parti, il assure que son plan était prévu « de façon minutieuse ».",
+    "Il annonce qu'il prendra bientôt du recul à l'AMF."
+   ],
+   "why": "L'AMF pèse dans le débat public ; la double casquette de Lisnard en fait une tribune pour sa campagne."
+  },
+  {
+   "sec": "politique",
+   "tag": "Europe",
+   "title": "Pablo Hernández de Cos choisi pour succéder à Lagarde à la BCE",
+   "text": "L'ex-gouverneur de la Banque d'Espagne prendra la tête de l'institution ; Christine Lagarde part en février 2027.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/western-europe/ecb-picks-de-cos-to-be328e43",
+   "grp": "International",
+   "points": [
+    "Pablo Hernández de Cos est un ancien gouverneur de la Banque d'Espagne.",
+    "Christine Lagarde quittera la présidence de la BCE en février 2027.",
+    "Les marchés jugent ces nominations synonymes de continuité ; la BCE envisageait déjà une hausse de taux en octobre."
+   ],
+   "why": "La BCE fixe les taux d'intérêt de la zone euro, qui influencent crédits immobiliers, épargne et inflation."
+  },
+  {
+   "sec": "politique",
+   "tag": "États-Unis",
+   "title": "New York interdit pour cinq ans les jouets dotés d'un chatbot IA",
+   "text": "La gouverneure Kathy Hochul a signé la loi, qui bannit leur fabrication et leur vente.",
+   "src": "NBC News",
+   "url": "https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962",
+   "grp": "International",
+   "points": [
+    "La gouverneure Kathy Hochul a signé une interdiction de cinq ans.",
+    "Elle porte sur la fabrication et la vente de jouets équipés d'un chatbot IA."
+   ],
+   "why": "C'est l'une des premières lois qui encadrent l'IA à destination des enfants ; d'autres États pourraient suivre."
+  },
+  {
+   "sec": "politique",
+   "tag": "Afrique",
+   "title": "Guinée-Bissau : la junte repousse les élections à novembre 2028",
+   "text": "Le scrutin prévu le 6 décembre est décalé, prolongeant la transition d'environ deux ans.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/africa/guinea-bissau-junta-postpones-elections-to-5750b494",
+   "grp": "International",
+   "points": [
+    "Les élections présidentielle et législatives du 6 décembre sont reportées à novembre 2028.",
+    "La transition vers un pouvoir civil s'allonge d'environ deux ans."
+   ],
+   "why": "Le report confirme la tendance des juntes ouest-africaines à prolonger leur pouvoir."
+  },
+  {
+   "sec": "tech",
+   "tag": "Smartphones",
+   "grp": "Smartphones",
+   "title": "2026, pire année de l'histoire pour le smartphone",
+   "text": "Counterpoint prévoit −13,9 % de ventes mondiales, plombées par la flambée du prix des mémoires. Nouveau recul d'environ 6 % attendu en 2027.",
+   "src": "Clubic",
+   "url": "https://www.clubic.com/actualite-641230-est-parti-pour-etre-la-pire-annee-de-l-histoire-du-marche-du-smartphone.html",
+   "points": [
+    "Counterpoint Research prévoit −13,9 % de ventes mondiales en 2026, le pire recul jamais enregistré, devant 2022 (−11,3 %).",
+    "La cause principale : la flambée du prix des puces mémoire, qui fait grimper le prix des téléphones.",
+    "Nouveau recul d'environ 6 % attendu en 2027, avant un possible rebond de 6 % en 2028."
+   ],
+   "why": "Les puces mémoire sont aspirées par les serveurs d'IA : le boom de l'IA renchérit l'électronique grand public."
+  },
+  {
+   "sec": "tech",
+   "tag": "Puces & matériel",
+   "grp": "Puces & matériel",
+   "title": "Nvidia suspendrait ses serveurs IA vers la Malaisie, Singapour, la Thaïlande et l'Indonésie",
+   "text": "Une pause liée aux nouvelles règles américaines d'exportation ; on ignore si elle est temporaire.",
+   "src": "Monitor the Situation",
+   "url": "https://monitor-the-situation.com/southeast-asia/nvidia-reportedly-halts-ai-server-13a3e565",
+   "points": [
+    "Nvidia aurait demandé à ses partenaires de stopper les envois de serveurs IA vers quatre pays d'Asie du Sud-Est.",
+    "Les industriels s'adaptent aux nouvelles règles américaines de contrôle des exportations.",
+    "Des prêteurs ont aussi gelé des milliards de financements liés à des clouds chinois."
+   ],
+   "why": "Washington cherche à empêcher les puces avancées d'arriver en Chine via des pays tiers."
+  },
+  {
+   "sec": "tech",
+   "tag": "Puces & matériel",
+   "grp": "Puces & matériel",
+   "title": "STMicroelectronics investit plus de 100 M€ à Rousset",
+   "text": "Le groupe dévoile aussi un capteur de distance 30 % plus compact, portée de plus de 8 m. L'action gagne 5,4 %.",
+   "src": "Idéal Investisseur",
+   "url": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-progresse-de-pres-de-2-a-lapproche-de-la-cloture-porte-par-lautomobile-et-les-semi-conducteurs-34096.html",
+   "points": [
+    "Investissement de plus de 100 millions d'euros dans l'usine de Rousset (Bouches-du-Rhône).",
+    "Nouveau capteur de distance 30 % plus compact, avec une portée de plus de 8 mètres.",
+    "L'action a gagné 5,35 % à 36,07 €."
+   ],
+   "why": "Ce type de capteur équipe smartphones, robots et voitures : un marché clé pour l'industrie électronique européenne."
+  },
+  {
+   "sec": "tech",
+   "tag": "Puces & matériel",
+   "grp": "Puces & matériel",
+   "title": "Les semi-conducteurs européens mènent le rebond",
+   "text": "Soitec +6,9 %, ASML +3,2 % ; le secteur techno du Stoxx 600 gagne 2,9 %.",
+   "src": "Boursorama / Reuters",
+   "url": "https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-seance-calme-en-l-absence-de-wall-street-782fbbdc5fc122d8e91e2af3ecac2b2b",
+   "points": [
+    "Soitec +6,9 %, STMicroelectronics +4,5 %, ASML +3,2 %.",
+    "Le secteur technologique du Stoxx 600 a gagné 2,87 %, Wall Street étant fermée."
+   ],
+   "why": "Les semi-conducteurs restent le baromètre de la confiance des investisseurs dans l'IA."
+  },
+  {
+   "sec": "tech",
+   "tag": "IA & numérique",
+   "grp": "IA & numérique",
+   "title": "Feu vert américain à un million de satellites SpaceX pour du calcul IA en orbite",
+   "text": "Le réseau Starmind laisse les scientifiques sceptiques sur son coût et le refroidissement des puces.",
+   "src": "Gizmodo",
+   "url": "https://gizmodo.com/feds-approve-spacexs-ai-data-center-satellites-all-1-million-of-them-2000845526",
+   "points": [
+    "La FCC autorise SpaceX à déployer jusqu'à un million de satellites pour le réseau Starmind.",
+    "Le projet vise à installer des capacités de calcul IA en orbite.",
+    "Des scientifiques doutent de sa rentabilité et de la capacité à refroidir les puces dans l'espace."
+   ],
+   "why": "L'énergie et l'espace manquent sur Terre pour les data centers : la course explore des solutions extrêmes."
+  },
+  {
+   "sec": "tech",
+   "tag": "IA & numérique",
+   "grp": "IA & numérique",
+   "title": "Une IA de DeepMind prouve la sécurité du protocole de Signal",
+   "text": "AlphaProof Code a vérifié mathématiquement des propriétés clés du chiffrement, pas toute l'application.",
+   "src": "Google DeepMind",
+   "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+   "points": [
+    "AlphaProof Code combine agents IA et supervision humaine pour produire des preuves vérifiées par machine.",
+    "Les propriétés de sécurité clés du protocole de chiffrement de Signal ont été démontrées.",
+    "Le travail ne couvre pas tous les composants de l'application."
+   ],
+   "why": "Prouver mathématiquement le code de sécurité pourrait devenir la norme pour les logiciels critiques."
+  },
+  {
+   "sec": "tech",
+   "tag": "IA & numérique",
+   "grp": "IA & numérique",
+   "title": "ChatGPT fusionne les quotas de ses modes Chat et Work",
+   "text": "Les gros utilisateurs atteindront leurs limites plus vite ; déploiement élargi en décembre.",
+   "src": "TechCrunch",
+   "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
+   "points": [
+    "Les usages Chat et Work partagent désormais une seule enveloppe.",
+    "Le mode Instant reste disponible une fois le quota épuisé.",
+    "Déploiement élargi prévu en décembre."
+   ],
+   "why": "Signe que le coût de calcul des usages intensifs pèse sur les fournisseurs d'IA."
+  },
+  {
+   "sec": "securite",
+   "tag": "Vidéosurveillance",
+   "grp": "Vidéosurveillance",
+   "title": "L'Île-de-France veut des caméras à l'intérieur des lycées",
+   "text": "Mesure votée le 12 novembre pour les établissements touchés par la violence et les dégradations.",
+   "src": "Protection Sécurité Magazine",
+   "url": "https://www.protectionsecurite-magazine.fr/actualite/videosurveillance/idf-plus-de-cameras-dans-les-lycees",
+   "date": "18 nov.",
+   "points": [
+    "La région Île-de-France veut étendre la vidéoprotection à l'intérieur des lycées touchés par la violence et le vandalisme.",
+    "Mesure adoptée le 12 novembre 2026."
+   ],
+   "why": "Un nouveau marché potentiel pour les intégrateurs vidéo, mais aussi un débat sur la surveillance des élèves."
+  },
+  {
+   "sec": "securite",
+   "tag": "Vidéosurveillance",
+   "grp": "Vidéosurveillance",
+   "title": "Toulouse ajoute 152 caméras en 2027",
+   "text": "Le réseau passera à 925 caméras, pour un programme de 2,74 M€ TTC.",
+   "src": "Protection Sécurité Magazine",
+   "url": "https://www.protectionsecurite-magazine.fr/actualite/videosurveillance/toulouse-muscle-sa-videoprotection",
+   "date": "18 nov.",
+   "points": [
+    "152 caméras supplémentaires prévues en 2027.",
+    "Le parc toulousain passera à 925 caméras.",
+    "Programme chiffré à 2,736 millions d'euros TTC."
+   ],
+   "why": "Les grandes villes continuent d'investir massivement : un indicateur de la demande publique en VS."
+  },
+  {
+   "sec": "securite",
+   "tag": "Vidéosurveillance",
+   "grp": "Vidéosurveillance",
+   "title": "À Quimperlé, des opposants dénoncent une « atteinte aux libertés »",
+   "text": "Réunion publique contre le projet de vidéoprotection, jugé aussi inefficace.",
+   "src": "Ouest-France",
+   "url": "https://ouest-france.fr/bretagne/quimperle-29300/atteinte-aux-libertes-individuelles-inefficacite-a-quimperle-ils-se-sont-reunis-concernant-la-videoprotection-3c40ef8c-e8df-11f1-86c1-70195b4d2e52",
+   "points": [
+    "Une réunion publique a rassemblé des opposants au projet de vidéoprotection.",
+    "Ils dénoncent une « atteinte aux libertés individuelles » et doutent de son efficacité."
+   ],
+   "why": "L'acceptabilité locale reste un frein aux projets de vidéoprotection dans les petites villes."
+  },
+  {
+   "sec": "securite",
+   "tag": "Vidéosurveillance",
+   "grp": "Vidéosurveillance",
+   "title": "Morlaix : l'opposition réclame plus de caméras",
+   "text": "« Les petites communes avancent plus vite », estime-t-elle.",
+   "src": "Ouest-France",
+   "url": "https://ouest-france.fr/societe/securite/les-petites-communes-avancent-plus-vite-sur-la-videoprotection-a-morlaix-lopposition-veut-une-politique-de-securite-plus-ambitieuse-7c801c8e-e9bc-11f1-86c1-70195b4d2e52",
+   "points": [
+    "L'opposition municipale réclame une politique de sécurité plus ambitieuse.",
+    "Elle estime que « les petites communes avancent plus vite » sur la vidéoprotection."
+   ],
+   "why": "La vidéoprotection devient un argument électoral local, à l'approche des municipales."
+  },
+  {
+   "sec": "securite",
+   "tag": "Marché",
+   "grp": "Marché",
+   "title": "Sécurité électronique : la vague de rachats continue",
+   "text": "Scutum rachète l'intégrateur espagnol GSS Security, HID s'offre Inepro ID, FSN Capital prend Zenitel, Hirsch prépare sa fusion avec Prysm.",
+   "src": "Protection Sécurité Magazine",
+   "url": "https://www.protectionsecurite-magazine.fr/actualite/surete-securite/securite-electronique-les-grandes-manoeuvres-continuent",
+   "date": "18 nov.",
+   "points": [
+    "Scutum renforce sa présence en Espagne en rachetant l'intégrateur GSS Security.",
+    "FSN Capital doit prendre le contrôle de Zenitel (communications critiques).",
+    "Hirsch prépare sa fusion avec Prysm ; HID rachète Inepro ID ; Security 101 acquiert LVSI ; BearCom regroupe Stone Security sous la marque StoneOne."
+   ],
+   "why": "La consolidation du marché CA/DI/VS s'accélère : moins d'acteurs, plus gros, avec des offres intégrées."
+  },
+  {
+   "sec": "securite",
+   "tag": "Contrôle d'accès & intrusion",
+   "grp": "Contrôle d'accès & intrusion",
+   "title": "Caméras, contrôle d'accès, intrusion : les appels d'offres se multiplient",
+   "text": "Les collectivités renouvellent leurs parcs ; vidéo, accès et intrusion portent la demande.",
+   "src": "Protection Sécurité Magazine",
+   "url": "https://www.protectionsecurite-magazine.fr/actualite/installateurs-integrateurs-distributeurs/cameras-acces-intrusion-les-marches-se-multiplient",
+   "date": "4 nov.",
+   "points": [
+    "Les collectivités renouvellent leurs équipements de vidéoprotection.",
+    "Vidéo, contrôle d'accès et détection d'intrusion continuent de tirer la demande."
+   ],
+   "why": "Les appels d'offres publics restent le moteur principal du marché pour les installateurs et intégrateurs."
+  },
+  {
+   "sec": "agri",
+   "tag": "Politique agricole",
+   "grp": "Politique agricole",
+   "title": "Budget de la PAC : les agriculteurs mobilisés à Bruxelles pendant le sommet européen",
+   "text": "Une proposition évoque plus de 293 Md€ d'aides au revenu pour 2028-2034, contre 282 Md€ aujourd'hui ; rien n'est voté.",
+   "src": "Le Conseil Patrimoine",
+   "url": "https://www.leconseilpatrimoine.fr/actualites/budget-europeen-pac-agriculteurs-26-novembre-2026/",
+   "points": [
+    "Organisations agricoles, dont des syndicats français, mobilisées à Bruxelles pendant le sommet des 26 et 27 novembre.",
+    "Une proposition évoque plus de 293 Md€ d'aides au revenu pour 2028-2034, contre environ 282 Md€ pour 2021-2027.",
+    "Rien n'est voté ; l'effet réel dépendra de l'inflation et des règles retenues."
+   ],
+   "why": "La PAC représente une part majeure du revenu des exploitations françaises."
+  },
+  {
+   "sec": "agri",
+   "tag": "Politique agricole",
+   "grp": "Politique agricole",
+   "title": "Côtes-d'Armor : les agriculteurs en colère ciblent la grande distribution",
+   "text": "Actions prévues ce vendredi 27 novembre.",
+   "src": "Ouest-France",
+   "url": "https://www.ouest-france.fr/economie/agriculture/crise-agricole/direct-les-agriculteurs-en-colere-ciblent-la-grande-distribution-dans-les-cotes-darmor-97b259e2-d480-43d2-8f50-11190f8f1250",
+   "points": [
+    "Des agriculteurs mènent des actions contre la grande distribution dans les Côtes-d'Armor ce vendredi.",
+    "La colère porte sur les prix payés aux producteurs."
+   ],
+   "why": "Les négociations commerciales annuelles entre industriels et distributeurs approchent : la pression monte."
+  },
+  {
+   "sec": "agri",
+   "tag": "Politique agricole",
+   "grp": "Politique agricole",
+   "title": "L'État mis en demeure d'interdire l'épandage près des écoles",
+   "text": "Des parents d'élèves de Gironde et de Charente visent les produits phytosanitaires.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/produits-phytos/article/906656/l-etat-mis-en-demeure-d-interdire-l-epandage-pres-des-ecoles",
+   "points": [
+    "Des associations de parents d'élèves mettent l'État en demeure.",
+    "Elles demandent l'interdiction des produits phytosanitaires à proximité des écoles en Gironde et en Charente."
+   ],
+   "why": "Une procédure qui peut déboucher sur un contentieux et de nouvelles zones de non-traitement."
+  },
+  {
+   "sec": "agri",
+   "tag": "Marchés",
+   "grp": "Marchés",
+   "title": "Le blé Euronext remonte vers 240 €/t",
+   "text": "Contexte toujours tendu, sans cotations américaines pour cause de Thanksgiving.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/prix-des-cereales/article/906640/le-ble-euronext-remonte-en-direction-des-240-t",
+   "points": [
+    "Le blé Euronext se rapproche des 240 €/t.",
+    "Le contexte reste tendu, en l'absence de cotations américaines pour Thanksgiving."
+   ],
+   "why": "Le prix du blé conditionne directement la trésorerie des céréaliers."
+  },
+  {
+   "sec": "agri",
+   "tag": "Marchés",
+   "grp": "Marchés",
+   "title": "Le colza Euronext cède encore près de 2 €/t",
+   "text": "Malgré le soutien du pétrole et de l'huile de palme.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/prix-des-oleagineux/article/906642/le-colza-euronext-cede-encore-pres-de-2-t",
+   "points": [
+    "Le colza recule encore d'environ 2 €/t.",
+    "Pourtant, le pétrole et l'huile de palme sont en hausse."
+   ],
+   "why": "Le colza sert à l'alimentation et au biodiesel : il suit habituellement le pétrole, ce décrochage est notable."
+  },
+  {
+   "sec": "agri",
+   "tag": "Terrain",
+   "grp": "Terrain",
+   "title": "Vague de froid attendue dans l'est : −3 à −6 °C",
+   "text": "Fin de l'automne doux pour l'Europe centrale et l'est de la France.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/partenaire-lemarketlive/article/906643/une-vague-de-froid-vient-toucher-une-partie-de-la-france",
+   "points": [
+    "Gelées de −3 à −6 °C attendues dans l'est de la France et en Europe centrale.",
+    "Elles succèdent à un automne particulièrement doux."
+   ],
+   "why": "Un froid brutal après un automne doux peut abîmer les cultures d'hiver encore peu endurcies."
+  },
+  {
+   "sec": "agri",
+   "tag": "Terrain",
+   "grp": "Terrain",
+   "title": "L'Inrae prépare un agent IA pour les agriculteurs",
+   "text": "Un assistant nourri de données scientifiques certifiées pour accompagner les transitions.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/inrae/article/906632/l-inrae-va-developper-un-agent-ia-pour-accompagner-les-agriculteurs",
+   "points": [
+    "L'Inrae va créer un agent conversationnel fondé sur des données scientifiques certifiées.",
+    "Il doit accompagner les agriculteurs face aux transitions climatique et agroécologique."
+   ],
+   "why": "Un outil public face aux assistants IA privés qui arrivent dans le conseil agricole."
+  },
+  {
+   "sec": "agri",
+   "tag": "Terrain",
+   "grp": "Terrain",
+   "title": "Grandes cultures : l'agroécologie encaisse mieux les chocs",
+   "text": "Elle résiste mieux au climat tout en recevant moins d'aides PAC que le conventionnel.",
+   "src": "Terre-net",
+   "url": "https://www.terre-net.fr/aides-pac/article/906629/en-grandes-cultures-l-agroecologie-resiste-mieux-aux-chocs-meme-avec-moins-d-aid",
+   "points": [
+    "Les systèmes agroécologiques résistent mieux aux chocs climatiques.",
+    "Ils reçoivent pourtant moins d'aides de la PAC que les systèmes conventionnels."
+   ],
+   "why": "Un argument dans le débat sur la réorientation des aides de la future PAC."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Automobile",
+   "grp": "Automobile",
+   "title": "Stellantis bondit de 9,5 % et supprime l'équipe de nuit à Sochaux",
+   "text": "Cadence ramenée de 1 050 à 850 véhicules par jour en janvier ; les quotas européens sur les hybrides chinoises, au 1er décembre, soutiennent le secteur.",
+   "src": "Idéal Investisseur",
+   "url": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-progresse-de-pres-de-2-a-lapproche-de-la-cloture-porte-par-lautomobile-et-les-semi-conducteurs-34096.html",
+   "points": [
+    "L'action a bondi de 9,47 % à 3,54 €.",
+    "Fin de l'équipe de nuit à Sochaux : cadence ramenée de 1 050 à 850 véhicules par jour dès janvier 2027.",
+    "Les quotas européens sur les hybrides chinoises, en vigueur le 1er décembre, soutiennent le secteur."
+   ],
+   "why": "La Bourse salue la réduction des coûts, mais elle annonce une baisse d'activité pour le site historique de Peugeot."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Automobile",
+   "grp": "Automobile",
+   "title": "Renault gagne 5,8 % dans le sillage de Stellantis",
+   "text": "Le secteur profite des nouveaux quotas d'importation européens.",
+   "src": "Idéal Investisseur",
+   "url": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-progresse-de-pres-de-2-a-lapproche-de-la-cloture-porte-par-lautomobile-et-les-semi-conducteurs-34096.html",
+   "points": [
+    "Renault gagne 5,77 % à 28,95 €.",
+    "Le titre profite du climat sectoriel et des quotas européens sur les importations chinoises."
+   ],
+   "why": "Le protectionnisme européen redonne de l'air aux constructeurs face à la concurrence chinoise."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Bourse",
+   "grp": "Bourse",
+   "title": "Le CAC 40 reprend 1,6 % et repasse au-dessus de 8 100 points",
+   "text": "Wall Street fermée ; seules EssilorLuxottica et Danone finissent dans le rouge.",
+   "src": "Boursorama / Reuters",
+   "url": "https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-seance-calme-en-l-absence-de-wall-street-782fbbdc5fc122d8e91e2af3ecac2b2b",
+   "points": [
+    "Clôture à 8 108,74 points (+1,61 %), après deux séances de baisse.",
+    "Seules EssilorLuxottica et Danone finissent dans le rouge.",
+    "Les droits de douane américains, moins sévères que prévu, ont rassuré."
+   ],
+   "why": "Les marchés surveillent aussi la politique française à cinq mois de la présidentielle."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Bourse",
+   "grp": "Bourse",
+   "title": "Imperial Brands s'envole de 13 % : Altria envisage une offre",
+   "text": "Le cigarettier britannique pourrait passer sous pavillon américain.",
+   "src": "Boursorama / Reuters",
+   "url": "https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-seance-calme-en-l-absence-de-wall-street-782fbbdc5fc122d8e91e2af3ecac2b2b",
+   "points": [
+    "L'action Imperial Brands a gagné plus de 13 % à Londres.",
+    "Altria, maison mère de Marlboro aux États-Unis, envisage une offre d'achat."
+   ],
+   "why": "Ce serait l'une des plus grosses opérations du secteur du tabac depuis des années."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Bourse",
+   "grp": "Bourse",
+   "title": "Safran +3,5 % : CIC confirme l'achat, objectif 378 €",
+   "text": "Le motoriste aéronautique reste plébiscité par les analystes.",
+   "src": "Idéal Investisseur",
+   "url": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-progresse-de-pres-de-2-a-lapproche-de-la-cloture-porte-par-lautomobile-et-les-semi-conducteurs-34096.html",
+   "points": [
+    "Safran gagne 3,47 % à 301 €.",
+    "CIC Market Solutions confirme sa recommandation à l'achat avec un objectif de 378 €."
+   ],
+   "why": "Le motoriste profite de la forte demande de moteurs d'avion et de pièces de rechange."
+  },
+  {
+   "sec": "entreprises",
+   "tag": "Stratégie",
+   "grp": "Stratégie",
+   "title": "Amazon et Meta négocient l'accès de l'agent d'achat Muse",
+   "text": "Amazon bloque l'IA de Meta ; publicité et contrôle de la recherche restent en suspens.",
+   "src": "The Decoder",
+   "url": "https://the-decoder.com/amazon-and-meta-are-in-talks-to-end-the-block-on-metas-ai-shopping-agent-muse-in-amazons-online-store/",
+   "points": [
+    "Amazon bloque aujourd'hui l'agent d'achat Muse de Meta sur son site.",
+    "Les deux groupes négocient ; la publicité et le contrôle de la recherche produit restent en suspens."
+   ],
+   "why": "Les agents IA qui achètent à notre place menacent le modèle publicitaire des grandes plateformes."
+  },
+  {
+   "sec": "tennis",
+   "tag": "Coupe Davis",
+   "title": "Final 8 à Bologne : Tchéquie – Italie cet après-midi",
+   "text": "Quarts : Tchéquie 2-0 Canada, Italie 2-1 Corée du Sud, Grande-Bretagne 2-1 Allemagne, Espagne 2-0 Autriche.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-coupe-davis-programme-horaires-et-diffusion-tv-toutes-les-infos-sur-le-final-8-128466.html",
+   "grp": "Coupe Davis",
+   "points": [
+    "Le Final 8 se joue à la BolognaFiere Arena, en salle sur dur.",
+    "Quarts : Tchéquie 2-0 Canada, Italie 2-1 Corée du Sud, Grande-Bretagne 2-1 Allemagne, Espagne 2-0 Autriche.",
+    "Demi-finale Tchéquie – Italie ce vendredi à 16 h, sur beIN Sports 3."
+   ],
+   "why": "L'Italie, à domicile, vise un nouveau titre ; la France a été éliminée en septembre par le Canada (3-1)."
+  },
+  {
+   "sec": "tennis",
+   "tag": "Coupe Davis",
+   "title": "Alcaraz avec l'Espagne face à la Grande-Bretagne ?",
+   "text": "Horaires et diffusion de la seconde demi-finale, samedi à midi.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-coupe-davis-l-espagne-avec-alcaraz-contre-la-grande-bretagne-heure-et-diffusion-128522.html",
+   "grp": "Coupe Davis",
+   "points": [
+    "Deuxième demi-finale samedi 28 novembre à 12 h.",
+    "La présence d'Alcaraz changerait le rapport de force pour l'Espagne."
+   ],
+   "why": "Le vainqueur affrontera celui de Tchéquie – Italie en finale dimanche à 15 h."
+  },
+  {
+   "sec": "tennis",
+   "tag": "ATP",
+   "title": "Sinner forfait à Melbourne après une opération du genou droit",
+   "text": "Seul un titre d'Alcaraz en Australie lui ferait perdre la 2e place mondiale.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-open-d-australie-sinner-forfait-quelles-consequences-sur-le-classement-atp-128509.html",
+   "grp": "Circuit",
+   "points": [
+    "Sinner a été opéré avec succès du genou droit en Finlande.",
+    "Il perd les 800 points acquis à Melbourne.",
+    "Avec 350 points d'avance, seul un titre d'Alcaraz en Australie lui ferait perdre la 2e place."
+   ],
+   "why": "Le premier Grand Chelem de 2027 se jouera sans l'un des deux meilleurs joueurs du monde."
+  },
+  {
+   "sec": "tennis",
+   "tag": "ATP",
+   "title": "Zverev recadre le patron de l'ATP : « Il ne sait pas combien d'antidouleurs on prend »",
+   "text": "Il juge injuste la remarque d'Andrea Gaudenzi sur la gestion de la douleur par sa génération.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-atp-sascha-zverev-agace-il-ne-sait-pas-combien-d-antidouleurs-on-prend-128523.html",
+   "grp": "Circuit",
+   "points": [
+    "Andrea Gaudenzi, président de l'ATP, estimait que sa génération gérait mieux la douleur et les blessures.",
+    "Zverev juge la remarque « injuste » : « Il ne sait pas combien d'antidouleurs on prend »."
+   ],
+   "why": "Le débat sur la longueur de la saison et la santé des joueurs revient en force."
+  },
+  {
+   "sec": "tennis",
+   "tag": "Français",
+   "title": "Moutet et Mannarino engagés dans l'exhibition controversée de Gazprom",
+   "text": "Leur participation à ce tournoi sponsorisé par le groupe russe fait polémique.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-exhibition-moutet-et-mannarino-engages-dans-le-controverse-tournoi-de-gazprom-128525.html",
+   "grp": "Les Français",
+   "points": [
+    "Corentin Moutet et Adrian Mannarino ont accepté de participer à cette exhibition.",
+    "Le tournoi est sponsorisé par le groupe russe Gazprom, d'où la polémique."
+   ],
+   "why": "Participer à un événement lié à la Russie expose les joueurs à des critiques en pleine guerre en Ukraine."
+  },
+  {
+   "sec": "tennis",
+   "tag": "Français",
+   "title": "Gabriel Debru cherche des points au Challenger de Monastir",
+   "text": "Dernière ligne droite pour bien finir sa saison 2026 au classement.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-monastir-ch-gabriel-debru-veut-grappiller-de-precieux-points-en-cette-fin-2026-128524.html",
+   "grp": "Les Français",
+   "points": [
+    "Gabriel Debru dispute le Challenger de Monastir, en Tunisie.",
+    "Il veut engranger des points avant la fin de la saison 2026."
+   ],
+   "why": "Chaque point compte pour entrer directement dans les tableaux des grands tournois début 2027."
+  },
+  {
+   "sec": "tennis",
+   "tag": "Juniors",
+   "title": "Efremova, Domenc et Sanon en demi-finales au Mexique",
+   "text": "Trois jeunes Français dans le dernier carré d'un tournoi junior.",
+   "src": "Tennis Actu",
+   "url": "https://www.tennisactu.net/news-juniors-ksenia-efremova-mathys-domenc-et-nehira-sanon-en-demies-au-mexique-128513.html",
+   "grp": "Les Français",
+   "points": [
+    "Ksenia Efremova, Mathys Domenc et Néhira Sanon se sont qualifiés pour le dernier carré d'un tournoi junior au Mexique."
+   ],
+   "why": "Un bon indicateur de la relève du tennis français."
+  },
+  {
+   "sec": "mangas",
+   "tag": "Sorties VF",
+   "title": "Décembre démarre fort : One Piece, Blue Lock, Jujutsu Kaisen Modulo et Hunter x Hunter la même semaine",
+   "text": "Aucune nouvelle série (tome 1) n'est annoncée d'ici au 12 décembre ; c'est la semaine des grosses suites.",
+   "src": "Mang'Actu",
+   "url": "https://mang-actu.com/calendrier-sorties-manga/",
+   "grp": "France",
+   "points": [
+    "2 décembre : One Piece T114 (Glénat), Blue Lock T36, Komi T28, Wind Breaker T25 (Pika). Plus grosse journée du mois avec 53 sorties.",
+    "3 décembre : Jujutsu Kaisen Modulo T2 (Ki-oon).",
+    "4 décembre : Hunter x Hunter T39 (Kana).",
+    "Aucune nouvelle série (tome 1) n'est annoncée d'ici au 12 décembre."
+   ],
+   "why": "Une semaine idéale pour les achats de Noël ; les tomes de One Piece et Hunter x Hunter partent souvent vite."
+  },
+  {
+   "sec": "mangas",
+   "tag": "Japon",
+   "title": "World Trigger 30 détrône tout le monde en octobre",
+   "text": "280 785 exemplaires, devant Moi, quand je me réincarne en Slime 33 et Détective Conan 109.",
+   "src": "Critical Hits / Oricon",
+   "url": "https://criticalhits.com.br/anime/os-20-mangas-mais-vendidos-no-japao-em-outubro-de-2026/",
+   "grp": "Japon",
+   "points": [
+    "World Trigger 30 : 280 785 exemplaires vendus.",
+    "Devant Moi, quand je me réincarne en Slime 33 (261 337) et Détective Conan 109 (209 686).",
+    "Période du 28 septembre au 1er novembre 2026."
+   ],
+   "why": "Le classement Oricon donne le pouls des séries populaires au Japon, souvent avant leur succès en France."
+  }
+ ],
+ "days": [
+  {
+   "d": "Ven. 27 nov.",
+   "today": true,
+   "t": [
+    [
+     "Beet the Vandel Buster T18",
+     "Kana"
+    ],
+    [
+     "Dong-Hua-Chun Barbershop T2",
+     "Kana"
+    ],
+    [
+     "Manga Issho T8",
+     "Kana"
+    ]
+   ]
+  },
+  {
+   "d": "Mer. 2 déc.",
+   "t": [
+    [
+     "One Piece T114",
+     "Glénat",
+     1
+    ],
+    [
+     "Blue Lock T36",
+     "Pika",
+     1
+    ],
+    [
+     "Komi cherche ses mots T28",
+     "Pika"
+    ],
+    [
+     "Wind Breaker T25",
+     "Pika"
+    ],
+    [
+     "Iruma à l'école des démons T37",
+     "Nobi Nobi"
+    ]
+   ]
+  },
+  {
+   "d": "Jeu. 3 déc.",
+   "t": [
+    [
+     "Jujutsu Kaisen Modulo T2",
+     "Ki-oon",
+     1
+    ],
+    [
+     "Solo Leveling Ragnarok T23",
+     "Kbooks"
+    ],
+    [
+     "Noblesse T8",
+     "Kbooks"
+    ]
+   ]
+  },
+  {
+   "d": "Ven. 4 déc.",
+   "t": [
+    [
+     "Hunter x Hunter T39",
+     "Kana",
+     1
+    ],
+    [
+     "March comes in like a lion T18",
+     "Kana"
+    ],
+    [
+     "Mission: Yozakura Family T29",
+     "Kana"
+    ]
+   ]
+  },
+  {
+   "d": "Jeu. 10 déc.",
+   "t": [
+    [
+     "Ippo saison 6 T36",
+     "Kurokawa"
+    ],
+    [
+     "Demon Slave T21",
+     "Kurokawa"
+    ],
+    [
+     "Les Héros de la Galaxie T33",
+     "Kurokawa"
+    ]
+   ]
+  }
+ ],
+ "oricon": [
+  [
+   "World Trigger 30",
+   280785
+  ],
+  [
+   "Slime 33",
+   261337
+  ],
+  [
+   "Détective Conan 109",
+   209686
+  ],
+  [
+   "Iruma-kun 51",
+   109103
+  ],
+  [
+   "Black Butler 36",
+   107495
+  ],
+  [
+   "Blue Box 27",
+   103121
+  ],
+  [
+   "Laid-Back Camp 19",
+   95738
+  ],
+  [
+   "Arslan 25",
+   95611
+  ],
+  [
+   "Ichi the Witch 10",
+   93857
+  ],
+  [
+   "Yona 48",
+   92551
+  ]
+ ]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const secs=Object.fromEntries(D.sections.map(s=>[s.id,s]));
+const col=id=>'var('+(secs[id]?secs[id].color:'--une')+')';
+const KEY='recap-lu-'+D.date;
+let read={};try{read=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}};
+let q='';
+D.items.forEach((it,i)=>it.id='i'+i);
+const dt=new Date(D.date+'T12:00:00');
+const jour=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('title').innerHTML='<b>'+esc(jour.charAt(0).toUpperCase()+jour.slice(1))+'</b>, ton recap du matin';
+document.getElementById('sub').textContent='L\'actu, tes secteurs pro et tes loisirs. Mis à jour à '+D.updated+'.';
+const srcA=x=>'<a class="src" href="'+esc(x.url)+'">↗ '+esc(x.src)+(x.date?' · '+esc(x.date):'')+'</a>';
+const tagS=(sec,txt)=>'<span class="tag" style="--c:'+col(sec)+'">'+esc(txt)+'</span>';
+
+const u=D.une;
+u.forEach((x,i)=>x.id='u'+i);
+document.getElementById('une').innerHTML='<div class="lead open" data-id="u0" tabindex="0" role="button">'+tagS(u[0].sec,'À la une · '+secs[u[0].sec].name)+'<h3>'+esc(u[0].title)+'</h3><p>'+esc(u[0].text)+'</p>'+srcA(u[0])+'</div><div class="side">'+u.slice(1).map(x=>'<div class="open" data-id="'+x.id+'" tabindex="0" role="button">'+tagS(x.sec,secs[x.sec].name)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p>'+srcA(x)+'</div>').join('')+'</div>';
+
+const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'actu')===z).map(a=>'<div class="ev glass"><div class="when">'+esc(a.when)+'<small>'+esc(a.day)+'</small></div><div><b>'+esc(a.what)+'</b><span>'+esc(a.note)+'</span></div></div>').join('');
+document.getElementById('ag-actu').innerHTML=agH('actu');document.getElementById('ag-loisirs').innerHTML=agH('loisirs');document.getElementById('ag-pro').innerHTML=agH('pro');
+
+const max=Math.max(...D.oricon.map(o=>o[1]));
+const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.days.map(d=>'<li class="'+(d.today?'today':'')+'"><time>'+esc(d.d.replace(/^\S+ /,''))+'</time><span>'+d.t.filter((t,i)=>t[2]||i<2).slice(0,3).map(t=>esc(t[0])).join(', ')+'</span></li>').join('')+'</ul></div>'+
+ '<div class="mini"><h3>Top ventes au Japon</h3><div class="bars">'+D.oricon.slice(0,5).map(o=>'<div class="bar"><span style="color:var(--ink)">'+esc(o[0])+'</span><span>'+Number(o[1]).toLocaleString('fr-FR')+'</span><i style="width:'+(o[1]/max*100).toFixed(1)+'%"></i></div>').join('')+'</div><p class="foot" style="margin-top:8px">Oricon, octobre 2026</p></div>';
+
+const match=it=>!q||(it.title+' '+it.text+' '+it.tag+' '+it.src+' '+(it.grp||'')).toLowerCase().includes(q);
+const kiosk=document.querySelector('main');
+const ALL=Object.fromEntries(D.items.concat(u).map(x=>[x.id,x]));
+let order=[];
+const colH=s=>{
+  const its=D.items.filter(i=>i.sec===s.id&&match(i));
+  const left=D.items.filter(i=>i.sec===s.id&&!read[i.id]).length;
+  let h='<section class="glass col" style="--c:'+col(s.id)+'"><h2><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left+' à lire</span></h2>';
+  if(!its.length)h+='<p class="empty">Rien ne correspond à « '+esc(q)+' ».</p>';
+  else{
+   const f=its[0];order.push(f.id);
+   h+='<button class="it big'+(read[f.id]?' done':'')+'" data-id="'+f.id+'"><small>'+esc(f.grp||f.tag)+'</small>'+esc(f.title)+'</button>';
+   const rest=its.slice(1);
+   const groups=(s.groups||[]).concat([...new Set(rest.map(i=>i.grp||i.tag))].filter(g=>!(s.groups||[]).includes(g)));
+   groups.forEach(g=>{const gi=rest.filter(i=>(i.grp||i.tag)===g);if(!gi.length)return;
+    h+='<p class="grp">'+esc(g)+'</p>'+gi.map(it=>{order.push(it.id);return '<button class="it'+(read[it.id]?' done':'')+'" data-id="'+it.id+'">'+esc(it.title)+'</button>'}).join('')});
+  }
+  if(s.id==='mangas'&&!q)h+=mangaExtra;
+  return h+'</section>';
+};
+function render(){order=u.map(x=>x.id);['actu','pro','loisirs'].forEach(z=>document.getElementById('k-'+z).innerHTML=D.sections.filter(s=>(s.zone||'actu')===z).map(colH).join(''))}
+const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
+let cur=null;
+function show(id){const x=ALL[id];if(!x)return;cur=id;const sec=secs[x.sec];
+ sh.style.setProperty('--c',col(x.sec));
+ sh.innerHTML='<button class="x" id="x" aria-label="Fermer">×</button>'+tagS(x.sec,sec.name+(x.grp?' · '+x.grp:''))+'<h3 id="sh-t">'+esc(x.title)+'</h3><p class="lede">'+esc(x.text)+'</p>'+
+ (x.points&&x.points.length?'<h4>L\'essentiel</h4><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+
+ (x.why?'<h4>Pourquoi c\'est important</h4><p class="why">'+esc(x.why)+'</p>':'')+
+ '<div class="acts"><a class="btn" href="'+esc(x.url)+'">Lire l\'article sur '+esc(x.src)+' ↗</a>'+(x.id[0]==='i'?'<button class="btn'+(read[id]?' on':'')+'" id="lu">'+(read[id]?'Lu ✓':'Marquer comme lu')+'</button>':'')+'</div>'+(x.date?'<p class="foot">Publié le '+esc(x.date)+'</p>':'');
+ const k=order.indexOf(id);const pv=document.getElementById('prev'),nx=document.getElementById('next');
+ pv.disabled=k<=0;nx.disabled=k<0||k>=order.length-1;
+ pv.textContent=k>0?'‹ '+ALL[order[k-1]].title:'‹ Précédent';nx.textContent=k>=0&&k<order.length-1?ALL[order[k+1]].title+' ›':'Suivant ›';
+ if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+ dlg.scrollTop=0;}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-id]');if(o&&!dlg.contains(o)){show(o.dataset.id);return}});
+document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.open');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(o.dataset.id)}
+ if(dlg.open&&e.key==='ArrowRight'){const k=order.indexOf(cur);if(k>=0&&k<order.length-1)show(order[k+1])}
+ if(dlg.open&&e.key==='ArrowLeft'){const k=order.indexOf(cur);if(k>0)show(order[k-1])}});
+dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();return}
+ if(e.target.closest('#x')){dlg.close();return}
+ if(e.target.closest('#lu')){if(read[cur])delete read[cur];else read[cur]=1;save();render();show(cur);return}
+ if(e.target.closest('#prev')){const k=order.indexOf(cur);if(k>0)show(order[k-1])}
+ if(e.target.closest('#next')){const k=order.indexOf(cur);if(k<order.length-1)show(order[k+1])}});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}</script>
+</body>
+</html>
