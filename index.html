@@ -287,6 +287,13 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .cv figcaption{font-size:12.5px;line-height:1.25;margin-top:6px}
 .cv figcaption small{display:block;color:var(--mute)}
 .cv.mus{flex-basis:128px}.cv .img{position:relative}.cv .badge{position:absolute;left:6px;bottom:6px;font:600 10.5px Inter,sans-serif;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(6px)}.cv.mus .img{width:128px;aspect-ratio:1;background:linear-gradient(160deg,color-mix(in srgb,var(--mus) 45%,transparent),var(--glass2))}
+
+/* Top 10 tennis */
+.cv.pl{flex-basis:118px}.cv.pl .img{width:118px;aspect-ratio:4/5;background:linear-gradient(160deg,color-mix(in srgb,var(--ten) 40%,transparent),var(--glass2));font-size:13px}
+.cv.pl img{object-position:50% 20%}
+.cv .rk{position:absolute;left:6px;top:6px;font:700 12px "Inter Tight",sans-serif;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;backdrop-filter:blur(6px)}
+.cv figcaption b{display:block;font-weight:650}
+.cv .pts{font:650 13px "Inter Tight",sans-serif;color:var(--c,var(--ten))}
 </style>
 </head>
 <body>
@@ -2442,6 +2449,114 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "https://cdn-images.dzcdn.net/images/artist/4922281494245131f9907e759a66f575/500x500.jpg",
    "https://api.deezer.com/artist/98775702/image?size=big"
   ]
+ },
+ "rankings": {
+  "maj": "2026-11-26",
+  "src": "Orange Sports (classements ATP et WTA officiels)",
+  "atp": [
+   [
+    "Alexander Zverev",
+    10350,
+    "Alexander_Zverev"
+   ],
+   [
+    "Jannik Sinner",
+    7950,
+    "Jannik_Sinner"
+   ],
+   [
+    "Carlos Alcaraz",
+    7600,
+    "Carlos_Alcaraz"
+   ],
+   [
+    "Ben Shelton",
+    5570,
+    "Ben_Shelton"
+   ],
+   [
+    "Daniil Medvedev",
+    4220,
+    "Daniil_Medvedev"
+   ],
+   [
+    "Arthur Fils",
+    3825,
+    "Arthur_Fils"
+   ],
+   [
+    "Flavio Cobolli",
+    3680,
+    "Flavio_Cobolli"
+   ],
+   [
+    "Frances Tiafoe",
+    3590,
+    "Frances_Tiafoe"
+   ],
+   [
+    "Taylor Fritz",
+    3300,
+    "Taylor_Fritz"
+   ],
+   [
+    "Rafael Jódar",
+    3234,
+    "Rafael_Jódar"
+   ]
+  ],
+  "wta": [
+   [
+    "Elena Rybakina",
+    8099,
+    "Elena_Rybakina"
+   ],
+   [
+    "Mirra Andreeva",
+    7806,
+    "Mirra_Andreeva"
+   ],
+   [
+    "Aryna Sabalenka",
+    6685,
+    "Aryna_Sabalenka"
+   ],
+   [
+    "Coco Gauff",
+    6163,
+    "Coco_Gauff"
+   ],
+   [
+    "Jessica Pegula",
+    6160,
+    "Jessica_Pegula"
+   ],
+   [
+    "Elina Svitolina",
+    5921,
+    "Elina_Svitolina"
+   ],
+   [
+    "Linda Nosková",
+    4743,
+    "Linda_Nosková"
+   ],
+   [
+    "Karolína Muchová",
+    4665,
+    "Karolína_Muchová"
+   ],
+   [
+    "Iga Świątek",
+    4188,
+    "Iga_Świątek"
+   ],
+   [
+    "Marta Kostyuk",
+    3910,
+    "Marta_Kostyuk"
+   ]
+  ]
  }
 }
 </script>
@@ -2499,6 +2614,17 @@ const agH=z=>'<span class="lbl">À suivre</span>'+D.agenda.filter(a=>(a.zone||'a
 
 const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const fmtN=n=>Number(n).toLocaleString('fr-FR');
+let WP={};try{WP=JSON.parse(localStorage.getItem('recap-wp')||'{}')}catch(e){}
+const topRow=(lbl,L)=>'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">'+lbl+'</h3><div class="covers">'+L.map((p,i)=>{const w=WP[p[2]||p[0]];return '<figure class="cv pl" data-wp="'+esc(p[2]||p[0].replace(/ /g,'_'))+'"><div class="img'+(w&&w.u?' has':'')+'">'+(w&&w.u?'<img src="'+esc(w.u)+'" alt="'+esc(p[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()">':esc(p[0]))+'<span class="rk">'+(i+1)+'</span></div><figcaption><b>'+esc(p[0])+'</b><span class="pts">'+fmtN(p[1])+' pts</span></figcaption></figure>'}).join('')+'</div>';
+const tennisTop=()=>{const R=D.rankings;if(!R)return '';const dt=R.maj?new Date(R.maj+'T12:00:00'):null;
+ return topRow('Top 10 ATP',R.atp||[])+topRow('Top 10 WTA',R.wta||[])+'<p class="foot" style="margin:2px 0 8px">Classements'+(dt?' du '+dt.getDate()+' '+MO[dt.getMonth()]:'')+(R.src?' · '+esc(R.src):'')+' · photos Wikipédia</p>'};
+let wpBusy=false;
+async function wpFill(){if(wpBusy)return;const figs=[...document.querySelectorAll('.cv.pl')].filter(f=>{const c=WP[f.dataset.wp];return !c||(!c.u&&Date.now()-(c.at||0)>864e5)});if(!figs.length)return;wpBusy=true;let ch=false;
+ const one=async t=>{for(const lang of ['fr','en']){try{const r=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));if(!r.ok)continue;const j=await r.json();const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);if(src)return src.replace(/\/(\d+)px-/,'/320px-')}catch(e){}}return ''};
+ for(let i=0;i<figs.length;i+=4){await Promise.all(figs.slice(i,i+4).map(async f=>{const u=await one(f.dataset.wp);WP[f.dataset.wp]=u?{u}:{u:'',at:Date.now()};if(u)ch=true}))}
+ wpBusy=false;try{localStorage.setItem('recap-wp',JSON.stringify(WP))}catch(e){}
+ if(ch&&document.querySelector('.cv.pl'))render()}
 const musCovers=()=>{const m=(D.mdays||[]).filter(x=>x.date>=D.date);const L=m.flatMap(x=>{const dt=new Date(x.date+'T12:00:00');const day=x.date===D.date?'auj.':dt.getDate()+' '+MO[dt.getMonth()];return x.t.filter(r=>r[2]!=='Single'||CV[r[0]+' – '+r[1]]).map(r=>{const k=r[0]+' – '+r[1],u=CV[k];let dz=!u&&DZ[k];const AI=[].concat((D.artistImg||{})[r[0]]||[]);if(!u&&!(dz&&dz.u)&&AI.length)dz={u:AI[0],kind:'artist',alt:AI.slice(1)};const src=u||(dz&&dz.u);return '<figure class="cv mus" data-k="'+esc(k)+'" data-a="'+esc(r[0])+'" data-t="'+esc(r[1])+'"'+(u?' data-ok="1"':'')+'><div class="img'+(src?' has':'')+'">'+(src?'<img src="'+esc(src)+'" alt="'+esc(r[1])+'" loading="lazy" referrerpolicy="no-referrer"'+(dz&&dz.alt&&dz.alt.length?' data-alt="'+esc(dz.alt.join('|'))+'"':'')+' onerror="dzBroken(this)">'+(dz&&dz.kind==='artist'?'<span class="badge">Photo artiste</span>':''):esc(r[1]))+'</div><figcaption>'+esc(r[1])+'<small>'+esc(r[0])+' · '+esc(r[2]||'')+' · '+day+'</small></figcaption></figure>'})});return L.length?'<h3 style="font-size:15px;font-weight:650;margin:14px 0 6px">Les pochettes</h3><div class="covers">'+L.join('')+'</div>':''};
 const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return musCovers()+'<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
  return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+'<em class="t-'+({'Album':'album','EP':'ep','Single':'single'}[r[2]]||'x')+'">'+esc(r[2]||'À confirmer')+'</em>'+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
@@ -2524,6 +2650,7 @@ const colH=s=>{
   const left=D.items.filter(i=>i.sec===s.id&&!read[i.id]).length;
   let h='<section class="glass col" style="--c:'+col(s.id)+'"><h2><span class="dot"></span>'+esc(s.name)+'<span class="n">'+left+' à lire</span></h2>';
   if(s.id==='musique'&&!q)h+=musicCal();
+  if(s.id==='tennis'&&!q)h+=tennisTop();
   if(!its.length)h+='<p class="empty">Rien ne correspond à « '+esc(q)+' ».</p>';
   else{
    const f=its[0];order.push(f.id);
@@ -2591,7 +2718,7 @@ async function dzFill(){if(dzBusy)return;
  dzBusy=false;try{localStorage.setItem('recap-dz2',JSON.stringify(DZ))}catch(e){}
  if(changed&&document.querySelector('.cv.mus'))render()}
 window.dzBroken=img=>{if(img.dataset.alt){const L=img.dataset.alt.split('|');img.src=L.shift();if(L.length)img.dataset.alt=L.join('|');else delete img.dataset.alt;return}const f=img.closest('figure');const p=img.parentNode;p.classList.remove('has');p.textContent=img.alt;if(f&&f.dataset.ok){delete CV[f.dataset.k];f.removeAttribute('data-ok');setTimeout(dzFill,50)}};
-{const r0=render;render=function(){r0();try{setTimeout(dzFill,50)}catch(e){}}}
+{const r0=render;render=function(){r0();try{setTimeout(dzFill,50);setTimeout(wpFill,60)}catch(e){}}}
 window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));try{window.scrollTo(0,0)}catch(e){}render()});
 const dlg=document.getElementById('sheet'),sh=document.getElementById('sh');
 let cur=null;
