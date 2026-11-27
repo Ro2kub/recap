@@ -276,6 +276,16 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .more p{font-size:15.5px;font-weight:400}
 .more dl{margin:0}.more dt{font-weight:650;font-size:15px;margin-top:6px}.more dd{margin:0 0 2px;font-size:15px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.more[open]>div{animation:in .25s ease-out}}
+
+/* Couvertures mangas */
+.covers{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.covers::-webkit-scrollbar{display:none}
+.cv{flex:0 0 112px;margin:0}
+.cv .img{width:112px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;border:1px solid var(--edge);background:linear-gradient(160deg,color-mix(in srgb,var(--man) 45%,transparent),var(--glass2));display:grid;place-items:center;text-align:center;font:650 14px/1.15 "Inter Tight",sans-serif;padding:8px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv .img.has{padding:0}
+.cv figcaption{font-size:12.5px;line-height:1.25;margin-top:6px}
+.cv figcaption small{display:block;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -2412,7 +2422,14 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
    "t": "Coupe Davis à Bologne : Tchéquie – Italie cet après-midi.",
    "ref": "Final 8 à Bologne : Tchéquie – Italie cet après-midi"
   }
- ]
+ ],
+ "covers": {
+  "One Piece T114": "https://images.centprod.com/3025598965903/ebVx1_maxte_b4ZaIrtzilCq9af0eci_Ug_aZzWbms6LmkEfOHWaWA-cover-full.jpg",
+  "Blue Lock T36": "https://images.centprod.com/3025598965903/ebVx1_maxtf1RisNhJ6cdE7ib2PxWeAJumz9GG-diUOOdclDvd5BCw-cover-full.jpg",
+  "Jujutsu Kaisen Modulo T2": "https://images.centprod.com/3026900001000/66yE0fMOp2xDD7XXV_1_PqjkKd0gzgyQTLfJgl7t_NKF0kRNUqRRHQ-cover-large.jpg",
+  "Hunter x Hunter T39": "https://images.centprod.com/3025598965903/ebVx1_maxtfOB6YI_ztV3rmO3XrkjIOJqTOUCgSZizvzUdi_ndepmQ-cover-full.jpg",
+  "Komi cherche ses mots T28": "https://images.centprod.com/3025598965903/ebVx1_maxtf1RisNhJ6cdAfOtFntjRBFXmDxmnJM9nCcJFbeieb3rw-cover-full.jpg"
+ }
 }
 </script>
 <script>
@@ -2471,7 +2488,10 @@ const max=Math.max(...D.oricon.map(o=>o[1]));
 const WD=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const musicCal=()=>{const m=D.mdays||[];if(!m.length)return '';return '<h3 style="font-size:15px;font-weight:650;margin:14px 0 0">Calendrier des sorties</h3><ul class="mcal">'+m.filter(x=>x.date>=D.date).map(x=>{const dt=new Date(x.date+'T12:00:00');const now=x.date===D.date;
  return '<li class="mday'+(now?' now':'')+'"><div class="mdate"><b>'+dt.getDate()+'</b><small>'+(now?'auj.':WD[dt.getDay()]+' '+MO[dt.getMonth()])+'</small></div><ul class="rel">'+x.t.map(r=>'<li><b>'+esc(r[0])+'</b> <span>'+esc(r[1])+'</span>'+'<em class="t-'+({'Album':'album','EP':'ep','Single':'single'}[r[2]]||'x')+'">'+esc(r[2]||'À confirmer')+'</em>'+'</li>').join('')+'</ul></li>'}).join('')+'</ul>'};
-const mangaExtra='<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.days.map(d=>'<li class="'+(d.today?'today':'')+'"><time>'+esc(d.d.replace(/^\S+ /,''))+'</time><span>'+d.t.filter((t,i)=>t[2]||i<2).slice(0,3).map(t=>esc(t[0])).join(', ')+'</span></li>').join('')+'</ul></div>'+
+const CV=D.covers||{};
+const cvH=(t,day)=>'<figure class="cv"><div class="img'+(CV[t[0]]?' has':'')+'">'+(CV[t[0]]?'<img src="'+esc(CV[t[0]])+'" alt="Couverture '+esc(t[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.parentNode.textContent=this.alt.replace(\'Couverture \',\'\')">':esc(t[0]))+'</div><figcaption>'+esc(t[0])+'<small>'+esc(t[1]||'')+' · '+esc(day.replace(/^\S+ /,''))+'</small></figcaption></figure>';
+const coverRow=()=>{const L=D.days.flatMap(d=>d.t.filter(t=>t[2]||CV[t[0]]).map(t=>cvH(t,d.d)));return L.length?'<div class="mini"><h3>À ne pas rater</h3><div class="covers">'+L.join('')+'</div></div>':''};
+const mangaExtra=coverRow()+'<div class="mini"><h3>Calendrier VF</h3><ul class="cal">'+D.days.map(d=>'<li class="'+(d.today?'today':'')+'"><time>'+esc(d.d.replace(/^\S+ /,''))+'</time><span>'+d.t.filter((t,i)=>t[2]||i<2).slice(0,3).map(t=>esc(t[0])).join(', ')+'</span></li>').join('')+'</ul></div>'+
  '<div class="mini"><h3>Top ventes au Japon</h3><div class="bars">'+D.oricon.slice(0,5).map(o=>'<div class="bar"><span style="color:var(--ink)">'+esc(o[0])+'</span><span>'+Number(o[1]).toLocaleString('fr-FR')+'</span><i style="width:'+(o[1]/max*100).toFixed(1)+'%"></i></div>').join('')+'</div><p class="foot" style="margin-top:8px">Oricon, octobre 2026</p></div>';
 
 const match=it=>!q||(it.title+' '+it.text+' '+it.tag+' '+it.src+' '+(it.grp||'')).toLowerCase().includes(q);
