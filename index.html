@@ -31,7 +31,7 @@
 --edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.22));
 --line:light-dark(rgba(13,26,43,.1),rgba(255,255,255,.1));
 --h1:light-dark(#ffb4a2,#c2456a);--h2:light-dark(#9fdcff,#0f7a9c);--h3:light-dark(#d8c9ff,#3b3f9e);
---conf:light-dark(#c2384f,#ff8c9c);--pol:light-dark(#3b4fc4,#a9b6ff);--ten:light-dark(#6f7300,#e3ee6a);--tech:light-dark(#00796b,#6ff0dc);--secu:light-dark(#8a5a00,#ffd36e);--agri:light-dark(#3f7d20,#a8e07a);--biz:light-dark(#4d5566,#d3d9e6);--man:light-dark(#b0480f,#ffb37a);--une:light-dark(#0b6f8f,#7fdcff)}
+--conf:light-dark(#c2384f,#ff8c9c);--pol:light-dark(#3b4fc4,#a9b6ff);--ten:light-dark(#6f7300,#e3ee6a);--tech:light-dark(#00796b,#6ff0dc);--secu:light-dark(#8a5a00,#ffd36e);--agri:light-dark(#3f7d20,#a8e07a);--biz:light-dark(#4d5566,#d3d9e6);--mus:light-dark(#b0186a,#ff8fc8);--man:light-dark(#b0480f,#ffb37a);--une:light-dark(#0b6f8f,#7fdcff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -78,6 +78,8 @@ a{color:inherit}
 .zt{font-size:clamp(24px,3vw,30px);font-weight:650;margin:0 0 14px;align-items:baseline}
 .zt span{font:400 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .pro{margin-top:34px}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fun{margin-top:34px;padding:clamp(18px,2.6vw,28px);border-radius:32px;background:linear-gradient(135deg,color-mix(in srgb,var(--man) 16%,transparent),color-mix(in srgb,var(--ten) 14%,transparent));border:1px solid var(--edge)}
@@ -144,7 +146,7 @@ details[open] summary::after{content:"–"}
 .foot{margin-top:20px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 @media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:620px){.kiosk,.k4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.kiosk,.k4,.k3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -170,9 +172,9 @@ details[open] summary::after{content:"–"}
     <div class="kiosk k4" id="k-pro"></div>
   </section>
   <section class="zone fun" id="loisirs">
-    <h2 class="zt">Mes loisirs <span>tennis et mangas</span></h2>
+    <h2 class="zt">Mes loisirs <span>tennis, mangas et musique</span></h2>
     <div class="agenda" id="ag-loisirs" aria-label="Rendez-vous loisirs"></div>
-    <div class="kiosk" id="k-loisirs"></div>
+    <div class="kiosk k3" id="k-loisirs"></div>
   </section>
   <p class="foot" style="margin-top:22px">Clique sur un titre pour ouvrir sa fiche détaillée. « Marquer comme lu » barre l'info ; ton navigateur s'en souvient jusqu'au prochain recap.</p>
 </main>
@@ -267,6 +269,17 @@ details[open] summary::after{content:"–"}
     "Japon"
    ],
    "zone": "loisirs"
+  },
+  {
+   "id": "musique",
+   "name": "Musique",
+   "color": "--mus",
+   "zone": "loisirs",
+   "groups": [
+    "Sorties de la semaine",
+    "À venir",
+    "Tes artistes"
+   ]
   }
  ],
  "une": [
@@ -398,6 +411,13 @@ details[open] summary::after{content:"–"}
    "what": "Sommet européen, budget de la PAC",
    "note": "Les agriculteurs mobilisés",
    "zone": "pro"
+  },
+  {
+   "when": "4 déc.",
+   "day": "Vendredi",
+   "what": "Laylow, « INTENSE »",
+   "note": "Et twinsmatic, Mous-K, JuL",
+   "zone": "loisirs"
   }
  ],
  "items": [
@@ -1206,6 +1226,87 @@ details[open] summary::after{content:"–"}
    ],
    "why": "Le classement Oricon donne le pouls des séries populaires au Japon, souvent avant leur succès en France.",
    "pub": "2026-11-16T06:46"
+  },
+  {
+   "sec": "musique",
+   "grp": "Sorties de la semaine",
+   "tag": "Sorties de la semaine",
+   "title": "Leto, Zed, RnBoi, Caballero : gros vendredi d'albums rap",
+   "text": "Douze albums rap FR sortent ce 27 novembre, avec Leto en projet phare de la semaine.",
+   "points": [
+    "Leto, « Rue André Bréchet » : 25 titres, projet de la semaine.",
+    "Zed, « NEPHILIM » : 24 titres (réédition, +11 titres).",
+    "RnBoi, « Après Minuit » : 12 titres, plus acoustique et centré sur la voix.",
+    "Aussi : Caballero « Fan Service », Moha MMZ « Les clés de la casa », Vin's « ROBOT TRISTE : Partie 1 »."
+   ],
+   "why": "Le dernier vendredi de novembre lance la saison des grosses sorties avant les fêtes.",
+   "src": "Rap2France",
+   "url": "https://www.rap2france.com/sorties-rap-fr",
+   "pub": "2026-11-27"
+  },
+  {
+   "sec": "musique",
+   "grp": "Sorties de la semaine",
+   "tag": "Sorties de la semaine",
+   "title": "Gazo et Freeze Corleone réunis sur « SELECT »",
+   "text": "Le single fait partie d'une quarantaine de nouveautés ce vendredi.",
+   "points": [
+    "Gazo & Freeze Corleone : « SELECT ».",
+    "Fils Cara : « MAYDAY » ; Celo & Typhee : « AHAHAH ».",
+    "Bigflo & Oli : « On s'en remettra » ; ISK : « Pas loupé »."
+   ],
+   "why": "Un featuring entre deux des têtes d'affiche de la drill et du rap FR, parti pour tourner en playlist.",
+   "src": "SKIT",
+   "url": "https://www.skit.fr/sorties",
+   "pub": "2026-11-27"
+  },
+  {
+   "sec": "musique",
+   "grp": "À venir",
+   "tag": "À venir",
+   "title": "Laylow sort « INTENSE » le 4 décembre",
+   "text": "Troisième album studio du Toulousain, après cinq ans d'attente.",
+   "points": [
+    "Sortie annoncée le vendredi 4 décembre.",
+    "Ni tracklist ni invités dévoilés pour l'instant.",
+    "Le même jour : twinsmatic « ATLAS 2 », Mous-K « Mode de vie », et JuL « Rien à prouver » annoncé."
+   ],
+   "why": "L'un des albums les plus attendus de l'année côté rap français.",
+   "src": "Info-Lux",
+   "url": "https://www.info-lux.com/info-rap-6-actu-rap-semaine-20-26-novembre-2026/rubriques/info-rap/",
+   "pub": "2026-11-20T12:01"
+  },
+  {
+   "sec": "musique",
+   "grp": "À venir",
+   "tag": "À venir",
+   "title": "11 décembre : Zamdane, Carbonne et Médine",
+   "text": "Dernière grosse salve de sorties avant Noël.",
+   "points": [
+    "Zamdane, « SABR » (annoncé).",
+    "Carbonne, « CAFE MUNDO » (confirmé).",
+    "Médine, « Enfants du Destin (Acoustic) » (confirmé)."
+   ],
+   "why": "À noter pour ne rien rater avant la trêve des fêtes.",
+   "src": "SKIT",
+   "url": "https://www.skit.fr/sorties",
+   "pub": "2026-11-27"
+  },
+  {
+   "sec": "musique",
+   "grp": "Tes artistes",
+   "tag": "Tes artistes",
+   "title": "La Fève : « FINIS-LES » sur le podium, tournée des Zénith en 2027",
+   "text": "Sorti le 23 octobre, l'album est entré 3e du Top Albums français.",
+   "points": [
+    "8 837 équivalents-ventes en première semaine, derrière Bernard Lavilliers et Tiakola.",
+    "Invités : 1PLIKÉ140, Theodora, Rim'K, Flacko cram, Bedry, 63KLUF ; production notamment de Lyele.",
+    "Tournée dans de grandes salles annoncée pour 2027, dont Lyon et Nantes."
+   ],
+   "why": "La Fève passe des clubs aux Zénith : un cap pour la nouvelle génération.",
+   "src": "Unidivers",
+   "url": "https://unidivers.fr/la-feve-finis-les-podium-rap-francais/",
+   "pub": "2026-11-09T11:36"
   }
  ],
  "days": [
