@@ -334,11 +334,14 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const secs=Object.fromEntries(D.sections.map(s=>[s.id,s]));
 const col=id=>'var('+(secs[id]?secs[id].color:'--une')+')';
-const KEY='recap-lu-'+D.date;
-let read={};try{read=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}};
+const KEY='recap-lu2';
+const skey=it=>{const s=(it.sec||'')+'|'+String(it.title||'').trim().toLowerCase();let h=5381;for(let k=0;k<s.length;k++)h=((h*33)^s.charCodeAt(k))>>>0;return h.toString(36)};
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let read={};
+const save=()=>{const now=Date.now();D.items.forEach(it=>{const k=skey(it);if(read[it.id])store[k]=store[k]||now;else delete store[k]});for(const k in store)if(now-store[k]>45*864e5)delete store[k];try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 let q='';
-D.items.forEach((it,i)=>it.id='i'+i);
+D.items.forEach((it,i)=>{it.id='i'+i;if(store[skey(it)])read[it.id]=1});
+try{const ok='recap-lu-'+D.date,o=JSON.parse(localStorage.getItem(ok)||'null');if(o){Object.keys(o).forEach(id=>{if(o[id]&&/^i\d+$/.test(id)&&D.items[+id.slice(1)])read[id]=1});save()}Object.keys(localStorage).filter(k=>k.indexOf('recap-lu-')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const dt=new Date(D.date+'T12:00:00');
 const jour=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const hh=parseInt(String(D.updated||'7'),10);
